@@ -1,0 +1,2045 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sa3dni DZ - Helper Home</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤝</text></svg>">
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=almarai:300,400,700,800|ibm-plex-sans-arabic:300,400,500,600,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green: #10B981;
+            --green-dark: #059669;
+            --green-darker: #047857;
+            --green-light: #DCFCE7;
+            --green-border: #BBF7D0;
+            --surface: #ffffff;
+            --bg: #F0FDF4;
+            --text: #1E293B;
+            --text-muted: #64748B;
+            --text-light: #94A3B8;
+            --border: #E2E8F0;
+            --red: #EF4444;
+            --amber: #F59E0B;
+            --blue: #3B82F6;
+            --shadow-sm: 0 1px 8px rgba(16,185,129,.08);
+            --shadow-md: 0 4px 20px rgba(16,185,129,.12);
+            --shadow-lg: 0 12px 40px rgba(0,0,0,.12);
+            --radius: 14px;
+            --radius-sm: 8px;
+            --radius-full: 9999px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'IBM Plex Sans Arabic', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh; }
+
+        /* ══════════ HEADER ══════════ */
+        header { background: var(--surface); border-bottom: 1px solid var(--green-border); padding: 1rem 2rem; position: sticky; top: 0; z-index: 50; box-shadow: var(--shadow-sm); }
+        .header-inner { max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; gap: .75rem; text-decoration: none; color: var(--text); }
+        .logo-mark { width: 40px; height: 40px; background: linear-gradient(135deg, var(--green), var(--green-dark)); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 20px; box-shadow: 0 2px 8px rgba(16,185,129,.3); }
+        .logo h1 { font-family: 'Almarai', sans-serif; font-size: 1.25rem; font-weight: 800; }
+        .header-right { display: flex; align-items: center; gap: .65rem; flex-wrap: wrap; }
+        .role-badge { display: flex; align-items: center; gap: 6px; padding: 7px 13px; background: var(--green-light); border: 1px solid var(--green-border); border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; color: #065F46; }
+        .role-badge-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
+        @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.6;transform:scale(1.3)} }
+        .icon-btn { width: 40px; height: 40px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--surface); color: var(--text-muted); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 18px; text-decoration: none; transition: all .2s; position: relative; }
+        .icon-btn:hover { background: var(--green-light); border-color: var(--green-border); transform: translateY(-1px); }
+        .badge-dot { position: absolute; top: -4px; right: -4px; background: var(--red); color: white; border-radius: 50%; font-size: 10px; padding: 2px 5px; font-weight: 700; min-width: 18px; text-align: center; line-height: 14px; border: 2px solid var(--surface); display: none; }
+        .user-avatar { width: 40px; height: 40px; border-radius: var(--radius-sm); background: linear-gradient(135deg, var(--green), var(--green-dark)); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; cursor: pointer; text-decoration: none; font-size: 16px; overflow: hidden; border: 2px solid var(--green-border); transition: all .2s; }
+        .user-avatar:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(16,185,129,.3); }
+        .user-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .dropdown-wrapper { position: relative; }
+        .dropdown-btn { display: flex; align-items: center; gap: 6px; padding: 7px 13px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); cursor: pointer; font-size: 13px; font-weight: 500; font-family: inherit; transition: all .2s; white-space: nowrap; }
+        .dropdown-btn:hover { border-color: var(--green-border); background: var(--green-light); }
+        .chevron { width: 14px; height: 14px; transition: transform .2s; }
+        .dropdown-btn.open .chevron { transform: rotate(180deg); }
+        .dropdown-menu { display: none; position: absolute; top: calc(100% + 6px); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; min-width: 160px; z-index: 200; box-shadow: var(--shadow-lg); }
+        [dir="rtl"] .dropdown-menu { right: 0; } [dir="ltr"] .dropdown-menu { left: 0; }
+        .dropdown-menu.open { display: block; animation: dropIn .15s ease; }
+        @keyframes dropIn { from{opacity:0;transform:translateY(-6px)} to{opacity:1;transform:translateY(0)} }
+        .dropdown-option { display: flex; align-items: center; gap: 8px; padding: 10px 14px; cursor: pointer; font-size: 13px; color: var(--text); transition: background .15s; }
+        .dropdown-option:hover { background: #F8FAFC; }
+        .dropdown-option.active { color: var(--green-dark); font-weight: 700; background: var(--green-light); }
+
+        /* ══════════ NOTIFICATIONS PANEL (matching screenshot) ══════════ */
+        .notif-dropdown {
+            display: none;
+            position: absolute;
+            top: calc(100% + 8px);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            min-width: 420px;
+            max-width: 460px;
+            z-index: 300;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+        }
+        [dir="rtl"] .notif-dropdown { right: 0; }
+        [dir="ltr"] .notif-dropdown { left: 0; }
+        .notif-dropdown.open { display: block; animation: dropIn .15s ease; }
+
+        /* Notification header row */
+        .notif-header {
+            padding: 14px 16px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #F1F5F9;
+        }
+        .notif-header-left { display: flex; align-items: center; gap: 8px; }
+        .notif-header-title { font-size: 14px; font-weight: 700; color: var(--text); }
+        .notif-live-badge {
+            display: inline-flex; align-items: center; gap: 5px;
+            padding: 3px 9px; background: #ECFDF5; border: 1px solid var(--green-border);
+            border-radius: var(--radius-full); font-size: 11px; font-weight: 700; color: #065F46;
+        }
+        .notif-live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
+        .notif-mark-all {
+            font-size: 12px; color: var(--green-dark); cursor: pointer; font-weight: 600;
+            padding: 4px 10px; border-radius: 6px; transition: background .15s; white-space: nowrap;
+        }
+        .notif-mark-all:hover { background: var(--green-light); }
+
+        /* Tabs row */
+        .notif-tabs {
+            display: flex; border-bottom: 1px solid #F1F5F9; background: #FAFAFA;
+        }
+        .notif-tab {
+            flex: 1; padding: 8px 4px; text-align: center; font-size: 11px; font-weight: 600;
+            color: var(--text-muted); cursor: pointer; border-bottom: 2px solid transparent;
+            transition: all .15s; white-space: nowrap;
+        }
+        .notif-tab:hover { color: var(--green-dark); background: #F0FDF4; }
+        .notif-tab.active { color: var(--green-dark); border-bottom-color: var(--green); background: white; }
+        .notif-tab-count {
+            display: inline-block; background: var(--green-light); color: #065F46;
+            border-radius: 10px; font-size: 10px; font-weight: 700; padding: 1px 6px;
+            border: 1px solid var(--green-border); margin-inline-start: 3px;
+        }
+        .notif-tab.active .notif-tab-count { background: var(--green); color: white; border-color: var(--green); }
+
+        /* Notification list body */
+        .notif-list-body { max-height: 380px; overflow-y: auto; }
+        .notif-item {
+            padding: 11px 16px; border-bottom: 1px solid #F9FAFB; cursor: pointer;
+            transition: background .15s; display: flex; gap: 10px; align-items: flex-start;
+        }
+        .notif-item:last-child { border-bottom: none; }
+        .notif-item:hover { background: #F0FDF4; }
+        .notif-item.unread { background: #ECFDF5; }
+        [dir="rtl"] .notif-item.unread { border-right: 3px solid var(--green); }
+        [dir="ltr"] .notif-item.unread { border-left: 3px solid var(--green); }
+        .notif-avatar-wrap { position: relative; flex-shrink: 0; }
+        .notif-user-avatar {
+            width: 36px; height: 36px; border-radius: 50%;
+            background: linear-gradient(135deg, #F59E0B, #D97706);
+            color: white; display: flex; align-items: center; justify-content: center;
+            font-size: .8rem; font-weight: 800; overflow: hidden; border: 2px solid #FDE68A;
+        }
+        .notif-user-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .notif-user-avatar.helper-av { background: linear-gradient(135deg, var(--green), var(--green-dark)); border-color: var(--green-border); }
+        .notif-type-icon {
+            position: absolute; bottom: -2px;
+            width: 16px; height: 16px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 9px; border: 1.5px solid white;
+        }
+        [dir="rtl"] .notif-type-icon { left: -2px; }
+        [dir="ltr"] .notif-type-icon { right: -2px; }
+        .notif-type-icon.offer { background: #DCFCE7; }
+        .notif-type-icon.message { background: #DBEAFE; }
+        .notif-type-icon.accepted { background: #D1FAE5; }
+        .notif-type-icon.rejected { background: #FEE2E2; }
+        .notif-type-icon.system { background: #F3F4F6; }
+        .notif-type-icon.rating { background: #FEF9C3; }
+        .notif-type-icon.tool { background: #EDE9FE; }
+        .notif-type-icon.account { background: #E0F2FE; }
+        .notif-content { flex: 1; min-width: 0; }
+        .notif-msg { font-size: 13px; color: var(--text); line-height: 1.45; }
+        .notif-msg strong { font-weight: 700; color: var(--text); }
+        .notif-time { font-size: 11px; color: var(--text-light); margin-top: 3px; }
+        .notif-unread-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex-shrink: 0; margin-top: 5px; }
+        .notif-empty { padding: 36px 16px; text-align: center; color: var(--text-muted); font-size: 13px; }
+        .notif-empty-icon { font-size: 30px; margin-bottom: 8px; opacity: .4; }
+
+        /* ══════════ NEW REQUEST BANNER ══════════ */
+        .new-request-banner { position: fixed; top: 80px; left: 50%; transform: translateX(-50%) translateY(-120px); background: linear-gradient(135deg, var(--green), var(--green-dark)); color: white; padding: .75rem 1.5rem; border-radius: var(--radius-full); font-size: .875rem; font-weight: 700; z-index: 9999; transition: transform .4s cubic-bezier(.34,1.56,.64,1); pointer-events: auto; cursor: pointer; box-shadow: 0 8px 24px rgba(16,185,129,.4); display: flex; align-items: center; gap: .5rem; white-space: nowrap; }
+        .new-request-banner.show { transform: translateX(-50%) translateY(0); }
+        .new-request-banner:hover { transform: translateX(-50%) translateY(2px); }
+
+        /* ══════════ PAGE LAYOUT ══════════ */
+        .page { max-width: 1280px; margin: 0 auto; padding: 2rem; display: grid; grid-template-columns: 240px 1fr; gap: 2rem; }
+        .sidebar { background: var(--surface); border-radius: var(--radius); padding: 1.5rem; height: fit-content; position: sticky; top: 80px; box-shadow: var(--shadow-sm); border: 1px solid var(--green-border); }
+        .nav-list { list-style: none; }
+        .nav-item { margin-bottom: .3rem; }
+        .nav-link { display: flex; align-items: center; gap: .75rem; padding: .7rem 1rem; border-radius: var(--radius-sm); text-decoration: none; color: var(--text-muted); font-weight: 500; transition: all .2s; font-size: .9rem; }
+        .nav-link:hover { background: var(--green-light); color: var(--text); }
+        .nav-link.active { background: var(--green-light); color: #065F46; font-weight: 700; }
+        .nav-icon { font-size: 18px; }
+        .nav-divider { border-top: 1px solid var(--green-border); margin: .75rem 0; }
+        .main { display: flex; flex-direction: column; gap: 1.5rem; }
+
+        /* ══════════ HERO ══════════ */
+        .hero { background: linear-gradient(135deg, #10B981 0%, #059669 50%, #047857 100%); border-radius: var(--radius); padding: 2.5rem; color: white; position: relative; overflow: hidden; }
+        .hero::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+        .hero-emoji { position: absolute; right: 2rem; top: 50%; transform: translateY(-50%); font-size: 80px; opacity: .15; }
+        [dir="ltr"] .hero-emoji { right: auto; left: 2rem; }
+        .hero h2 { font-family: 'Almarai', sans-serif; font-size: 1.9rem; font-weight: 800; margin-bottom: .5rem; position: relative; }
+        .hero p { opacity: .9; font-size: 1rem; position: relative; max-width: 680px; }
+
+        /* ══════════ STATS ══════════ */
+        .stats-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .stat-card { flex: 1; min-width: 130px; background: var(--surface); border-radius: var(--radius); padding: 1.25rem; text-align: center; border: 1px solid var(--green-border); box-shadow: var(--shadow-sm); transition: transform .2s; }
+        .stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+        .stat-num { font-family: 'Almarai', sans-serif; font-size: 2rem; font-weight: 800; color: var(--green); }
+        .stat-label { font-size: .82rem; color: var(--text-muted); margin-top: .2rem; }
+
+        /* ══════════ FILTER SECTION ══════════ */
+        .filter-section { background: var(--surface); border-radius: var(--radius); padding: 1.25rem 1.5rem; box-shadow: var(--shadow-sm); border: 1px solid var(--green-border); display: flex; flex-direction: column; gap: 1rem; }
+        .filter-row { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; }
+        .search-wrap { position: relative; flex: 1; min-width: 200px; }
+        .search-wrap::before { content: '🔍'; position: absolute; top: 50%; transform: translateY(-50%); font-size: 14px; opacity: .5; }
+        [dir="rtl"] .search-wrap::before { right: 12px; }
+        [dir="ltr"] .search-wrap::before { left: 12px; }
+        [dir="rtl"] .search-wrap input { padding-right: 34px; width: 100%; }
+        [dir="ltr"] .search-wrap input { padding-left: 34px; width: 100%; }
+        .filter-input, .filter-select { padding: 9px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-family: inherit; font-size: 13px; color: var(--text); background: #FAFAFA; outline: none; transition: all .2s; }
+        .filter-input:focus, .filter-select:focus { border-color: var(--green); background: var(--surface); box-shadow: 0 0 0 3px rgba(16,185,129,.1); }
+        .filter-select { cursor: pointer; min-width: 140px; }
+        .active-filters { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+        .filter-chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; background: var(--green-light); border: 1px solid var(--green-border); border-radius: var(--radius-full); font-size: 12px; font-weight: 600; color: #065F46; }
+        .filter-chip button { background: none; border: none; cursor: pointer; font-size: 14px; color: var(--green-dark); line-height: 1; padding: 0; }
+        .clear-all-btn { font-size: 12px; font-weight: 700; color: var(--green-dark); cursor: pointer; background: none; border: 1px solid var(--green-border); font-family: inherit; padding: 4px 10px; border-radius: var(--radius-full); transition: all .15s; }
+        .clear-all-btn:hover { background: var(--green-light); }
+
+        /* ══════════ REQUEST CARDS ══════════ */
+        .requests-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.25rem; }
+        .request-card { background: var(--surface); border-radius: var(--radius); border: 1px solid var(--green-border); overflow: hidden; box-shadow: var(--shadow-sm); transition: all .25s cubic-bezier(.34,1.56,.64,1); display: flex; flex-direction: column; position: relative; }
+        .request-card:hover { transform: translateY(-4px) scale(1.01); border-color: var(--green); box-shadow: 0 16px 40px rgba(16,185,129,.18); }
+        .request-card.new-card-highlight { animation: newCardPulse .8s ease; }
+        @keyframes newCardPulse { 0%{box-shadow:0 0 0 0 rgba(16,185,129,.5)} 70%{box-shadow:0 0 0 16px rgba(16,185,129,0)} 100%{box-shadow:none} }
+        .card-accent { height: 4px; }
+        .card-accent.urg-1 { background: linear-gradient(90deg, var(--green), var(--green-dark)); }
+        .card-accent.urg-2 { background: linear-gradient(90deg, #F59E0B, #D97706); }
+        .card-accent.urg-3 { background: linear-gradient(90deg, #EF4444, #DC2626); }
+        .card-body { padding: 1.25rem; flex: 1; display: flex; flex-direction: column; gap: .85rem; }
+        .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: .75rem; }
+        .card-icon-wrap { display: flex; align-items: center; gap: .6rem; }
+        .card-icon-badge { width: 44px; height: 44px; border-radius: 12px; background: var(--green-light); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; border: 1px solid var(--green-border); }
+        .card-title-wrap { flex: 1; }
+        .card-title { font-family: 'Almarai', sans-serif; font-size: .98rem; font-weight: 700; color: var(--text); line-height: 1.35; margin-bottom: 2px; }
+        .card-cat-label { font-size: 11px; color: var(--text-muted); font-weight: 500; }
+        .card-head-right { display: flex; align-items: center; gap: .4rem; flex-shrink: 0; }
+        .urgency-badge { padding: 3px 9px; border-radius: var(--radius-full); font-size: 11px; font-weight: 700; }
+        .urg-1 { background: var(--green-light); color: #065F46; }
+        .urg-2 { background: #FEF3C7; color: #92400E; }
+        .urg-3 { background: #FEE2E2; color: #991B1B; }
+        .btn-report-card { width: 26px; height: 26px; border-radius: 6px; border: 1px solid #FECACA; background: #FEF2F2; color: #EF4444; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all .2s; flex-shrink: 0; }
+        .btn-report-card:hover { background: #FEE2E2; transform: scale(1.1); }
+        .card-desc { font-size: .84rem; color: var(--text-muted); line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .info-pills { display: flex; flex-wrap: wrap; gap: .4rem; }
+        .pill { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: var(--radius-full); font-size: 11px; font-weight: 600; }
+        .pill-loc { background: #F0FDF4; color: #166534; border: 1px solid #BBF7D0; }
+        .pill-date { background: #F5F3FF; color: #5B21B6; border: 1px solid #DDD6FE; }
+        .pill-unit { background: #FFF7ED; color: #C2410C; border: 1px solid #FED7AA; }
+
+        /* ══════════ SEEKER ROW ══════════ */
+        .card-seeker-row { display: flex; align-items: center; justify-content: space-between; padding: .85rem 1.25rem; border-top: 1px solid #F0FDF4; background: #FAFFFE; }
+        .seeker-info { display: flex; align-items: center; gap: .5rem; cursor: pointer; transition: opacity .15s; }
+        .seeker-info:hover { opacity: .8; }
+        .seeker-avatar-sm { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #F59E0B, #D97706); color: white; display: flex; align-items: center; justify-content: center; font-size: .7rem; font-weight: 800; overflow: hidden; flex-shrink: 0; border: 2px solid #FDE68A; }
+        .seeker-avatar-sm img { width: 100%; height: 100%; object-fit: cover; }
+        .seeker-name { font-size: .82rem; font-weight: 700; color: var(--text); }
+        .seeker-stars { font-size: 10px; color: var(--amber); line-height: 1; }
+        .seeker-no-rating { font-size: 10px; color: var(--text-light); }
+        .card-actions { display: flex; align-items: center; gap: .5rem; flex-shrink: 0; }
+        .btn-offer { padding: .45rem 1rem; border-radius: var(--radius-sm); background: linear-gradient(135deg, var(--green), var(--green-dark)); color: white; font-size: 12px; font-weight: 700; border: none; cursor: pointer; font-family: inherit; transition: all .2s; white-space: nowrap; box-shadow: 0 2px 8px rgba(16,185,129,.3); display: inline-flex; align-items: center; gap: 4px; }
+        .btn-offer:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(16,185,129,.45); }
+        .btn-offer.sent { background: linear-gradient(135deg, #059669, #047857); cursor: pointer; }
+        .btn-offer.own { background: #E2E8F0; color: #94A3B8; cursor: not-allowed; box-shadow: none; }
+        .btn-msg-seeker { padding: .45rem .75rem; border-radius: var(--radius-sm); background: #EFF6FF; border: 1px solid #BFDBFE; color: #1D4ED8; font-size: 12px; cursor: pointer; font-family: inherit; transition: all .2s; display: inline-flex; align-items: center; gap: 4px; font-weight: 700; }
+        .btn-msg-seeker:hover { background: #DBEAFE; }
+
+        /* ══════════ OFFER PANEL ══════════ */
+        .offer-panel { border-top: 1px solid var(--green-border); background: #F0FDF4; padding: 1.25rem; display: none; flex-direction: column; gap: .85rem; animation: panelIn .2s ease; }
+        .offer-panel.open { display: flex; }
+        @keyframes panelIn { from{opacity:0;transform:translateY(-8px)} to{opacity:1;transform:translateY(0)} }
+        .offer-panel label { font-size: 12px; font-weight: 700; color: #065F46; margin-bottom: 2px; display: block; }
+        .offer-panel textarea, .offer-panel input[type="number"] { width: 100%; padding: .6rem .9rem; border: 1.5px solid var(--green-border); border-radius: var(--radius-sm); font-size: .875rem; font-family: inherit; color: var(--text); background: white; outline: none; transition: all .2s; }
+        .offer-panel textarea:focus, .offer-panel input[type="number"]:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(16,185,129,.1); }
+        .offer-panel textarea { resize: none; min-height: 70px; }
+        .pricing-row { display: grid; grid-template-columns: 1fr auto; gap: .65rem; align-items: end; }
+        .free-toggle { display: inline-flex; align-items: center; gap: .45rem; padding: .6rem .75rem; background: white; border: 1.5px solid var(--green-border); border-radius: var(--radius-sm); white-space: nowrap; cursor: pointer; font-size: .78rem; font-weight: 700; color: #065F46; height: 100%; }
+        .free-toggle input[type="checkbox"] { width: auto; cursor: pointer; accent-color: var(--green); }
+        .offer-panel-actions { display: flex; justify-content: flex-end; gap: .5rem; }
+        .btn-cancel-sm { padding: 5px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: white; color: var(--text-muted); font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; transition: all .15s; }
+        .btn-cancel-sm:hover { background: #F1F5F9; }
+        .btn-send { padding: 5px 16px; border-radius: var(--radius-sm); background: var(--green); color: white; border: none; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; transition: all .2s; display: inline-flex; align-items: center; gap: 4px; }
+        .btn-send:hover { background: var(--green-dark); }
+        .btn-send:disabled { background: var(--text-light); cursor: not-allowed; }
+
+        /* ══════════ OFFERS AS COMMENTS ══════════ */
+        .offers-comments-section { border-top: 1px solid var(--border); }
+        .offers-comments-toggle { width: 100%; padding: .7rem 1.25rem; background: none; border: none; cursor: pointer; font-family: inherit; font-size: .82rem; font-weight: 600; color: var(--text-muted); display: flex; align-items: center; justify-content: space-between; transition: background .15s; }
+        .offers-comments-toggle:hover { background: #F8FAFC; }
+        .offers-comments-toggle-left { display: flex; align-items: center; gap: .5rem; }
+        .offers-comments-list { display: none; flex-direction: column; gap: 0; border-top: 1px solid var(--border); }
+        .offers-comments-list.open { display: flex; }
+        .offer-comment { padding: .9rem 1.25rem; border-bottom: 1px solid #F5F8FA; display: flex; gap: .75rem; align-items: flex-start; transition: background .15s; }
+        .offer-comment:last-child { border-bottom: none; }
+        .offer-comment:hover { background: #F8FFFE; }
+        .offer-comment.own-offer { background: #F0FDF4; }
+        [dir="rtl"] .offer-comment.own-offer { border-right: 3px solid var(--green); }
+        [dir="ltr"] .offer-comment.own-offer { border-left: 3px solid var(--green); }
+        .offer-comment-avatar { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, var(--green), var(--green-dark)); color: white; display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 800; flex-shrink: 0; overflow: hidden; border: 2px solid var(--green-border); cursor: pointer; transition: transform .15s, box-shadow .15s; }
+        .offer-comment-avatar:hover { transform: scale(1.08); box-shadow: 0 2px 8px rgba(16,185,129,.3); }
+        .offer-comment-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .offer-comment-name-link { cursor: pointer; transition: color .15s; }
+        .offer-comment-name-link:hover { color: var(--green-dark); text-decoration: underline; }
+        .offer-comment-body { flex: 1; min-width: 0; }
+        .offer-comment-header { display: flex; align-items: center; gap: .5rem; margin-bottom: .25rem; flex-wrap: wrap; }
+        .offer-comment-name { font-size: .82rem; font-weight: 700; color: var(--text); }
+        .offer-comment-price { font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: var(--radius-full); background: var(--green-light); color: #065F46; border: 1px solid var(--green-border); }
+        .offer-comment-free { font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: var(--radius-full); background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
+        .offer-comment-status { font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: var(--radius-full); }
+        .offer-comment-status.pending { background: #FEF3C7; color: #92400E; }
+        .offer-comment-status.accepted { background: var(--green-light); color: #065F46; }
+        .offer-comment-status.rejected { background: #FEE2E2; color: #991B1B; }
+        .offer-comment-msg { font-size: .84rem; color: var(--text); line-height: 1.5; word-break: break-word; }
+        .offer-comment-msg.editing { display: none; }
+        .offer-comment-edit-area { display: none; width: 100%; padding: .5rem .75rem; border: 1.5px solid var(--green); border-radius: var(--radius-sm); font-size: .84rem; font-family: inherit; color: var(--text); background: white; outline: none; resize: none; min-height: 60px; margin-top: .35rem; }
+        .offer-comment-edit-area.show { display: block; animation: panelIn .15s ease; }
+        .offer-comment-meta { display: flex; align-items: center; gap: .75rem; margin-top: .3rem; flex-wrap: wrap; }
+        .offer-comment-time { font-size: .73rem; color: var(--text-light); }
+        .offer-comment-actions { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+        .btn-comment-edit { font-size: .72rem; font-weight: 700; color: var(--green-dark); cursor: pointer; background: none; border: none; font-family: inherit; padding: 2px 6px; border-radius: 5px; transition: background .15s; display: inline-flex; align-items: center; gap: 3px; }
+        .btn-comment-edit:hover { background: var(--green-light); }
+        .btn-comment-delete { font-size: .72rem; font-weight: 700; color: #DC2626; cursor: pointer; background: none; border: none; font-family: inherit; padding: 2px 6px; border-radius: 5px; transition: background .15s; display: inline-flex; align-items: center; gap: 3px; }
+        .btn-comment-delete:hover { background: #FEE2E2; }
+        .btn-comment-save { font-size: .72rem; font-weight: 700; color: white; cursor: pointer; background: var(--green); border: none; font-family: inherit; padding: 3px 10px; border-radius: 5px; transition: background .15s; }
+        .btn-comment-save:hover { background: var(--green-dark); }
+        .btn-comment-cancel-edit { font-size: .72rem; font-weight: 700; color: var(--text-muted); cursor: pointer; background: #F1F5F9; border: none; font-family: inherit; padding: 3px 10px; border-radius: 5px; transition: background .15s; }
+        .btn-comment-cancel-edit:hover { background: #E2E8F0; }
+        .offer-comment-owner-actions { display: flex; gap: .4rem; margin-top: .35rem; }
+        .btn-accept-offer { padding: 3px 12px; border-radius: 6px; background: var(--green-light); color: #065F46; border: 1px solid var(--green-border); font-size: 11px; font-weight: 700; cursor: pointer; font-family: inherit; transition: background .15s; }
+        .btn-accept-offer:hover { background: var(--green-border); }
+        .btn-reject-offer { padding: 3px 12px; border-radius: 6px; background: #FEE2E2; color: #991B1B; border: 1px solid #FECACA; font-size: 11px; font-weight: 700; cursor: pointer; font-family: inherit; transition: background .15s; }
+        .btn-reject-offer:hover { background: #FECACA; }
+        .no-offers-msg { padding: 1rem 1.25rem; text-align: center; font-size: .82rem; color: var(--text-light); }
+        .offer-comments-loading { padding: 1rem 1.25rem; text-align: center; font-size: .82rem; color: var(--text-light); }
+
+        /* ══════════ REPORT MODAL ══════════ */
+        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(15,23,42,.5); backdrop-filter: blur(4px); z-index: 9000; align-items: center; justify-content: center; padding: 1rem; }
+        .modal-overlay.open { display: flex; animation: fadeIn .2s ease; }
+        @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+        .report-modal { background: var(--surface); border-radius: 20px; width: 100%; max-width: 440px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.18); animation: slideUp .25s cubic-bezier(.34,1.56,.64,1); position: relative; }
+        @keyframes slideUp { from{opacity:0;transform:translateY(30px) scale(.95)} to{opacity:1;transform:translateY(0) scale(1)} }
+        .report-modal-header { background: linear-gradient(135deg, #EF4444, #DC2626); padding: 1.5rem; display: flex; align-items: center; justify-content: space-between; }
+        .report-modal-header h3 { font-family: 'Almarai', sans-serif; font-size: 1.1rem; font-weight: 800; color: white; }
+        .report-modal-close { width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,.2); border: none; color: white; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .2s; }
+        .report-modal-close:hover { background: rgba(255,255,255,.35); }
+        .report-modal-body { padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+        .report-target-info { background: #FEF2F2; border: 1px solid #FECACA; border-radius: var(--radius-sm); padding: .75rem 1rem; font-size: .82rem; color: #991B1B; font-weight: 600; display: flex; align-items: center; gap: .5rem; }
+        .report-reasons-label { font-size: 13px; font-weight: 700; color: var(--text); }
+        .report-reasons-grid { display: flex; flex-direction: column; gap: .5rem; }
+        .report-reason-item { display: flex; align-items: flex-start; gap: .75rem; padding: .75rem 1rem; border: 1.5px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; transition: all .2s; }
+        .report-reason-item:hover { border-color: #FECACA; background: #FEF2F2; }
+        .report-reason-item.selected { border-color: #EF4444; background: #FEF2F2; }
+        .report-reason-item input[type="radio"] { accent-color: #EF4444; margin-top: 2px; flex-shrink: 0; }
+        .report-reason-title { font-size: .82rem; font-weight: 700; color: var(--text); }
+        .report-reason-desc { font-size: .75rem; color: var(--text-muted); margin-top: 1px; }
+        .report-modal-actions { display: flex; gap: .75rem; padding: 0 1.5rem 1.5rem; }
+        .btn-report-cancel { flex: 1; padding: .75rem; border-radius: var(--radius-sm); background: #F1F5F9; color: var(--text); border: none; font-size: .875rem; font-weight: 700; font-family: inherit; cursor: pointer; }
+        .btn-report-cancel:hover { background: var(--green-light); color: #065F46; }
+        .btn-report-submit { flex: 1; padding: .75rem; border-radius: var(--radius-sm); background: linear-gradient(135deg, #EF4444, #DC2626); color: white; border: none; font-size: .875rem; font-weight: 700; font-family: inherit; cursor: pointer; }
+        .btn-report-submit:disabled { background: var(--text-light); cursor: not-allowed; }
+
+        /* ══════════ PROFILE MODAL ══════════ */
+        .profile-modal { background: var(--surface); border-radius: 20px; width: 100%; max-width: 440px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.18); animation: slideUp .25s cubic-bezier(.34,1.56,.64,1); position: relative; }
+        .modal-close { position: absolute; top: 12px; z-index: 1; width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,.2); border: none; color: white; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        [dir="rtl"] .modal-close { left: 12px; } [dir="ltr"] .modal-close { right: 12px; }
+        .modal-close:hover { background: rgba(255,255,255,.35); }
+        .modal-hero { background: linear-gradient(135deg, #F59E0B, #D97706, #B45309); padding: 2.5rem 1.5rem 1.5rem; text-align: center; position: relative; }
+        .modal-avatar { width: 80px; height: 80px; border-radius: 50%; background: rgba(255,255,255,.2); border: 3px solid rgba(255,255,255,.5); display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 800; color: white; margin: 0 auto 1rem; overflow: hidden; }
+        .modal-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .modal-name { font-family: 'Almarai', sans-serif; font-size: 1.3rem; font-weight: 800; color: white; margin-bottom: .25rem; }
+        .modal-stars { font-size: 18px; color: #FCD34D; margin-bottom: .15rem; }
+        .modal-rating-text { font-size: 12px; color: rgba(255,255,255,.8); }
+        .modal-body { padding: 1.5rem; display: flex; flex-direction: column; gap: .75rem; }
+        .modal-info-item { display: flex; align-items: center; gap: .75rem; padding: .7rem 1rem; background: #F8FAFC; border-radius: var(--radius-sm); }
+        .modal-info-icon { font-size: 18px; flex-shrink: 0; }
+        .modal-info-label { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+        .modal-info-value { font-size: .9rem; font-weight: 700; color: var(--text); }
+        .modal-actions { display: flex; gap: .75rem; padding: 0 1.5rem 1.5rem; }
+        .modal-btn { flex: 1; padding: .75rem; border-radius: var(--radius-sm); font-size: .875rem; font-weight: 700; font-family: inherit; cursor: pointer; border: none; transition: all .2s; display: flex; align-items: center; justify-content: center; gap: .5rem; text-decoration: none; }
+        .modal-btn-secondary { background: #F1F5F9; color: var(--text); }
+        .modal-btn-secondary:hover { background: var(--green-light); color: #065F46; }
+        .modal-btn-primary { background: linear-gradient(135deg, #F59E0B, #D97706); color: white; }
+        .modal-btn-report { background: #FEF2F2; color: #EF4444; border: 1px solid #FECACA; }
+        .modal-btn-report:hover { background: #FEE2E2; }
+
+        /* ══════════ SKELETON ══════════ */
+        .skeleton-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.25rem; }
+        .skeleton-card { background: var(--surface); border-radius: var(--radius); padding: 1.5rem; border: 1px solid var(--green-border); display: flex; flex-direction: column; gap: .75rem; }
+        .skeleton-line { height: 14px; border-radius: 6px; background: linear-gradient(90deg, #F1F5F9 25%, #E2E8F0 50%, #F1F5F9 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; }
+        .skeleton-line.tall { height: 44px; border-radius: 12px; width: 44px; }
+        .skeleton-line.medium { width: 70%; }
+        .skeleton-line.short { width: 40%; }
+        .skeleton-line.full { width: 100%; }
+        @keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
+        /* ══════════ SECTION HEADER ══════════ */
+        .section-header { display: flex; justify-content: space-between; align-items: center; }
+        .section-title { font-family: 'Almarai', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: .5rem; }
+        .count-badge { background: var(--green-light); color: #065F46; padding: 2px 10px; border-radius: var(--radius-full); font-size: 12px; font-weight: 700; border: 1px solid var(--green-border); }
+
+        /* ══════════ EMPTY STATE ══════════ */
+        .empty-state { background: var(--surface); border-radius: var(--radius); padding: 5rem 2rem; text-align: center; border: 2px dashed var(--green-border); }
+        .empty-icon { font-size: 72px; margin-bottom: 1rem; opacity: .25; }
+        .empty-title { font-family: 'Almarai', sans-serif; font-size: 1.4rem; font-weight: 800; color: var(--text); margin-bottom: .5rem; }
+        .empty-desc { font-size: .9rem; color: var(--text-muted); max-width: 380px; margin: 0 auto; }
+
+        /* ══════════ TOAST ══════════ */
+        .toast { position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--text); color: white; padding: .75rem 1.5rem; border-radius: 10px; font-size: .875rem; font-weight: 600; z-index: 9999; transition: transform .3s ease; pointer-events: none; white-space: nowrap; }
+        .toast.show { transform: translateX(-50%) translateY(0); }
+        .toast.success { background: var(--green-dark); }
+        .toast.error { background: #DC2626; }
+        .toast.info { background: #3B82F6; }
+
+        /* ══════════ DELETE CONFIRM ══════════ */
+        .confirm-overlay { display: none; position: fixed; inset: 0; background: rgba(15,23,42,.5); backdrop-filter: blur(3px); z-index: 9500; align-items: center; justify-content: center; padding: 1rem; }
+        .confirm-overlay.open { display: flex; animation: fadeIn .15s ease; }
+        .confirm-box { background: white; border-radius: 16px; padding: 2rem; max-width: 360px; width: 100%; text-align: center; box-shadow: 0 24px 60px rgba(0,0,0,.18); }
+        .confirm-box h3 { font-family: 'Almarai', sans-serif; font-size: 1.1rem; font-weight: 800; margin-bottom: .5rem; color: var(--text); }
+        .confirm-box p { font-size: .875rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+        .confirm-actions { display: flex; gap: .75rem; }
+        .btn-confirm-cancel { flex: 1; padding: .75rem; background: #F1F5F9; border: none; border-radius: var(--radius-sm); font-size: .875rem; font-weight: 700; font-family: inherit; cursor: pointer; }
+        .btn-confirm-delete { flex: 1; padding: .75rem; background: linear-gradient(135deg, #EF4444, #DC2626); color: white; border: none; border-radius: var(--radius-sm); font-size: .875rem; font-weight: 700; font-family: inherit; cursor: pointer; }
+
+        /* ══════════ RESPONSIVE ══════════ */
+        @media(max-width:900px){.page{grid-template-columns:1fr}.sidebar{position:static}}
+        @media(max-width:640px){header{padding:1rem}.page{padding:1rem}.hero{padding:1.75rem 1.25rem}.hero h2{font-size:1.4rem}.requests-grid,.skeleton-grid{grid-template-columns:1fr}.filter-row{flex-direction:column;align-items:stretch}.notif-dropdown{min-width:320px;max-width:calc(100vw - 2rem)}}
+    
+        /* ══════════ AVATAR INITIALS FIX ══════════ */
+        .seeker-avatar-sm {
+            font-size: .7rem;
+            font-weight: 800;
+            text-align: center;
+            line-height: 32px;
+        }
+        .user-avatar {
+            font-size: 16px;
+            font-weight: 700;
+            text-align: center;
+            line-height: 40px;
+        }
+        .modal-avatar {
+            font-size: 2rem;
+            font-weight: 800;
+            text-align: center;
+            line-height: 80px;
+        }
+        .notif-user-avatar {
+            font-size: .8rem;
+            font-weight: 800;
+            text-align: center;
+            line-height: 36px;
+        }
+        .offer-comment-avatar {
+            font-size: .75rem;
+            font-weight: 800;
+            text-align: center;
+            line-height: 34px;
+        }
+</style>
+<base target="_blank">
+<base target="_blank">
+<base target="_blank">
+<base target="_blank">
+</head>
+<body>
+
+<!-- ══════════ NEW REQUEST BANNER ══════════ -->
+<div class="new-request-banner" id="newRequestBanner" onclick="dismissNewRequestBanner()" style="display:none">
+    🆕 <span id="newRequestBannerText">طلب مساعدة جديد!</span>
+</div>
+
+<!-- ══════════ HEADER ══════════ -->
+<header>
+    <div class="header-inner">
+        <a href="dashboard.html" class="logo">
+            <div class="logo-mark">🤝</div>
+            <h1>Sa3dni DZ</h1>
+        </a>
+        <div class="header-right">
+            <!-- 1. User Avatar -->
+            <a href="profile.html" class="user-avatar" id="userAvatarBtn">
+                <span id="userAvatarInitial">؟</span>
+            </a>
+            <!-- 2. Language dropdown -->
+            <div class="dropdown-wrapper">
+                <button class="dropdown-btn" id="langBtn" onclick="toggleLang()">
+                    <span id="langFlag">🇩🇿</span>
+                    <span id="langLabel">العربية</span>
+                    <svg class="chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7l5 5 5-5"/></svg>
+                </button>
+                <div class="dropdown-menu" id="langDropdown">
+                    <div class="dropdown-option" id="langOpt-ar" onclick="setLang('ar')">🇩🇿 العربية</div>
+                    <div class="dropdown-option" id="langOpt-fr" onclick="setLang('fr')">🇫🇷 Français</div>
+                    <div class="dropdown-option" id="langOpt-en" onclick="setLang('en')">🇬🇧 English</div>
+                </div>
+            </div>
+            <!-- 3. Role badge -->
+            <div class="role-badge"><span class="role-badge-dot"></span><span id="roleBadgeLabel">أعرض المساعدة</span></div>
+            <!-- 4. Messages icon -->
+            <a href="messages.html" class="icon-btn" aria-label="Messages" style="position:relative;">
+                💬
+                <span class="badge-dot" id="messagesBadge">0</span>
+            </a>
+            <!-- 5. Notifications -->
+            <div class="dropdown-wrapper" id="notifWrapper">
+                <button class="icon-btn" id="notifBell" onclick="toggleNotifDropdown()" aria-label="Notifications">
+                    🔔
+                    <span class="badge-dot" id="notifBadge">0</span>
+                </button>
+                <div class="notif-dropdown" id="notifDropdown">
+                    <div class="notif-header">
+                        <div class="notif-header-left">
+                            <span style="font-size:16px">🔔</span>
+                            <span class="notif-header-title" id="notifTitle">الإشعارات</span>
+                            <span class="notif-live-badge"><span class="notif-live-dot"></span><span id="notifLiveLabel">مباشر</span></span>
+                        </div>
+                        <span class="notif-mark-all" onclick="markAllRead()" id="markAllBtn">تعليم الكل كمقروء</span>
+                    </div>
+                    <div class="notif-tabs">
+                        <div class="notif-tab active" id="tab-all" onclick="switchNotifTab('all')">
+                            <span id="tabAllLabel">الكل</span>
+                            <span class="notif-tab-count" id="tab-count-all">0</span>
+                        </div>
+                        <div class="notif-tab" id="tab-offer" onclick="switchNotifTab('offer')">
+                            <span id="tabOfferLabel">العروض</span>
+                            <span class="notif-tab-count" id="tab-count-offer">0</span>
+                        </div>
+                        <div class="notif-tab" id="tab-message" onclick="switchNotifTab('message')">
+                            <span id="tabMessageLabel">الرسائل</span>
+                            <span class="notif-tab-count" id="tab-count-message">0</span>
+                        </div>
+                        <div class="notif-tab" id="tab-request" onclick="switchNotifTab('request')">
+                            <span id="tabRequestLabel">الطلبات</span>
+                            <span class="notif-tab-count" id="tab-count-request">0</span>
+                        </div>
+                        <div class="notif-tab" id="tab-tool" onclick="switchNotifTab('tool')">
+                            <span id="tabToolLabel">الأدوات</span>
+                            <span class="notif-tab-count" id="tab-count-tool">0</span>
+                        </div>
+                        <div class="notif-tab" id="tab-activity" onclick="switchNotifTab('activity')">
+                            <span id="tabActivityLabel">النشاط</span>
+                            <span class="notif-tab-count" id="tab-count-activity">0</span>
+                        </div>
+                    </div>
+                    <div class="notif-list-body" id="notifList">
+                        <div class="notif-empty"><div class="notif-empty-icon">🔔</div><div id="noNotifsMsg">لا إشعارات</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- ══════════ PAGE ══════════ -->
+<div class="page">
+    <aside class="sidebar">
+        <nav><ul class="nav-list">
+            <li class="nav-item"><a href="helper-home.html" class="nav-link active"><span class="nav-icon">🏠</span><span id="nav_home">الرئيسية</span></a></li>
+            <li class="nav-item"><a href="helper.html" class="nav-link"><span class="nav-icon">➕</span><span id="nav_create">تقديم عرض</span></a></li>
+            <li class="nav-item"><a href="my-posts.html?role=helper" class="nav-link"><span class="nav-icon">📋</span><span data-t="nav_my_offers">عروضي</span></a></li>
+            <li class="nav-item"><a href="messages.html" class="nav-link"><span class="nav-icon">💬</span><span id="nav_messages">الرسائل</span></a></li>
+            <li class="nav-item"><a href="profile.html" class="nav-link"><span class="nav-icon">👤</span><span id="nav_profile">ملفي الشخصي</span></a></li>
+            <li class="nav-item"><a href="Settings.html" class="nav-link"><span class="nav-icon">⚙️</span><span id="nav_settings">الإعدادات</span></a></li>
+            <li class="nav-item"><div class="nav-divider"></div></li>
+            <li class="nav-item"><a href="index.html" class="nav-link" onclick="return confirmLogout()"><span class="nav-icon">🚪</span><span id="nav_logout">تسجيل الخروج</span></a></li>
+        </ul></nav>
+    </aside>
+
+    <main class="main">
+        <div class="hero">
+            <div class="hero-emoji">🤝</div>
+            <h2 id="pageTitle">طلبات المساعدة المتاحة 💪</h2>
+            <p id="pageSub">هؤلاء يحتاجون مساعدتك. أرسل عرضك — يمكنك تعديله أو حذفه لاحقاً.</p>
+        </div>
+
+        <div class="stats-row">
+            <div class="stat-card"><div class="stat-num" id="statTotal">—</div><div class="stat-label" id="statActiveLabel">طلب نشط</div></div>
+            <div class="stat-card"><div class="stat-num" id="statUrgent">—</div><div class="stat-label" id="statUrgentLabel">عاجل</div></div>
+            <div class="stat-card"><div class="stat-num" id="statMine">—</div><div class="stat-label" id="statMineLabel">عروضي المُرسلة</div></div>
+        </div>
+
+        <div class="filter-section">
+            <div class="filter-row">
+                <div class="search-wrap" style="flex:2;min-width:200px;">
+                    <input type="text" class="filter-input" id="searchInput" placeholder="ابحث في الطلبات..." oninput="filterCards()">
+                </div>
+                <select class="filter-select" id="urgencyFilter" onchange="filterCards()"></select>
+                <select class="filter-select" id="wilayaFilter" onchange="onWilayaFilterChange()"></select>
+                <select class="filter-select" id="communeFilter" onchange="filterCards()" disabled></select>
+            </div>
+            <div class="filter-row">
+                <select class="filter-select" id="categoryFilter" onchange="filterCards()" style="flex:1;min-width:200px;"></select>
+            </div>
+            <div class="active-filters" id="activeFilters"></div>
+        </div>
+
+        <div class="skeleton-grid" id="skeletonGrid">
+            <div class="skeleton-card"><div style="display:flex;gap:.75rem;align-items:center"><div class="skeleton-line tall"></div><div style="flex:1"><div class="skeleton-line medium" style="margin-bottom:8px"></div><div class="skeleton-line short"></div></div></div><div class="skeleton-line full"></div><div class="skeleton-line medium"></div></div>
+            <div class="skeleton-card"><div style="display:flex;gap:.75rem;align-items:center"><div class="skeleton-line tall"></div><div style="flex:1"><div class="skeleton-line medium" style="margin-bottom:8px"></div><div class="skeleton-line short"></div></div></div><div class="skeleton-line full"></div><div class="skeleton-line medium"></div></div>
+            <div class="skeleton-card"><div style="display:flex;gap:.75rem;align-items:center"><div class="skeleton-line tall"></div><div style="flex:1"><div class="skeleton-line medium" style="margin-bottom:8px"></div><div class="skeleton-line short"></div></div></div><div class="skeleton-line full"></div><div class="skeleton-line medium"></div></div>
+        </div>
+
+        <div id="requestsSection" style="display:none">
+            <div class="section-header" style="margin-bottom:1rem">
+                <div class="section-title">📋 <span id="sectionTitle">طلبات المساعدة</span></div>
+                <span class="count-badge" id="requestsCount"></span>
+            </div>
+            <div class="requests-grid" id="requestsGrid"></div>
+        </div>
+
+        <div class="empty-state" id="emptyState" style="display:none">
+            <div class="empty-icon">📭</div>
+            <h3 class="empty-title" id="emptyTitle">لا توجد طلبات حالياً</h3>
+            <p class="empty-desc" id="emptyDesc">لم يقدم أحد طلبات بعد.</p>
+        </div>
+    </main>
+</div>
+
+<!-- ══════════ PROFILE MODAL ══════════ -->
+<div class="modal-overlay" id="profileModal" onclick="closeProfileModal(event)">
+    <div class="profile-modal">
+        <button class="modal-close" onclick="closeModal()">×</button>
+        <div class="modal-hero">
+            <div class="modal-avatar" id="modalAvatar"><span id="modalAvatarInitial">?</span></div>
+            <div class="modal-name" id="modalName">—</div>
+            <div class="modal-stars" id="modalStars">☆☆☆☆☆</div>
+            <div class="modal-rating-text" id="modalRatingText"></div>
+        </div>
+        <div class="modal-body">
+            <div class="modal-info-item"><span class="modal-info-icon">📅</span><div><div class="modal-info-label" id="modalJoinedLabel">انضم في</div><div class="modal-info-value" id="modalJoined">—</div></div></div>
+            <div class="modal-info-item"><span class="modal-info-icon">📋</span><div><div class="modal-info-label" id="modalRequestsLabel">إجمالي الطلبات</div><div class="modal-info-value" id="modalRequestsCount">—</div></div></div>
+            <div class="modal-info-item" id="modalLocationItem" style="display:none"><span class="modal-info-icon">📍</span><div><div class="modal-info-label" id="modalLocationLabel">الموقع</div><div class="modal-info-value" id="modalLocation">—</div></div></div>
+        </div>
+        <div class="modal-actions">
+            <button class="modal-btn modal-btn-secondary" onclick="goToMessage()">💬 <span id="modalMsgLabel">رسالة مباشرة</span></button>
+            <a class="modal-btn modal-btn-primary" id="modalProfileLink" href="#">👤 <span id="modalProfileLabel">عرض الملف</span></a>
+            <button class="modal-btn modal-btn-report" onclick="openReportFromModal()" id="modalReportBtn">🚩</button>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════ REPORT MODAL ══════════ -->
+<div class="modal-overlay" id="reportModal" onclick="closeReportModalOutside(event)">
+    <div class="report-modal">
+        <div class="report-modal-header">
+            <h3 id="reportModalTitle">🚩 الإبلاغ عن محتوى</h3>
+            <button class="report-modal-close" onclick="closeReportModal()">×</button>
+        </div>
+        <div class="report-modal-body">
+            <div class="report-target-info">⚠️ <span id="reportTargetText">—</span></div>
+            <div class="report-reasons-label" id="reportReasonsLabel">اختر سبب الإبلاغ:</div>
+            <div class="report-reasons-grid" id="reportReasonsGrid"></div>
+            <div>
+                <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:.4rem" id="reportDetailsLabel">تفاصيل إضافية (اختياري)</div>
+                <textarea class="offer-panel textarea" id="reportDetailsText" rows="3" placeholder="اكتب أي تفاصيل..." style="width:100%;padding:.6rem .9rem;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-family:inherit;font-size:.82rem;color:var(--text);background:#FAFAFA;outline:none;resize:none;min-height:60px;"></textarea>
+            </div>
+        </div>
+        <div class="report-modal-actions">
+            <button class="btn-report-cancel" onclick="closeReportModal()" id="reportCancelBtn">إلغاء</button>
+            <button class="btn-report-submit" onclick="submitReport()" id="reportSubmitBtn">🚩 إرسال البلاغ</button>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════ DELETE CONFIRM ══════════ -->
+<div class="confirm-overlay" id="confirmOverlay">
+    <div class="confirm-box">
+         <div style="font-size:40px;margin-bottom:.75rem">🗑️</div>
+        <h3 id="confirmTitle">حذف العرض؟</h3>
+        <p id="confirmDesc">هل أنت متأكد من حذف هذا العرض؟ لا يمكن التراجع.</p>
+        <div class="confirm-actions">
+            <button class="btn-confirm-cancel" onclick="closeConfirm()">إلغاء</button>
+            <button class="btn-confirm-delete" onclick="confirmDeleteOffer()">حذف</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL='https://luxfkqjlslktxclbogrc.supabase.co';
+const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx1eGZrcWpsc2xrdHhjbGJvZ3JjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY2MzAwNjAsImV4cCI6MjA5MjIwNjA2MH0._DIPhex_2XFBzfy_5m63Ql-F9zumZCVoGwwgXjtmAGU';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+let allRequests=[], allNotifs=[], currentUserId=null, currentUserProfileId=null, currentUserProfileName=null, currentUserAvatar=null;
+let currentLang=localStorage.getItem('sa3dni_lang')||'ar';
+let activeModalSeeker=null, notifChannel=null, msgChannel=null, requestsChannel=null;
+let myOffersByPost={};
+let reportContext={type:null,postId:null,reportedUserId:null,reportedProfileId:null,label:''};
+let selectedReportReason=null;
+let pendingDeleteOfferId=null, pendingDeletePostId=null;
+let currentNotifTab='all';
+let _bannerTimer=null;
+
+const WILAYAS=["أدرار","الشلف","الأغواط","أم البواقي","باتنة","بجاية","بسكرة","بشار","البليدة","البويرة","تمنراست","تبسة","تلمسان","تيارت","تيزي وزو","الجزائر","الجلفة","جيجل","سطيف","سعيدة","سكيكدة","سيدي بلعباس","عنابة","قالمة","قسنطينة","المدية","مستغانم","المسيلة","معسكر","ورقلة","وهران","البيض","إليزي","برج بوعريريج","بومرداس","الطارف","تندوف","تيسمسيلت","الوادي","خنشلة","سوق أهراس","تيبازة","ميلة","عين الدفلى","النعامة","عين تموشنت","غرداية","غليزان","المغير","المنيعة","أولاد جلال","برج باجي مختار","بني عباس","تيميمون","تقرت","جانت","عين صالح","عين قزام"];
+const COMMUNES_BY_WILAYA={"تلمسان":["تلمسان","مغنية","غزاوت","بني صاف","رمشي","فلاوسن","سبدو","بني سنوس"],"وهران":["وهران","عين الترك","مرسى الكبير","أرزيو","بطيوة","سيق"],"الجزائر":["باب الوادي","الحراش","الأبيار","بئر مراد رايس","درارية","بوزريعة","المحمدية","القبة"],"قسنطينة":["قسنطينة","الخروب","عين سمارة","حامة بوزيان"]};
+const CATEGORY_ICONS={repair:'🔧',transport:'🚗',tutoring:'📚',health:'💊',food:'🍽️',tech:'💻',manual:'💪',other:'📦',construction:'🏗️',farming:'🌾',animals:'🐾',sports:'⚽',cleaning:'🧹',mechanical:'⚙️',electrical:'⚡',safety:'🦺',outdoor:'🏕️',camping:'⛺',tools:'🛠️',eco:'♻️'};
+const CATEGORY_KEYS=['repair','transport','tutoring','health','food','tech','manual','construction','farming','animals','sports','cleaning','mechanical','electrical','safety','outdoor','camping','tools','eco','other'];
+
+const TRANSLATIONS={
+    ar:{dir:'rtl',lang:'ar',flag:'🇩🇿',label:'العربية',role_helper:'أعرض المساعدة',
+        nav_home:'الرئيسية',nav_create:'تقديم عرض',nav_my_offers:'عروضي',nav_messages:'الرسائل',nav_profile:'ملفي الشخصي',nav_settings:'الإعدادات',nav_logout:'تسجيل الخروج',
+        logout_confirm:'هل تريد تسجيل الخروج؟',page_title:'طلبات المساعدة المتاحة 💪',page_sub:'هؤلاء يحتاجون مساعدتك. أرسل عرضك — يمكنك تعديله أو حذفه لاحقاً.',
+        stat_active:'طلب نشط',stat_urgent:'عاجل',stat_mine:'عروضي المُرسلة',
+        section_title:'طلبات المساعدة',count_label:'طلب',
+        notif_title:'الإشعارات',notif_live:'مباشر',mark_all:'تعليم الكل كمقروء',no_notifs:'لا إشعارات',
+        tab_all:'الكل',tab_offer:'العروض',tab_message:'الرسائل',tab_request:'الطلبات',
+        ago_min:'د',ago_hr:'س',ago_day:'ي',ago_now:'الآن',
+        empty_title:'لا توجد طلبات حالياً',empty_desc:'لم يقدم أحد طلبات بعد.',
+        search_ph:'ابحث في الطلبات...',all_cats:'كل التصنيفات',all_wilayas:'كل الولايات',all_communes:'كل البلديات',all_urgencies:'كل المستويات',
+        urg_1:'🟢 عادي',urg_2:'🟠 متوسط',urg_3:'🚨 عاجل جداً',
+        btn_offer:'✋ أرسل عرضاً',btn_offer_sent:'✅ عرضك مُرسل',btn_offer_own:'📌 طلبك',
+        offer_msg_ph:'اكتب رسالتك للمحتاج...',offer_price_ph:'السعر (دج)',offer_free_label:'مجاني 🎁',
+        btn_cancel:'إلغاء',btn_send:'إرسال ✓',
+        status_pending:'قيد الانتظار',status_accepted:'مقبول',status_rejected:'مرفوض',
+        offers_toggle:'العروض',no_offers_yet:'لا توجد عروض بعد',
+        btn_edit:'تعديل',btn_delete:'حذف',btn_save:'حفظ',btn_cancel_edit:'إلغاء',
+        modal_joined:'انضم في',modal_requests:'إجمالي الطلبات',modal_location:'الموقع',modal_msg:'رسالة مباشرة',modal_profile:'عرض الملف',
+        seeker_unknown:'مستخدم',no_rating:'بدون تقييم',
+        clear_all:'مسح الكل',
+        active_filter_cat:'التصنيف',active_filter_wilaya:'الولاية',active_filter_commune:'البلدية',active_filter_urg:'الأولوية',
+        cat_repair:'صيانة',cat_transport:'نقل',cat_tutoring:'تعليم',cat_health:'صحة',cat_food:'طعام',cat_tech:'تقنية',cat_manual:'أعمال يدوية',cat_construction:'معدات بناء',cat_farming:'معدات فلاحية',cat_animals:'مستلزمات حيوانات',cat_sports:'معدات رياضية',cat_cleaning:'أدوات تنظيف',cat_mechanical:'أدوات ميكانيكية',cat_electrical:'أدوات كهربائية',cat_safety:'معدات سلامة',cat_outdoor:'معدات خارجية',cat_camping:'معدات تخييم',cat_tools:'أدوات إصلاح',cat_eco:'أدوات صديقة للبيئة',cat_other:'أخرى',
+        confirm_delete_title:'حذف العرض؟',confirm_delete_desc:'هل أنت متأكد من حذف هذا العرض؟ لا يمكن التراجع.',
+        offer_deleted:'تم حذف العرض',offer_updated:'تم تعديل العرض',offer_sent:'✅ تم إرسال عرضك بنجاح',
+        report_modal_title:'🚩 الإبلاغ عن محتوى',report_modal_title_user:'🚩 الإبلاغ عن مستخدم',
+        report_target_listing:'الإبلاغ عن الطلب:',report_target_user:'الإبلاغ عن المستخدم:',
+        report_reasons_label:'اختر سبب الإبلاغ:',report_cancel:'إلغاء',report_submit:'🚩 إرسال البلاغ',
+        report_success:'✅ تم إرسال البلاغ.',report_error:'حدث خطأ.',report_select_reason:'يرجى اختيار سبب.',
+        new_request_banner:'🆕 طلب مساعدة جديد! انقر للتحديث',
+        notif_offer_sent:'أرسل لك عرضاً',notif_accepted:'قبل عرضك',notif_rejected:'رفض عرضك',notif_message:'أرسل لك رسالة',notif_new_request:'نشر طلب مساعدة جديد',
+        tab_tool:'الأدوات',tab_activity:'النشاط',
+        notif_rating_received:'أضاف لك تقييماً',notif_rating_updated:'عدّل تقييمك',
+        notif_offer_accepted:'تم قبول عرضك ✅',notif_offer_rejected:'تم رفض عرضك ❌',notif_offer_edited:'عدّل عرضه في طلبك',notif_offer_withdrawn:'سحب عرضه من طلبك 🚫',
+        notif_tool_borrowed:'طلب استعارة أداتك',notif_tool_returned:'أعاد الأداة التي استعارها',notif_tool_approved:'وافق على طلب الاستعارة',notif_tool_cancelled:'ألغى طلب الاستعارة',notif_tool_overdue:'موعد إعادة الأداة تجاوز المهلة',
+        notif_account_welcome:'مرحباً بك في Sa3dni DZ!',notif_account_verified:'تم التحقق من حسابك',notif_account_flagged:'تم الإبلاغ عن نشاط في حسابك',notif_account_update:'تم تحديث بيانات حسابك',
+    },
+    fr:{dir:'ltr',lang:'fr',flag:'🇫🇷',label:'Français',role_helper:"J'offre mon aide",
+        nav_home:'Accueil',nav_create:'Proposer',nav_my_offers:'Mes offres',nav_messages:'Messages',nav_profile:'Mon profil',nav_settings:'Paramètres',nav_logout:'Déconnexion',
+        logout_confirm:'Voulez-vous vous déconnecter?',page_title:'Demandes disponibles 💪',page_sub:'Envoyez votre offre — vous pouvez la modifier ou la supprimer.',
+        stat_active:'demande active',stat_urgent:'urgent',stat_mine:'mes offres envoyées',
+        section_title:"Demandes d'aide",count_label:'demande',
+        notif_title:'Notifications',notif_live:'Direct',mark_all:'Tout marquer lu',no_notifs:'Aucune notification',
+        tab_all:'Tout',tab_offer:'Offres',tab_message:'Messages',tab_request:'Demandes',
+        ago_min:'m',ago_hr:'h',ago_day:'j',ago_now:'maintenant',
+        empty_title:"Aucune demande",empty_desc:'Aucune demande publiée.',
+        search_ph:'Rechercher...',all_cats:'Toutes catégories',all_wilayas:'Toutes wilayas',all_communes:'Toutes communes',all_urgencies:'Toutes priorités',
+        urg_1:'🟢 Normal',urg_2:'🟠 Moyen',urg_3:'🚨 Très urgent',
+        btn_offer:'✋ Envoyer offre',btn_offer_sent:'✅ Offre envoyée',btn_offer_own:'📌 Votre demande',
+        offer_msg_ph:'Votre message...',offer_price_ph:'Prix (DA)',offer_free_label:'Gratuit 🎁',
+        btn_cancel:'Annuler',btn_send:'Envoyer ✓',
+        status_pending:'En attente',status_accepted:'Accepté',status_rejected:'Refusé',
+        offers_toggle:'Offres',no_offers_yet:'Aucune offre',
+        btn_edit:'Modifier',btn_delete:'Supprimer',btn_save:'Sauvegarder',btn_cancel_edit:'Annuler',
+        modal_joined:'Inscrit en',modal_requests:'Total demandes',modal_location:'Localisation',modal_msg:'Message direct',modal_profile:'Voir profil',
+        seeker_unknown:'Utilisateur',no_rating:'Pas de note',
+        clear_all:'Effacer tout',
+        active_filter_cat:'Catégorie',active_filter_wilaya:'Wilaya',active_filter_commune:'Commune',active_filter_urg:'Priorité',
+        cat_repair:'Réparation',cat_transport:'Transport',cat_tutoring:'Éducation',cat_health:'Santé',cat_food:'Nourriture',cat_tech:'Technologie',cat_manual:'Travaux manuels',cat_construction:'Construction',cat_farming:'Agriculture',cat_animals:'Animaux',cat_sports:'Sport',cat_cleaning:'Nettoyage',cat_mechanical:'Mécanique',cat_electrical:'Électrique',cat_safety:'Sécurité',cat_outdoor:'Extérieur',cat_camping:'Camping',cat_tools:'Outils',cat_eco:'Écologique',cat_other:'Autre',
+        confirm_delete_title:"Supprimer l'offre?",confirm_delete_desc:'Êtes-vous sûr?',
+        offer_deleted:'Offre supprimée',offer_updated:'Offre modifiée',offer_sent:'✅ Offre envoyée avec succès',
+        report_modal_title:'🚩 Signaler un contenu',report_modal_title_user:'🚩 Signaler un utilisateur',
+        report_target_listing:'Signaler la demande:',report_target_user:"Signaler l'utilisateur:",
+        report_reasons_label:'Choisissez la raison:',report_cancel:'Annuler',report_submit:'🚩 Envoyer',
+        report_success:'✅ Rapport envoyé.',report_error:'Erreur.',report_select_reason:'Choisissez une raison.',
+        new_request_banner:'🆕 Nouvelle demande! Cliquez pour actualiser',
+        notif_offer_sent:'vous a envoyé une offre',notif_accepted:'a accepté votre offre',notif_rejected:'a refusé votre offre',notif_message:'vous a envoyé un message',notif_new_request:'a publié une nouvelle demande',
+        tab_tool:'Outils',tab_activity:'Activité',
+        notif_rating_received:'vous a attribué une note',notif_rating_updated:'a modifié votre note',
+        notif_offer_accepted:'Votre offre a été acceptée ✅',notif_offer_rejected:'Votre offre a été refusée ❌',notif_offer_edited:'a modifié son offre sur votre demande',notif_offer_withdrawn:'a retiré son offre de votre demande 🚫',
+        notif_tool_borrowed:'a demandé à emprunter votre outil',notif_tool_returned:'a retourné l\'outil emprunté',notif_tool_approved:'a approuvé la demande d\'emprunt',notif_tool_cancelled:'a annulé la demande d\'emprunt',notif_tool_overdue:'la date de retour de l\'outil est dépassée',
+        notif_account_welcome:'Bienvenue sur Sa3dni DZ!',notif_account_verified:'Votre compte est vérifié',notif_account_flagged:'Activité signalée sur votre compte',notif_account_update:'Vos informations ont été mises à jour',
+    },
+    en:{dir:'ltr',lang:'en',flag:'🇬🇧',label:'English',role_helper:'Offering Help',
+        nav_home:'Home',nav_create:'Post Offer',nav_my_offers:'My Offers',nav_messages:'Messages',nav_profile:'My Profile',nav_settings:'Settings',nav_logout:'Log out',
+        logout_confirm:'Do you want to log out?',page_title:'Available Help Requests 💪',page_sub:'These people need your help. Send your offer — you can edit or delete it later.',
+        stat_active:'active request',stat_urgent:'urgent',stat_mine:'my sent offers',
+        section_title:'Help Requests',count_label:'request',
+        notif_title:'Notifications',notif_live:'Live',mark_all:'Mark all read',no_notifs:'No notifications',
+        tab_all:'All',tab_offer:'Offers',tab_message:'Messages',tab_request:'Requests',
+        ago_min:'m',ago_hr:'h',ago_day:'d',ago_now:'just now',
+        empty_title:'No requests yet',empty_desc:'No requests posted yet.',
+        search_ph:'Search requests...',all_cats:'All Categories',all_wilayas:'All Wilayas',all_communes:'All Communes',all_urgencies:'All priorities',
+        urg_1:'🟢 Normal',urg_2:'🟠 Moderate',urg_3:'🚨 Very Urgent',
+        btn_offer:'✋ Send Offer',btn_offer_sent:'✅ Offer Sent',btn_offer_own:'📌 Your Request',
+        offer_msg_ph:'Write your message...',offer_price_ph:'Price (DA)',offer_free_label:'Free 🎁',
+        btn_cancel:'Cancel',btn_send:'Send ✓',
+        status_pending:'Pending',status_accepted:'Accepted',status_rejected:'Rejected',
+        offers_toggle:'Offers',no_offers_yet:'No offers yet',
+        btn_edit:'Edit',btn_delete:'Delete',btn_save:'Save',btn_cancel_edit:'Cancel',
+        modal_joined:'Joined',modal_requests:'Total requests',modal_location:'Location',modal_msg:'Direct Message',modal_profile:'View Profile',
+        seeker_unknown:'User',no_rating:'No rating',
+        clear_all:'Clear all',
+        active_filter_cat:'Category',active_filter_wilaya:'Wilaya',active_filter_commune:'Commune',active_filter_urg:'Priority',
+        cat_repair:'Repair',cat_transport:'Transport',cat_tutoring:'Tutoring',cat_health:'Health',cat_food:'Food',cat_tech:'Tech',cat_manual:'Manual Work',cat_construction:'Construction',cat_farming:'Farming',cat_animals:'Animals',cat_sports:'Sports',cat_cleaning:'Cleaning',cat_mechanical:'Mechanical',cat_electrical:'Electrical',cat_safety:'Safety',cat_outdoor:'Outdoor',cat_camping:'Camping',cat_tools:'Tools',cat_eco:'Eco',cat_other:'Other',
+        confirm_delete_title:'Delete Offer?',confirm_delete_desc:'Are you sure? This cannot be undone.',
+        offer_deleted:'Offer deleted',offer_updated:'Offer updated',offer_sent:'✅ Offer sent successfully',
+        report_modal_title:'🚩 Report Content',report_modal_title_user:'🚩 Report User',
+        report_target_listing:'Reporting request:',report_target_user:'Reporting user:',
+        report_reasons_label:'Choose a reason:',report_cancel:'Cancel',report_submit:'🚩 Submit Report',
+        report_success:'✅ Report submitted.',report_error:'Error.',report_select_reason:'Please select a reason.',
+        new_request_banner:'🆕 New help request! Click to refresh',
+        notif_offer_sent:'sent you an offer',notif_accepted:'accepted your offer',notif_rejected:'rejected your offer',notif_message:'sent you a message',notif_new_request:'posted a new request',
+        tab_tool:'Tools',tab_activity:'Activity',
+        notif_rating_received:'gave you a rating',notif_rating_updated:'updated your rating',
+        notif_offer_accepted:'Your offer was accepted ✅',notif_offer_rejected:'Your offer was rejected ❌',notif_offer_edited:'updated their offer on your request',notif_offer_withdrawn:'withdrew their offer from your request 🚫',
+        notif_tool_borrowed:'requested to borrow your tool',notif_tool_returned:'returned the borrowed tool',notif_tool_approved:'approved the borrow request',notif_tool_cancelled:'cancelled the borrow request',notif_tool_overdue:'tool return deadline has passed',
+        notif_account_welcome:'Welcome to Sa3dni DZ!',notif_account_verified:'Your account has been verified',notif_account_flagged:'Activity flagged on your account',notif_account_update:'Your account information was updated',
+    }
+};
+
+const REPORT_REASONS={
+    ar:[{value:'spam',title:'محتوى مزعج',desc:'إعلانات أو بريد عشوائي'},{value:'misleading',title:'معلومات مضللة',desc:'معلومات غير دقيقة'},{value:'inappropriate',title:'محتوى غير لائق',desc:'ينتهك قواعد المجتمع'},{value:'fake',title:'طلب وهمي',desc:'طلب مزيف أو احتيال'},{value:'harassment',title:'تحرش أو إساءة',desc:'محتوى مسيء أو تهديدي'},{value:'other',title:'سبب آخر',desc:'سبب آخر'}],
+    fr:[{value:'spam',title:'Spam',desc:'Spam ou annonces'},{value:'misleading',title:'Trompeur',desc:'Informations inexactes'},{value:'inappropriate',title:'Inapproprié',desc:'Viole les règles'},{value:'fake',title:'Arnaque',desc:'Demande fictive'},{value:'harassment',title:'Harcèlement',desc:'Contenu abusif'},{value:'other',title:'Autre',desc:'Autre raison'}],
+    en:[{value:'spam',title:'Spam',desc:'Spam or ads'},{value:'misleading',title:'Misleading',desc:'Inaccurate info'},{value:'inappropriate',title:'Inappropriate',desc:'Violates guidelines'},{value:'fake',title:'Fake/Scam',desc:'Fake request'},{value:'harassment',title:'Harassment',desc:'Abusive content'},{value:'other',title:'Other',desc:'Other reason'}]
+};
+
+/* ══════ SENDER PROFILE CACHE ══════ */
+/* FIX: Cache sender profiles to resolve "unknown user" */
+const _senderCache = {};
+async function getSenderProfile(authUserId) {
+    if (!authUserId) return {name: T('seeker_unknown'), avatar: '', profileId: ''};
+    if (_senderCache[authUserId]) return _senderCache[authUserId];
+
+    let data = null;
+
+    // Try auth_user_id first (most common case)
+    const {data: byAuth} = await db.from('profiles').select('id,full_name,email,avatar_url,auth_user_id').eq('auth_user_id', authUserId).maybeSingle();
+    if (byAuth) {
+        data = byAuth;
+    } else {
+        // Fallback: try by profile id (in case seeker_id is profile id)
+        const {data: byId} = await db.from('profiles').select('id,full_name,email,avatar_url,auth_user_id').eq('id', authUserId).maybeSingle();
+        if (byId) data = byId;
+    }
+
+    const name = (data?.full_name||'').trim() || (data?.email ? data.email.split('@')[0] : '') || T('seeker_unknown');
+    const result = {name, avatar: data?.avatar_url||'', profileId: data?.id||'', authUserId: data?.auth_user_id||authUserId};
+    _senderCache[authUserId] = result;
+    // Also cache by auth_user_id if different
+    if (data?.auth_user_id && data.auth_user_id !== authUserId) {
+        _senderCache[data.auth_user_id] = result;
+    }
+    return result;
+}
+
+function T(k){return TRANSLATIONS[currentLang]?.[k]||k;}
+function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));}
+function escapeAttr(v){return escapeHTML(v);}
+
+let _toastTimer;
+function showToast(msg,type=''){const el=document.getElementById('toast');el.textContent=msg;el.className='toast show'+(type?' '+type:'');clearTimeout(_toastTimer);_toastTimer=setTimeout(()=>{el.className='toast';},3500);}
+function urgTier(u){return u<=1?1:u===2?2:3;}
+function timeAgo(d){const m=Math.floor((Date.now()-new Date(d))/60000);if(m<1)return T('ago_now');if(m<60)return m+T('ago_min');if(m<1440)return Math.floor(m/60)+T('ago_hr');return Math.floor(m/1440)+T('ago_day');}
+
+/* ══════ FILTERS ══════ */
+function buildUrgencyFilter(){const sel=document.getElementById('urgencyFilter'),cur=sel.value;sel.innerHTML=`<option value="">${T('all_urgencies')}</option>`+[1,2,3].map(n=>`<option value="${n}"${String(n)===cur?' selected':''}>${T('urg_'+n)}</option>`).join('');}
+function buildWilayaFilter(){const sel=document.getElementById('wilayaFilter'),cur=sel.value;sel.innerHTML=`<option value="">${T('all_wilayas')}</option>`+WILAYAS.map(w=>`<option value="${escapeAttr(w)}"${w===cur?' selected':''}>${escapeHTML(w)}</option>`).join('');}
+function buildCommuneFilter(wilaya){const sel=document.getElementById('communeFilter'),cur=sel.value;if(!wilaya||!COMMUNES_BY_WILAYA[wilaya]){sel.innerHTML=`<option value="">${T('all_communes')}</option>`;sel.disabled=true;return;}sel.disabled=false;sel.innerHTML=`<option value="">${T('all_communes')}</option>`+COMMUNES_BY_WILAYA[wilaya].map(c=>`<option value="${escapeAttr(c)}"${c===cur?' selected':''}>${escapeHTML(c)}</option>`).join('');}
+function buildCategoryFilter(){const sel=document.getElementById('categoryFilter'),cur=sel.value;sel.innerHTML=`<option value="">${T('all_cats')}</option>`+CATEGORY_KEYS.map(k=>`<option value="${k}"${k===cur?' selected':''}>${CATEGORY_ICONS[k]} ${T('cat_'+k)}</option>`).join('');}
+function onWilayaFilterChange(){buildCommuneFilter(document.getElementById('wilayaFilter').value);filterCards();}
+
+function updateActiveFilterChips(){
+    const container=document.getElementById('activeFilters');
+    const chips=[];
+    const cat=document.getElementById('categoryFilter').value;
+    const wilaya=document.getElementById('wilayaFilter').value;
+    const commune=document.getElementById('communeFilter').value;
+    const urg=document.getElementById('urgencyFilter').value;
+    if(cat)chips.push({label:`${T('active_filter_cat')}: ${CATEGORY_ICONS[cat]||''} ${T('cat_'+cat)}`,clear:()=>{document.getElementById('categoryFilter').value='';filterCards();}});
+    if(wilaya)chips.push({label:`${T('active_filter_wilaya')}: ${wilaya}`,clear:()=>{document.getElementById('wilayaFilter').value='';buildCommuneFilter('');filterCards();}});
+    if(commune)chips.push({label:`${T('active_filter_commune')}: ${commune}`,clear:()=>{document.getElementById('communeFilter').value='';filterCards();}});
+    if(urg)chips.push({label:`${T('active_filter_urg')}: ${T('urg_'+urg)}`,clear:()=>{document.getElementById('urgencyFilter').value='';filterCards();}});
+    if(!chips.length){container.innerHTML='';return;}
+    container.innerHTML=chips.map((c,i)=>`<span class="filter-chip">${escapeHTML(c.label)}<button onclick="clearChip(${i})">×</button></span>`).join('')+`<button class="clear-all-btn" onclick="clearAllFilters()">${T('clear_all')}</button>`;
+    container._chipClears=chips.map(c=>c.clear);
+}
+function clearChip(i){const c=document.getElementById('activeFilters');if(c._chipClears&&c._chipClears[i])c._chipClears[i]();}
+function clearAllFilters(){document.getElementById('searchInput').value='';['categoryFilter','wilayaFilter','urgencyFilter'].forEach(id=>document.getElementById(id).value='');buildCommuneFilter('');document.getElementById('communeFilter').value='';filterCards();}
+
+function filterCards(){
+    const q=document.getElementById('searchInput').value.toLowerCase();
+    const cat=document.getElementById('categoryFilter').value;
+    const wilaya=document.getElementById('wilayaFilter').value;
+    const commune=document.getElementById('communeFilter').value;
+    const urg=document.getElementById('urgencyFilter').value;
+    const filtered=allRequests.filter(r=>{
+        if(cat&&r.category!==cat)return false;
+        if(wilaya&&r.wilaya!==wilaya)return false;
+        if(commune&&r.commune!==commune)return false;
+        if(urg&&urgTier(r.urgency||1)!==parseInt(urg))return false;
+        if(q){const hay=((r.title||'')+' '+(r.description||'')+' '+(r.wilaya||'')+' '+(r.commune||'')).toLowerCase();if(!hay.includes(q))return false;}
+        return true;
+    });
+    renderCards(filtered);
+    updateActiveFilterChips();
+    updateStats(filtered);
+}
+
+/* ══════ RENDER CARDS ══════ */
+function renderCards(list,newCardId=null){
+    const grid=document.getElementById('requestsGrid'),section=document.getElementById('requestsSection'),empty=document.getElementById('emptyState'),countEl=document.getElementById('requestsCount');
+    if(!list.length){section.style.display='none';empty.style.display='block';return;}
+    section.style.display='block';empty.style.display='none';
+    countEl.textContent=`${list.length} ${T('count_label')}`;
+    const urgL={1:'🟢',2:'🟠',3:'🚨'};
+    grid.innerHTML=list.map(r=>{
+        const icon=CATEGORY_ICONS[r.category]||'📦';
+        const ul=urgTier(r.urgency||1);
+        const isOwn=r.seeker_id===currentUserId||r._seekerAuthId===currentUserId;
+        const myOfferId=myOffersByPost[r.id];
+        const hasMine=!!myOfferId;
+
+        /* FIX: name cascade — full_name → email prefix → fallback */
+        /* FIX: Better seeker name resolution with cache fallback */
+        let seekerName = (r._seekerName || '').trim();
+        let seekerAvatar = r._seekerAvatar || '';
+        let seekerProfileId = r._seekerProfileId || '';
+
+        // If name is empty, try to resolve from cache
+        if (!seekerName && r.seeker_id && _senderCache[r.seeker_id]) {
+            seekerName = (_senderCache[r.seeker_id].name || '').trim();
+            seekerAvatar = _senderCache[r.seeker_id].avatar || '';
+            seekerProfileId = _senderCache[r.seeker_id].profileId || '';
+        }
+
+        // Final fallback to translation key
+        if (!seekerName) seekerName = T('seeker_unknown');
+        const seekerInitial=seekerName.charAt(0).toUpperCase()||'م';
+        const seekerAvatarHTML=seekerAvatar
+            ?`<div class="seeker-avatar-sm"><img src="${escapeAttr(seekerAvatar)}" alt=""></div>`
+            :`<div class="seeker-avatar-sm">${escapeHTML(seekerInitial)}</div>`;
+
+        const rv=Number(r._seekerRating),hasR=Number.isFinite(rv)&&rv>0;
+        const fs=hasR?Math.floor(rv):0,hs=hasR&&(rv-fs)>=.5?1:0,es=hasR?Math.max(0,5-fs-hs):5;
+        const ratingLine=hasR?`<div class="seeker-stars">${'★'.repeat(fs)+(hs?'½':'')+'☆'.repeat(es)} ${rv.toFixed(1)}</div>`:`<div class="seeker-no-rating">${T('no_rating')}</div>`;
+        const locationStr=[r.commune,r.wilaya].filter(Boolean).join('، ')||(r.location||'');
+        const pills=[];
+        if(locationStr)pills.push(`<span class="pill pill-loc">📍 ${escapeHTML(locationStr)}</span>`);
+        if(r.price_unit)pills.push(`<span class="pill pill-unit">📐 ${escapeHTML(r.price_unit)}</span>`);
+        if(r.created_at){const d=new Date(r.created_at);pills.push(`<span class="pill pill-date">📅 ${d.toLocaleDateString(currentLang==='ar'?'ar-DZ':currentLang==='fr'?'fr-FR':'en-GB',{day:'numeric',month:'short'})}</span>`);}
+        const seekerData=`data-sid="${escapeAttr(r.seeker_id||r._seekerAuthId||'')}" data-spid="${escapeAttr(seekerProfileId||r._seekerProfileId||'')}" data-sname="${escapeAttr(seekerName)}" data-savatar="${escapeAttr(seekerAvatar||'')}" data-srating="${escapeAttr(hasR?rv.toFixed(1):'-')}" data-srcount="${escapeAttr(String(r._seekerRatingCount||0))}"`;
+        let actionBtn='';
+        if(isOwn) actionBtn=`<button class="btn-offer own" disabled>${T('btn_offer_own')}</button>`;
+        else if(hasMine) actionBtn=`<button class="btn-offer sent" onclick="toggleOfferPanel('${escapeAttr(r.id)}')">${T('btn_offer_sent')}</button>`;
+        else actionBtn=`<button class="btn-offer" onclick="toggleOfferPanel('${escapeAttr(r.id)}')">${T('btn_offer')}</button>`;
+        const msgSeekerBtn=(!isOwn&&hasMine)?`<button class="btn-msg-seeker" onclick="goToSeekerDirect('${escapeAttr(seekerProfileId||r._seekerProfileId||'')}')" title="${T('modal_msg')}">💬</button>`:'';
+        const reportBtn=!isOwn?`<button class="btn-report-card" onclick="openReportListing('${escapeAttr(r.id)}','${escapeAttr(r.title||'')}','${escapeAttr(r.seeker_id||'')}','${escapeAttr(seekerProfileId||r._seekerProfileId||'')}','${escapeAttr(seekerName)}')" title="إبلاغ">🚩</button>`:'';
+        const offerPanelHTML=`<div class="offer-panel" id="panel-${escapeAttr(r.id)}">
+            <div>
+                <label>${T('offer_msg_ph')}</label>
+                <textarea id="msg-${escapeAttr(r.id)}" placeholder="${T('offer_msg_ph')}" rows="3"></textarea>
+            </div>
+            <div class="pricing-row">
+                <div>
+                    <label>${T('offer_price_ph')}</label>
+                    <input type="number" id="price-${escapeAttr(r.id)}" placeholder="${T('offer_price_ph')}" min="0">
+                </div>
+                <label class="free-toggle">
+                    <input type="checkbox" id="free-${escapeAttr(r.id)}" onchange="toggleFreeCheck('${escapeAttr(r.id)}')">
+                    <span style="font-size:.72rem;">${T('offer_free_label')}</span>
+                </label>
+            </div>
+            <div class="offer-panel-actions">
+                <button class="btn-cancel-sm" onclick="toggleOfferPanel('${escapeAttr(r.id)}')">${T('btn_cancel')}</button>
+                <button class="btn-send" onclick="sendOffer('${escapeAttr(r.id)}')">${T('btn_send')}</button>
+            </div>
+        </div>`;
+        const offerCount=r._offerCount||0;
+        const isNewCard=r.id===newCardId;
+        return `<div class="request-card${isNewCard?' new-card-highlight':''}" id="card-${escapeAttr(r.id)}">
+            <div class="card-accent urg-${ul}"></div>
+            <div class="card-body">
+                <div class="card-head">
+                    <div class="card-icon-wrap">
+                        <div class="card-icon-badge">${icon}</div>
+                        <div class="card-title-wrap">
+                            <div class="card-title">${escapeHTML(r.title||'—')}</div>
+                            <div class="card-cat-label">${T('cat_'+(r.category||'other'))}</div>
+                        </div>
+                    </div>
+                    <div class="card-head-right">
+                        <span class="urgency-badge urg-${ul}">${urgL[ul]} ${T('urg_'+ul)}</span>
+                        ${reportBtn}
+                    </div>
+                </div>
+                ${r.description?`<div class="card-desc">${escapeHTML(r.description)}</div>`:''}
+                ${pills.length?`<div class="info-pills">${pills.join('')}</div>`:''}
+            </div>
+            <div class="card-seeker-row">
+                <div class="seeker-info" onclick="openProfileModal(this)" ${seekerData}>
+                    ${seekerAvatarHTML}
+                    <div>
+                        <div class="seeker-name">${escapeHTML(seekerName)}</div>
+                        ${ratingLine}
+                    </div>
+                </div>
+                <div class="card-actions">
+                    ${msgSeekerBtn}
+                    ${actionBtn}
+                </div>
+            </div>
+            ${offerPanelHTML}
+            <div class="offers-comments-section" id="offers-section-${escapeAttr(r.id)}">
+                <button class="offers-comments-toggle" onclick="toggleOffersComments('${escapeAttr(r.id)}')">
+                    <span class="offers-comments-toggle-left">💬 ${T('offers_toggle')} <span id="offers-count-badge-${escapeAttr(r.id)}" style="background:var(--green-light);color:#065F46;padding:1px 7px;border-radius:10px;font-size:11px;font-weight:700;border:1px solid var(--green-border);">${offerCount}</span></span>
+                    <span style="font-size:11px;color:var(--text-light)">▼</span>
+                </button>
+                <div class="offers-comments-list" id="offers-list-${escapeAttr(r.id)}"></div>
+            </div>
+        </div>`;
+    }).join('');
+}
+function updateStats(filtered){
+    document.getElementById('statTotal').textContent=filtered.length;
+    document.getElementById('statUrgent').textContent=filtered.filter(r=>urgTier(r.urgency||1)===3).length;
+    document.getElementById('statMine').textContent=Object.keys(myOffersByPost).length;
+}
+
+/* ══════ OFFER PANEL ══════ */
+function toggleOfferPanel(postId){
+    const panel=document.getElementById('panel-'+postId);
+    if(!panel)return;
+    panel.classList.toggle('open');
+    if(panel.classList.contains('open'))panel.querySelector('textarea').focus();
+}
+function toggleFreeCheck(postId){const isFree=document.getElementById('free-'+postId).checked;const priceIn=document.getElementById('price-'+postId);priceIn.disabled=isFree;if(isFree)priceIn.value='';}
+
+async function goToSeekerDirect(seekerProfileId){
+    if(!seekerProfileId){showToast('لا يمكن فتح المحادثة','error');return;}
+    const{data:p}=await db.from('profiles').select('auth_user_id,full_name,email').eq('id',seekerProfileId).maybeSingle();
+    if(!p?.auth_user_id){showToast('لا يمكن فتح المحادثة','error');return;}
+    const name=encodeURIComponent(((p.full_name||'').trim()||(p.email?p.email.split('@')[0]:'')||'مستخدم'));
+    window.location.href=`messages.html?uid=${encodeURIComponent(p.auth_user_id)}&name=${name}`;
+}
+
+async function sendOffer(postId){
+    if(!currentUserId){showToast('يجب تسجيل الدخول','error');return;}
+    const msg=document.getElementById('msg-'+postId).value.trim();
+    const isFree=document.getElementById('free-'+postId).checked;
+    const price=document.getElementById('price-'+postId).value;
+    if(!msg){showToast(currentLang==='ar'?'الرجاء كتابة رسالة':'Message required','error');return;}
+    if(!isFree&&!price){showToast(currentLang==='ar'?'أدخل السعر أو اختر مجاني':'Enter price or mark free','error');return;}
+    const sendBtn=document.querySelector(`#panel-${postId} .btn-send`);
+    if(sendBtn){sendBtn.disabled=true;sendBtn.textContent='...';}
+    const req=allRequests.find(r=>r.id===postId);
+    const myOfferId=myOffersByPost[postId];
+    if(myOfferId&&typeof myOfferId==='string'){
+        const{error}=await db.from('help_offers').update({message:msg,is_free:isFree,price:isFree?null:(price||null),updated_at:new Date().toISOString()}).eq('id',myOfferId);
+        if(error){showToast(error.message,'error');}else{
+            showToast(T('offer_updated'),'success');
+            document.getElementById('panel-'+postId).classList.remove('open');
+            const listEl=document.getElementById('offers-list-'+postId);
+            if(listEl&&listEl.classList.contains('open')){listEl._loaded=false;loadOffersComments(postId);}
+        }
+        if(sendBtn){sendBtn.disabled=false;sendBtn.textContent=T('btn_send');}
+        return;
+    }
+    const{data:newOffer,error}=await db.from('help_offers').insert({help_request_id:postId,helper_id:currentUserId,message:msg,is_free:isFree,price:isFree?null:(price||null),status:'pending'}).select('id').single();
+    if(error){showToast('خطأ: '+error.message,'error');if(sendBtn){sendBtn.disabled=false;sendBtn.textContent=T('btn_send');}return;}
+    try{
+        // Resolve seeker auth UUID with multiple fallback strategies
+        let seekerProfileId = req?._seekerProfileId || null;
+        let seekerRawId = req?.seeker_id || null;
+
+        // If req was null (filtered out), fetch seeker_id directly from DB
+        if(!seekerRawId){
+            const { data: hr } = await db.from('help_requests')
+                .select('seeker_id').eq('id', postId).maybeSingle();
+            seekerRawId = hr?.seeker_id || null;
+        }
+
+        let seekerAuthId = null;
+
+        // Strategy 1: use _seekerProfileId (profile.id) -> get auth_user_id
+        if(seekerProfileId){
+            const { data: sp } = await db.from('profiles')
+                .select('auth_user_id').eq('id', seekerProfileId).maybeSingle();
+            seekerAuthId = sp?.auth_user_id || null;
+        }
+
+        // Strategy 2: use seeker_id as profile.id -> get auth_user_id
+        if(!seekerAuthId && seekerRawId){
+            const { data: sp } = await db.from('profiles')
+                .select('auth_user_id').eq('id', seekerRawId).maybeSingle();
+            seekerAuthId = sp?.auth_user_id || null;
+        }
+
+        // Strategy 3: seeker_id might already be the auth UUID
+        if(!seekerAuthId && seekerRawId){
+            const { data: sp } = await db.from('profiles')
+                .select('auth_user_id').eq('auth_user_id', seekerRawId).maybeSingle();
+            seekerAuthId = sp?.auth_user_id || null;
+        }
+
+        if(seekerAuthId && seekerAuthId !== currentUserId){
+            const helperName = currentUserProfileName || T('seeker_unknown');
+            await db.from('notifications').insert({
+                recipient_id: seekerAuthId,
+                sender_id: currentUserId,
+                post_id: postId,
+                type: 'offer',
+                message: `✋ **${helperName}** ${T('notif_offer_sent')}: "${msg.slice(0,60)}${msg.length>60?'…':''}"`,
+                is_read: false
+            });
+            console.log('✅ Notification sent to:', seekerAuthId);
+        } else {
+            console.warn('⚠️ Could not resolve seekerAuthId for post:', postId, '| seekerRawId:', seekerRawId);
+        }
+    }catch(ne){console.warn('notify (non-fatal):',ne);}
+    myOffersByPost[postId]=newOffer?.id||true;
+    showToast(T('offer_sent'),'success');
+    document.getElementById('msg-'+postId).value='';
+    document.getElementById('price-'+postId).value='';
+    document.getElementById('free-'+postId).checked=false;
+    document.getElementById('panel-'+postId).classList.remove('open');
+    const btn=document.querySelector(`#card-${postId} .card-actions .btn-offer`);
+    if(btn){btn.className='btn-offer sent';btn.textContent=T('btn_offer_sent');btn.onclick=()=>toggleOfferPanel(postId);}
+    const actionsEl=document.querySelector(`#card-${postId} .card-actions`);
+    if(actionsEl&&req?._seekerProfileId){
+        const existing=actionsEl.querySelector('.btn-msg-seeker');
+        if(!existing){const mb=document.createElement('button');mb.className='btn-msg-seeker';mb.innerHTML='💬';mb.onclick=()=>goToSeekerDirect(req._seekerProfileId);actionsEl.insertBefore(mb,actionsEl.firstChild);}
+    }
+    document.getElementById('statMine').textContent=Object.keys(myOffersByPost).length;
+    if(req){req._offerCount=(req._offerCount||0)+1;const badge=document.getElementById('offers-count-badge-'+postId);if(badge)badge.textContent=req._offerCount;}
+    const listEl=document.getElementById('offers-list-'+postId);
+    if(listEl){listEl._loaded=false;toggleOffersComments(postId);}
+    if(sendBtn){sendBtn.disabled=false;sendBtn.textContent=T('btn_send');}
+}
+
+/* ══════ OFFERS AS COMMENTS ══════ */
+async function toggleOffersComments(postId){
+    const listEl=document.getElementById('offers-list-'+postId);
+    if(!listEl)return;
+    const isOpen=listEl.classList.toggle('open');
+    if(isOpen&&!listEl._loaded){await loadOffersComments(postId);}
+}
+
+function openHelperProfileModal(authUserId,profileId,name,avatar){
+    if(!authUserId&&!profileId){showToast('لا يوجد ملف شخصي','error');return;}
+    activeModalSeeker={sid:authUserId||'',spid:profileId||'',sname:name,savatar:avatar,srating:'-',srcount:'0'};
+    const initLetter=(name||'م').charAt(0).toUpperCase();
+    const avatarEl=document.getElementById('modalAvatar');
+    avatarEl.innerHTML=avatar?`<img src="${escapeAttr(avatar)}" alt="">`:`<span>${escapeHTML(initLetter)}</span>`;
+    document.querySelector('.modal-hero').style.background='linear-gradient(135deg, #10B981, #059669, #047857)';
+    document.getElementById('modalName').textContent=name||T('seeker_unknown');
+    document.getElementById('modalStars').textContent='☆☆☆☆☆';
+    document.getElementById('modalRatingText').textContent=T('no_rating');
+    document.getElementById('modalJoined').textContent='—';
+    document.getElementById('modalRequestsCount').textContent='—';
+    document.getElementById('modalRequestsLabel').textContent=currentLang==='ar'?'إجمالي العروض':currentLang==='fr'?'Total offres':'Total offers';
+    document.getElementById('modalLocationItem').style.display='none';
+    if(profileId){
+        db.from('profiles').select('created_at,wilaya,commune').eq('id',profileId).maybeSingle().then(({data})=>{
+            if(data){
+                if(data.created_at){const d=new Date(data.created_at);document.getElementById('modalJoined').textContent=d.toLocaleDateString(currentLang==='ar'?'ar-DZ':currentLang==='fr'?'fr-FR':'en-GB',{year:'numeric',month:'long'});}
+                const loc=[data.commune,data.wilaya].filter(Boolean).join('، ');
+                if(loc){document.getElementById('modalLocation').textContent=loc;document.getElementById('modalLocationItem').style.display='flex';}
+            }
+        });
+        if(authUserId){
+            db.from('help_offers').select('id',{count:'exact',head:true}).eq('helper_id',authUserId).then(({count})=>{
+                document.getElementById('modalRequestsCount').textContent=count||0;
+            });
+        }
+        document.getElementById('modalProfileLink').href=authUserId?`profile.html?id=${encodeURIComponent(authUserId)}`:'#';
+    }
+    const reportBtn=document.getElementById('modalReportBtn');
+    if(reportBtn)reportBtn.style.display=authUserId===currentUserId?'none':'flex';
+    document.getElementById('profileModal').classList.add('open');
+}
+
+async function loadOffersComments(postId){
+    const listEl=document.getElementById('offers-list-'+postId);
+    if(!listEl)return;
+    listEl.innerHTML=`<div class="offer-comments-loading">⏳ ...</div>`;
+    const{data,error}=await db.from('help_offers').select('id,helper_id,message,is_free,price,price_unit,status,created_at,updated_at').eq('help_request_id',postId).order('created_at',{ascending:true});
+    if(error){listEl.innerHTML=`<div class="no-offers-msg" style="color:#DC2626">${error.message}</div>`;return;}
+    if(!data||!data.length){listEl.innerHTML=`<div class="no-offers-msg">${T('no_offers_yet')}</div>`;listEl._loaded=true;return;}
+
+    /* FIX: Load helper profiles — helper_id is auth_user_id */
+    const hids=[...new Set(data.map(o=>o.helper_id).filter(Boolean))];
+    let helperMap={};
+    if(hids.length){
+        const{data:hp}=await db.from('profiles').select('id,auth_user_id,full_name,email,avatar_url').in('auth_user_id',hids);
+        (hp||[]).forEach(h=>{
+            /* FIX: cascade — full_name → email prefix → 'مستخدم' */
+            const name=(h.full_name||'').trim()||(h.email?h.email.split('@')[0]:'');
+            helperMap[h.auth_user_id]={profileId:h.id||'',name:name||T('seeker_unknown'),avatar:h.avatar_url||''};
+        });
+    }
+
+    const req=allRequests.find(r=>r.id===postId);
+    const isOwnerView=req?.seeker_id===currentUserId||req?._seekerAuthId===currentUserId;
+    listEl.innerHTML=data.map(o=>{
+        const helper=helperMap[o.helper_id]||{profileId:'',name:T('seeker_unknown'),avatar:''};
+        const isMyOffer=o.helper_id===currentUserId;
+        const initial=(helper.name||'م').charAt(0).toUpperCase();
+        const avatarInner=helper.avatar?`<img src="${escapeAttr(helper.avatar)}" alt="">`:`${escapeHTML(initial)}`;
+        const clickAttr=`onclick="openHelperProfileModal('${escapeAttr(o.helper_id||'')}','${escapeAttr(helper.profileId)}','${escapeAttr(helper.name)}','${escapeAttr(helper.avatar)}')"`;
+        const avatarHTML=`<div class="offer-comment-avatar" ${clickAttr} title="${escapeAttr(helper.name)}">${avatarInner}</div>`;
+        const nameHTML=`<span class="offer-comment-name offer-comment-name-link" ${clickAttr}>${escapeHTML(helper.name)}${isMyOffer?' 🟢':''}</span>`;
+        const priceTag=o.is_free?`<span class="offer-comment-free">🎁 ${currentLang==='ar'?'مجاني':'Gratuit'}</span>`:(o.price?`<span class="offer-comment-price">💰 ${o.price} ${currentLang==='ar'?'دج':'DA'}${o.price_unit?' / '+o.price_unit:''}</span>`:'');
+        const statusTag=`<span class="offer-comment-status ${o.status||'pending'}">${T('status_'+(o.status||'pending'))}</span>`;
+        const editDeleteBtns=isMyOffer&&o.status==='pending'?`
+            <button class="btn-comment-edit" onclick="startEditOffer('${escapeAttr(o.id)}','${escapeAttr(postId)}')">✏️ ${T('btn_edit')}</button>
+            <button class="btn-comment-delete" onclick="askDeleteOffer('${escapeAttr(o.id)}','${escapeAttr(postId)}')">🗑️ ${T('btn_delete')}</button>`
+            :(isMyOffer?`<span style="font-size:.72rem;color:var(--text-light)">${o.status==='accepted'?'✅ مقبول':'❌ مرفوض'}</span>`:'');
+        const ownerActions=isOwnerView&&o.status==='pending'?`<div class="offer-comment-owner-actions"><button class="btn-accept-offer" onclick="respondOffer('${escapeAttr(o.id)}','accepted','${escapeAttr(postId)}','${escapeAttr(o.helper_id||'')}')">✅ قبول</button><button class="btn-reject-offer" onclick="respondOffer('${escapeAttr(o.id)}','rejected','${escapeAttr(postId)}','${escapeAttr(o.helper_id||'')}')">❌ رفض</button></div>`:'';
+        return `<div class="offer-comment${isMyOffer?' own-offer':''}" id="offer-comment-${escapeAttr(o.id)}">
+            ${avatarHTML}
+            <div class="offer-comment-body">
+                <div class="offer-comment-header">
+                    ${nameHTML}
+                    ${priceTag}
+                    ${statusTag}
+                </div>
+                <div class="offer-comment-msg" id="existing-msg-${escapeAttr(o.id)}">${escapeHTML(o.message||'')}</div>
+                <textarea class="offer-comment-edit-area" id="edit-area-${escapeAttr(o.id)}" rows="3">${escapeHTML(o.message||'')}</textarea>
+                <div class="offer-comment-meta">
+                    <span class="offer-comment-time">${timeAgo(o.created_at)}${o.updated_at&&o.updated_at!==o.created_at?' ('+T('btn_edit')+')':''}</span>
+                    <div class="offer-comment-actions">
+                        ${editDeleteBtns}
+                        <span id="save-cancel-${escapeAttr(o.id)}" style="display:none;gap:.3rem;align-items:center">
+                            <button class="btn-comment-save" onclick="saveEditOffer('${escapeAttr(o.id)}','${escapeAttr(postId)}')">💾 ${T('btn_save')}</button>
+                            <button class="btn-comment-cancel-edit" onclick="cancelEditOffer('${escapeAttr(o.id)}')">✕</button>
+                        </span>
+                    </div>
+                </div>
+                ${ownerActions}
+            </div>
+        </div>`;
+    }).join('');
+    listEl._loaded=true;
+}
+
+function startEditOffer(offerId){
+    const msgEl=document.getElementById('existing-msg-'+offerId);
+    const editArea=document.getElementById('edit-area-'+offerId);
+    const saveCancelEl=document.getElementById('save-cancel-'+offerId);
+    const commentEl=document.getElementById('offer-comment-'+offerId);
+    if(!msgEl||!editArea)return;
+    msgEl.style.display='none';
+    editArea.style.display='block';editArea.focus();
+    commentEl.querySelectorAll('.btn-comment-edit,.btn-comment-delete').forEach(b=>b.style.display='none');
+    if(saveCancelEl)saveCancelEl.style.display='inline-flex';
+}
+function cancelEditOffer(offerId){
+    const msgEl=document.getElementById('existing-msg-'+offerId);
+    const editArea=document.getElementById('edit-area-'+offerId);
+    const saveCancelEl=document.getElementById('save-cancel-'+offerId);
+    const commentEl=document.getElementById('offer-comment-'+offerId);
+    if(!msgEl||!editArea)return;
+    editArea.value=msgEl.textContent;
+    msgEl.style.display='block';editArea.style.display='none';
+    commentEl.querySelectorAll('.btn-comment-edit,.btn-comment-delete').forEach(b=>b.style.display='');
+    if(saveCancelEl)saveCancelEl.style.display='none';
+}
+async function saveEditOffer(offerId){
+    const editArea=document.getElementById('edit-area-'+offerId);
+    if(!editArea)return;
+    const newMsg=editArea.value.trim();
+    if(!newMsg){showToast(currentLang==='ar'?'الرسالة فارغة':'Message is empty','error');return;}
+    const{error}=await db.from('help_offers').update({message:newMsg,updated_at:new Date().toISOString()}).eq('id',offerId);
+    if(error){showToast(error.message,'error');return;}
+    const msgEl=document.getElementById('existing-msg-'+offerId);
+    if(msgEl)msgEl.textContent=newMsg;
+    cancelEditOffer(offerId);
+    showToast(T('offer_updated'),'success');
+    /* Notify seeker that helper edited their offer */
+    try{
+        const{data:offerRow}=await db.from('help_offers').select('help_request_id,helper_id').eq('id',offerId).maybeSingle();
+        if(offerRow?.help_request_id){
+            const{data:hr}=await db.from('help_requests').select('seeker_id,title').eq('id',offerRow.help_request_id).maybeSingle();
+            if(hr?.seeker_id&&hr.seeker_id!==currentUserId){
+                const helperName=currentUserProfileName||T('seeker_unknown');
+                const editMsg=`✏️ **${helperName}** ${T('notif_offer_edited')}: "${newMsg.slice(0,40)}${newMsg.length>40?'…':''}"`;
+                await db.from('notifications').insert({recipient_id:hr.seeker_id,sender_id:currentUserId,post_id:offerRow.help_request_id,type:'offer_edited',message:editMsg,is_read:false});
+            }
+        }
+    }catch(e){console.warn('offer_edited notif (non-fatal):',e);}
+}
+function askDeleteOffer(offerId,postId){
+    pendingDeleteOfferId=offerId;pendingDeletePostId=postId;
+    document.getElementById('confirmTitle').textContent=T('confirm_delete_title');
+    document.getElementById('confirmDesc').textContent=T('confirm_delete_desc');
+    document.getElementById('confirmOverlay').classList.add('open');
+}
+function closeConfirm(){document.getElementById('confirmOverlay').classList.remove('open');pendingDeleteOfferId=null;pendingDeletePostId=null;}
+async function confirmDeleteOffer(){
+    if(!pendingDeleteOfferId)return;
+    const offerId=pendingDeleteOfferId,postId=pendingDeletePostId;
+    closeConfirm();
+    /* Fetch offer details before deleting so we can notify the seeker */
+    let _deletedOffer=null;
+    try{const{data:od}=await db.from('help_offers').select('help_request_id,helper_id').eq('id',offerId).maybeSingle();_deletedOffer=od;}catch(e){}
+    const{error}=await db.from('help_offers').delete().eq('id',offerId);
+    if(error){showToast(error.message,'error');return;}
+    /* Notify seeker that helper withdrew their offer */
+    try{
+        if(_deletedOffer?.help_request_id){
+            const{data:hr}=await db.from('help_requests').select('seeker_id,title').eq('id',_deletedOffer.help_request_id).maybeSingle();
+            if(hr?.seeker_id&&hr.seeker_id!==currentUserId){
+                const helperName=currentUserProfileName||T('seeker_unknown');
+                const delMsg=`🚫 **${helperName}** ${T('notif_offer_withdrawn')}`;
+                await db.from('notifications').insert({recipient_id:hr.seeker_id,sender_id:currentUserId,post_id:_deletedOffer.help_request_id,type:'offer_withdrawn',message:delMsg,is_read:false});
+            }
+        }
+    }catch(e){console.warn('offer_withdrawn notif (non-fatal):',e);}
+    const commentEl=document.getElementById('offer-comment-'+offerId);
+    if(commentEl){commentEl.style.opacity='0';commentEl.style.height='0';commentEl.style.overflow='hidden';commentEl.style.transition='all .3s';setTimeout(()=>commentEl.remove(),300);}
+    if(myOffersByPost[postId]===offerId){
+        delete myOffersByPost[postId];
+        const btn=document.querySelector(`#card-${postId} .card-actions .btn-offer`);
+        if(btn){btn.className='btn-offer';btn.textContent=T('btn_offer');btn.disabled=false;btn.onclick=()=>toggleOfferPanel(postId);}
+        const mb=document.querySelector(`#card-${postId} .card-actions .btn-msg-seeker`);
+        if(mb)mb.remove();
+        document.getElementById('statMine').textContent=Object.keys(myOffersByPost).length;
+    }
+    const req=allRequests.find(r=>r.id===postId);
+    if(req&&req._offerCount>0){req._offerCount--;const badge=document.getElementById('offers-count-badge-'+postId);if(badge)badge.textContent=req._offerCount;}
+    showToast(T('offer_deleted'),'success');
+}
+
+async function respondOffer(offerId,status,postId,helperId){
+    const{error}=await db.from('help_offers').update({status}).eq('id',offerId);
+    if(error){showToast(error.message,'error');return;}
+    const commentEl=document.getElementById('offer-comment-'+offerId);
+    if(commentEl){
+        const badge=commentEl.querySelector('.offer-comment-status');
+        if(badge){badge.className='offer-comment-status '+status;badge.textContent=T('status_'+status);}
+        const acts=commentEl.querySelector('.offer-comment-owner-actions');
+        if(acts)acts.remove();
+    }
+    try{
+        if(helperId&&helperId!==currentUserId){
+            const seekerName=currentUserProfileName||T('seeker_unknown');
+            const req=allRequests.find(r=>r.id===postId);
+            const titleText=req?.title||'الطلب';
+            const notifMsg=status==='accepted'
+                ?`✅ **${seekerName}** ${T('notif_accepted')} على: "${titleText}"`
+                :`❌ **${seekerName}** ${T('notif_rejected')} على: "${titleText}"`;
+            await db.from('notifications').insert({recipient_id:helperId,sender_id:currentUserId,post_id:postId,type:status,message:notifMsg,is_read:false});
+        }
+    }catch(ne){console.warn('respond notify (non-fatal):',ne);}
+    showToast(status==='accepted'?'✅ تم قبول العرض':'❌ تم رفض العرض',status==='accepted'?'success':'error');
+}
+
+/* ══════ PROFILE MODAL ══════ */
+function openProfileModal(el){
+    const sid=el.dataset.sid,spid=el.dataset.spid,sname=el.dataset.sname;
+    const savatar=el.dataset.savatar,srating=el.dataset.srating,srcount=el.dataset.srcount;
+    activeModalSeeker={sid,spid,sname,savatar,srating,srcount};
+    const initLetter=(sname||'م').charAt(0).toUpperCase();
+    const avatarEl=document.getElementById('modalAvatar');
+    avatarEl.innerHTML=savatar?`<img src="${escapeAttr(savatar)}" alt="">`:`<span>${escapeHTML(initLetter)}</span>`;
+    document.querySelector('.modal-hero').style.background='linear-gradient(135deg, #F59E0B, #D97706, #B45309)';
+    document.getElementById('modalName').textContent=sname||T('seeker_unknown');
+    const rv=parseFloat(srating),hasR=!isNaN(rv)&&rv>0;
+    const fs=hasR?Math.floor(rv):0,hs=hasR&&(rv-fs)>=.5?1:0,es=hasR?Math.max(0,5-fs-hs):5;
+    document.getElementById('modalStars').textContent=hasR?('★'.repeat(fs)+(hs?'½':'')+'☆'.repeat(es)):'☆☆☆☆☆';
+    document.getElementById('modalRatingText').textContent=hasR?`${rv.toFixed(1)} / 5 (${srcount||0})`:T('no_rating');
+    document.getElementById('modalJoined').textContent='—';
+    document.getElementById('modalRequestsCount').textContent='—';
+    document.getElementById('modalRequestsLabel').textContent=T('modal_requests');
+    document.getElementById('modalLocationItem').style.display='none';
+
+    const loadProfileData=async()=>{
+        let profileData=null;
+        if(spid){
+            const{data}=await db.from('profiles').select('created_at,wilaya,commune,auth_user_id').eq('id',spid).maybeSingle();
+            if(data) profileData=data;
+        }
+        if(!profileData&&sid){
+            const{data}=await db.from('profiles').select('created_at,wilaya,commune,id').eq('auth_user_id',sid).maybeSingle();
+            if(data) profileData=data;
+        }
+        if(profileData){
+            if(profileData.created_at){const d=new Date(profileData.created_at);document.getElementById('modalJoined').textContent=d.toLocaleDateString(currentLang==='ar'?'ar-DZ':currentLang==='fr'?'fr-FR':'en-GB',{year:'numeric',month:'long'});}
+            const loc=[profileData.commune,profileData.wilaya].filter(Boolean).join('، ');
+            if(loc){document.getElementById('modalLocation').textContent=loc;document.getElementById('modalLocationItem').style.display='flex';}
+            if(profileData.auth_user_id&&!activeModalSeeker.sid) activeModalSeeker.sid=profileData.auth_user_id;
+            if(profileData.id&&!activeModalSeeker.spid) activeModalSeeker.spid=profileData.id;
+        }
+        const countSid=activeModalSeeker.sid||sid;
+        if(countSid){
+            db.from('help_requests').select('id',{count:'exact',head:true}).eq('seeker_id',countSid).then(({count})=>{
+                document.getElementById('modalRequestsCount').textContent=count||0;
+            });
+        }
+        const linkSid=activeModalSeeker.sid||sid;
+        document.getElementById('modalProfileLink').href=linkSid?`profile.html?id=${encodeURIComponent(linkSid)}`:'#';
+    };
+    loadProfileData();
+
+    const reportBtn=document.getElementById('modalReportBtn');
+    if(reportBtn)reportBtn.style.display=sid===currentUserId?'none':'flex';
+    document.getElementById('profileModal').classList.add('open');
+}
+function closeModal(){document.getElementById('profileModal').classList.remove('open');}
+function closeProfileModal(e){if(e&&e.target===document.getElementById('profileModal'))closeModal();}
+async function goToMessage(){
+    if(!activeModalSeeker?.spid){showToast('لا يمكن فتح المحادثة','error');return;}
+    const{data:p}=await db.from('profiles').select('auth_user_id,full_name,email').eq('id',activeModalSeeker.spid).maybeSingle();
+    const authUid=p?.auth_user_id||activeModalSeeker?.sid||null;
+    if(!authUid){showToast('لا يمكن فتح المحادثة','error');return;}
+    const name=encodeURIComponent(((p?.full_name||'').trim()||(p?.email?p.email.split('@')[0]:'')||'مستخدم'));
+    window.location.href=`messages.html?uid=${encodeURIComponent(authUid)}&name=${name}`;
+}
+
+/* ══════ REPORT ══════ */
+function buildReportReasons(){
+    const reasons=REPORT_REASONS[currentLang]||REPORT_REASONS.ar;
+    const grid=document.getElementById('reportReasonsGrid');
+    grid.innerHTML=reasons.map(r=>`<div class="report-reason-item" id="reason-item-${r.value}" onclick="selectReportReason('${r.value}')">
+        <input type="radio" name="report_reason" value="${r.value}">
+        <div><div class="report-reason-title">${escapeHTML(r.title)}</div><div class="report-reason-desc">${escapeHTML(r.desc)}</div></div>
+    </div>`).join('');
+    selectedReportReason=null;
+}
+function selectReportReason(value){
+    selectedReportReason=value;
+    document.querySelectorAll('.report-reason-item').forEach(el=>el.classList.remove('selected'));
+    const item=document.getElementById('reason-item-'+value);
+    if(item){item.classList.add('selected');item.querySelector('input').checked=true;}
+}
+function openReportListing(postId,title,reportedUserId,reportedProfileId,seekerName){
+    reportContext={type:'listing',postId,reportedUserId,reportedProfileId,label:title||seekerName||'—'};
+    document.getElementById('reportModalTitle').textContent=T('report_modal_title');
+    document.getElementById('reportTargetText').textContent=T('report_target_listing')+' '+reportContext.label;
+    document.getElementById('reportReasonsLabel').textContent=T('report_reasons_label');
+    document.getElementById('reportDetailsText').value='';
+    buildReportReasons();
+    document.getElementById('reportModal').classList.add('open');
+    document.getElementById('profileModal').classList.remove('open');
+}
+function openReportFromModal(){
+    if(!activeModalSeeker)return;
+    reportContext={type:'user',postId:null,reportedUserId:activeModalSeeker.sid,reportedProfileId:activeModalSeeker.spid,label:activeModalSeeker.sname||'—'};
+    document.getElementById('reportModalTitle').textContent=T('report_modal_title_user');
+    document.getElementById('reportTargetText').textContent=T('report_target_user')+' '+reportContext.label;
+    document.getElementById('reportReasonsLabel').textContent=T('report_reasons_label');
+    document.getElementById('reportDetailsText').value='';
+    buildReportReasons();
+    document.getElementById('reportModal').classList.add('open');
+    document.getElementById('profileModal').classList.remove('open');
+}
+function closeReportModal(){document.getElementById('reportModal').classList.remove('open');selectedReportReason=null;}
+function closeReportModalOutside(e){if(e&&e.target===document.getElementById('reportModal'))closeReportModal();}
+async function submitReport(){
+    if(!selectedReportReason){showToast(T('report_select_reason'),'error');return;}
+    if(!currentUserId){showToast('يجب تسجيل الدخول','error');return;}
+    const submitBtn=document.getElementById('reportSubmitBtn');submitBtn.disabled=true;submitBtn.textContent='...';
+    const details=document.getElementById('reportDetailsText').value.trim()||null;
+    const payload={reporter_id:currentUserId,reason:selectedReportReason,details,status:'pending'};
+    if(reportContext.type==='listing'){payload.listing_id=reportContext.postId||null;payload.reported_user_id=reportContext.reportedUserId||null;}
+    else{payload.reported_user_id=reportContext.reportedUserId||null;}
+    const{error}=await db.from('reports').insert(payload);
+    submitBtn.disabled=false;submitBtn.textContent=T('report_submit');
+    if(error){showToast(T('report_error')+' '+error.message,'error');return;}
+    closeReportModal();showToast(T('report_success'),'success');
+}
+
+/* ══════ BANNER ══════ */
+function showNewRequestBanner(){
+    const banner=document.getElementById('newRequestBanner'),text=document.getElementById('newRequestBannerText');
+    if(!banner)return;
+    text.textContent=T('new_request_banner');
+    banner.style.display='flex';
+    setTimeout(()=>banner.classList.add('show'),10);
+    clearTimeout(_bannerTimer);
+    _bannerTimer=setTimeout(()=>hideBanner(),12000);
+}
+function hideBanner(){const banner=document.getElementById('newRequestBanner');if(!banner)return;banner.classList.remove('show');setTimeout(()=>{banner.style.display='none';},400);}
+function dismissNewRequestBanner(){hideBanner();loadRequests();}
+
+/* ══════ LANGUAGE ══════ */
+function toggleLang(){const dd=document.getElementById('langDropdown'),btn=document.getElementById('langBtn');const open=dd.classList.toggle('open');btn.classList.toggle('open',open);}
+document.addEventListener('click',function(e){
+    const btn=document.getElementById('langBtn'),dd=document.getElementById('langDropdown');
+    if(btn&&dd&&!btn.contains(e.target)&&!dd.contains(e.target)){dd.classList.remove('open');btn.classList.remove('open');}
+    const nw=document.getElementById('notifWrapper');
+    if(nw&&!nw.contains(e.target))document.getElementById('notifDropdown').classList.remove('open');
+    const confirm=document.getElementById('confirmOverlay');
+    if(confirm&&e.target===confirm)closeConfirm();
+});
+
+function applyLang(lang){
+    const tr=TRANSLATIONS[lang]||TRANSLATIONS.ar;
+    currentLang=lang;localStorage.setItem('sa3dni_lang',lang);
+    document.documentElement.setAttribute('dir',tr.dir);document.documentElement.setAttribute('lang',tr.lang);
+    document.getElementById('langFlag').textContent=tr.flag;document.getElementById('langLabel').textContent=tr.label;
+    ['ar','fr','en'].forEach(l=>document.getElementById('langOpt-'+l).classList.toggle('active',l===lang));
+    const ids={
+        roleBadgeLabel:'role_helper',nav_home:'nav_home',nav_create:'nav_create',
+        nav_messages:'nav_messages',nav_profile:'nav_profile',nav_settings:'nav_settings',nav_logout:'nav_logout',
+        pageTitle:'page_title',pageSub:'page_sub',statActiveLabel:'stat_active',statUrgentLabel:'stat_urgent',
+        statMineLabel:'stat_mine',sectionTitle:'section_title',emptyTitle:'empty_title',emptyDesc:'empty_desc',
+        notifTitle:'notif_title',notifLiveLabel:'notif_live',markAllBtn:'mark_all',
+        tabAllLabel:'tab_all',tabOfferLabel:'tab_offer',tabMessageLabel:'tab_message',tabRequestLabel:'tab_request',tabToolLabel:'tab_tool',tabActivityLabel:'tab_activity',
+        modalJoinedLabel:'modal_joined',modalLocationLabel:'modal_location',modalMsgLabel:'modal_msg',modalProfileLabel:'modal_profile'
+    };
+    Object.entries(ids).forEach(([id,key])=>{const el=document.getElementById(id);if(el)el.textContent=T(key);});
+    document.getElementById('searchInput').placeholder=T('search_ph');
+    document.querySelectorAll('[data-t]').forEach(el=>{const k=el.getAttribute('data-t');if(tr[k])el.textContent=tr[k];});
+    buildUrgencyFilter();buildWilayaFilter();buildCategoryFilter();buildCommuneFilter(document.getElementById('wilayaFilter').value);
+    document.getElementById('langDropdown').classList.remove('open');document.getElementById('langBtn').classList.remove('open');
+    renderNotifications();
+    if(allRequests.length)filterCards();
+}
+function setLang(lang){applyLang(lang);}
+function confirmLogout(){return confirm(T('logout_confirm'));}
+
+/* ══════════════════════════════════════════
+   NOTIFICATIONS — New design matching screenshot
+   Tabs: All | Offers | Messages | Requests
+   Each item: avatar + type icon + bold name + action text + time
+══════════════════════════════════════════ */
+
+/* Map notification type → tab category */
+function notifTabOf(type){
+    if(type==='offer'||type==='accepted'||type==='rejected')return 'offer';
+    if(type==='message')return 'message';
+    if(type==='request'||type==='new_request')return 'request';
+    if(type==='tool_borrowed'||type==='tool_returned'||type==='tool_approved'||type==='tool_cancelled'||type==='tool_overdue')return 'tool';
+    if(type==='rating'||type==='rating_received'||type==='rating_updated'||type==='account'||type==='account_welcome'||type==='account_verified'||type==='account_flagged'||type==='account_update')return 'activity';
+    return 'all'; // system/other goes only to 'all'
+}
+
+/* Render notification icon badge */
+function getNotifTypeIcon(type){
+    const map={
+        offer:'✋',accepted:'✅',rejected:'❌',message:'💬',request:'🆕',system:'📢',
+        rating:'⭐',rating_received:'⭐',rating_updated:'🌟',
+        tool_borrowed:'🛠️',tool_returned:'📦',tool_approved:'✅',tool_cancelled:'🚫',tool_overdue:'⏰',
+        account:'👤',account_welcome:'🎉',account_verified:'✔️',account_flagged:'🚩',account_update:'🔄'
+    };
+    const classMap={
+        offer:'offer',accepted:'accepted',rejected:'rejected',message:'message',request:'offer',system:'system',
+        rating:'rating',rating_received:'rating',rating_updated:'rating',
+        tool_borrowed:'tool',tool_returned:'tool',tool_approved:'tool',tool_cancelled:'tool',tool_overdue:'tool',
+        account:'account',account_welcome:'account',account_verified:'account',account_flagged:'account',account_update:'account'
+    };
+    return `<span class="notif-type-icon ${classMap[type]||'system'}">${map[type]||'🔔'}</span>`;
+}
+
+/* Build rich notification message with bold sender name */
+function buildNotifMessage(n, senderName){
+    const name = senderName || n._senderName || T('seeker_unknown');
+    // If message already has ** markup, parse it
+    if(n.message && n.message.includes('**')){
+        // Convert **text** to <strong>text</strong>
+        return n.message.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    }
+    // Otherwise wrap sender name as bold at front
+    const rawMsg = n.message||'';
+    // Check if message starts with the name already
+    if(rawMsg.startsWith(name)){
+        return `<strong>${escapeHTML(name)}</strong>${escapeHTML(rawMsg.slice(name.length))}`;
+    }
+    return `<strong>${escapeHTML(name)}</strong> ${escapeHTML(rawMsg)}`;
+}
+
+/* Refresh tab counts */
+function updateNotifTabCounts(){
+    const counts={all:0,offer:0,message:0,request:0,tool:0,activity:0};
+    allNotifs.forEach(n=>{
+        if(!n.is_read){
+            counts.all++;
+            const tab=notifTabOf(n.type||'');
+            if(tab!=='all')counts[tab]++;
+        }
+    });
+    // Always show total count on All tab, type counts on others
+    const totalAll=allNotifs.length;
+    const totalOffer=allNotifs.filter(n=>notifTabOf(n.type||'')==='offer').length;
+    const totalMsg=allNotifs.filter(n=>notifTabOf(n.type||'')==='message').length;
+    const totalReq=allNotifs.filter(n=>notifTabOf(n.type||'')==='request').length;
+    const totalTool=allNotifs.filter(n=>notifTabOf(n.type||'')==='tool').length;
+    const totalActivity=allNotifs.filter(n=>notifTabOf(n.type||'')==='activity').length;
+    document.getElementById('tab-count-all').textContent=totalAll||'0';
+    document.getElementById('tab-count-offer').textContent=totalOffer||'0';
+    document.getElementById('tab-count-message').textContent=totalMsg||'0';
+    document.getElementById('tab-count-request').textContent=totalReq||'0';
+    document.getElementById('tab-count-tool').textContent=totalTool||'0';
+    document.getElementById('tab-count-activity').textContent=totalActivity||'0';
+}
+
+/* Switch active tab */
+function switchNotifTab(tab){
+    currentNotifTab=tab;
+    ['all','offer','message','request','tool','activity'].forEach(t=>{
+        document.getElementById('tab-'+t).classList.toggle('active',t===tab);
+    });
+    renderNotifications();
+}
+
+/* Main render function for notification list */
+function renderNotifications(){
+    const badge=document.getElementById('notifBadge');
+    const listEl=document.getElementById('notifList');
+    const unread=allNotifs.filter(n=>!n.is_read).length;
+    badge.style.display=unread>0?'inline':'none';
+    badge.textContent=unread>9?'9+':String(unread);
+
+    updateNotifTabCounts();
+
+    /* Filter by current tab */
+    let filtered=allNotifs;
+    if(currentNotifTab!=='all'){
+        filtered=allNotifs.filter(n=>notifTabOf(n.type||'')===(currentNotifTab));
+    }
+
+    if(!filtered.length){
+        listEl.innerHTML=`<div class="notif-empty"><div class="notif-empty-icon">🔔</div><div>${T('no_notifs')}</div></div>`;
+        return;
+    }
+
+    listEl.innerHTML=filtered.map(n=>{
+        /* Avatar for sender */
+        const sname=n._senderName||'';
+        const savatar=n._senderAvatar||'';
+        const initial=(sname||'م').charAt(0).toUpperCase();
+        const isHelper=n.type==='offer'||n.type==='message'||n.type==='tool_borrowed'||n.type==='tool_returned'; // helpers send offers/messages/tool actions
+        const avatarClass=isHelper?'helper-av':'';
+        const avatarInner=savatar?`<img src="${escapeAttr(savatar)}" alt="">`:`${escapeHTML(initial)}`;
+        const msgHTML=buildNotifMessage(n, sname);
+        return `<div class="notif-item${n.is_read?'':' unread'}" onclick="openNotification('${escapeAttr(n.id)}','${escapeAttr(n.post_id||'')}','${escapeAttr(n.type||'')}')">
+            <div class="notif-avatar-wrap">
+                <div class="notif-user-avatar ${avatarClass}">${avatarInner}</div>
+                ${getNotifTypeIcon(n.type||'system')}
+            </div>
+            <div class="notif-content">
+                <div class="notif-msg">${msgHTML}</div>
+                <div class="notif-time">${timeAgo(n.created_at)}</div>
+            </div>
+            ${!n.is_read?'<div class="notif-unread-dot"></div>':''}
+        </div>`;
+    }).join('');
+}
+
+function toggleNotifDropdown(){document.getElementById('notifDropdown').classList.toggle('open');}
+
+async function openNotification(notifId,postId,type){
+    await db.from('notifications').update({is_read:true}).eq('id',notifId);
+    allNotifs=allNotifs.map(n=>n.id===notifId?{...n,is_read:true}:n);
+    renderNotifications();
+    document.getElementById('notifDropdown').classList.remove('open');
+    // Navigate based on type
+    if(type==='message'){
+        /* postId here is conversation_id — go straight to messages page */
+        window.location.href=postId&&postId!=='null'&&postId!=='undefined'
+            ?`messages.html?conversation=${encodeURIComponent(postId)}`
+            :'messages.html';
+        return;
+    }
+    if(type==='rating'||type==='rating_received'||type==='rating_updated'){
+        window.location.href='profile.html';return;
+    }
+    if(type&&type.startsWith('tool_')){
+        window.location.href='tools.html';return;
+    }
+    if(type==='account'||type&&type.startsWith('account_')){
+        window.location.href='Settings.html';return;
+    }
+    /* accepted / rejected / offer / request — scroll to the card */
+    if(postId&&postId!=='null'&&postId!=='undefined'){
+        const cardEl=document.getElementById('card-'+postId);
+        if(cardEl){cardEl.scrollIntoView({behavior:'smooth',block:'center'});cardEl.classList.add('new-card-highlight');setTimeout(()=>cardEl.classList.remove('new-card-highlight'),1000);}
+        else{window.location.href=`helper-home.html?focus=${encodeURIComponent(postId)}`;}
+    }
+}
+async function markAllRead(){
+    if(!currentUserId)return;
+    await db.from('notifications').update({is_read:true}).eq('recipient_id',currentUserId).eq('is_read',false);
+    allNotifs=allNotifs.map(n=>({...n,is_read:true}));
+    renderNotifications();
+}
+
+/* FIX: Load sender profiles for notifications to resolve names */
+async function loadNotifications(userId){
+    const{data,error}=await db.from('notifications')
+        .select('id,recipient_id,sender_id,post_id,type,message,is_read,created_at')
+        .eq('recipient_id',userId)
+        .order('created_at',{ascending:false})
+        .limit(40);
+    if(error){console.error('Notif error:',error.message);return;}
+    const raw=data||[];
+
+    /* FIX: Batch-load sender profiles to fix "unknown user" */
+    const senderIds=[...new Set(raw.map(n=>n.sender_id).filter(Boolean))];
+    const senderMap={};
+    if(senderIds.length){
+        const{data:profiles}=await db.from('profiles')
+            .select('auth_user_id,full_name,email,avatar_url')
+            .in('auth_user_id',senderIds);
+        (profiles||[]).forEach(p=>{
+            const name=(p.full_name||'').trim()||(p.username||'').trim()||(p.email?p.email.split('@')[0]:'');
+            senderMap[p.auth_user_id]={name:name||T('seeker_unknown'),avatar:p.avatar_url||''};
+            _senderCache[p.auth_user_id]={name:name||T('seeker_unknown'),avatar:p.avatar_url||'',profileId:''};
+        });
+    }
+
+    allNotifs=raw.map(n=>({
+        ...n,
+        _senderName: senderMap[n.sender_id]?.name || T('seeker_unknown'),
+        _senderAvatar: senderMap[n.sender_id]?.avatar || ''
+    }));
+    renderNotifications();
+
+    /* Realtime subscription */
+    if(notifChannel){try{db.removeChannel(notifChannel);}catch(e){}}
+    notifChannel=db.channel('notif-helper-'+userId)
+        .on('postgres_changes',{event:'INSERT',schema:'public',table:'notifications',filter:`recipient_id=eq.${userId}`},async payload=>{
+            if(!payload.new)return;
+            const n={...payload.new};
+            /* FIX: Resolve sender name for realtime notifications */
+            if(n.sender_id&&!senderMap[n.sender_id]){
+                const sp=await getSenderProfile(n.sender_id);
+                n._senderName=sp.name;n._senderAvatar=sp.avatar;
+                senderMap[n.sender_id]={name:sp.name,avatar:sp.avatar};
+            } else {
+                n._senderName=senderMap[n.sender_id]?.name || T('seeker_unknown');
+                n._senderAvatar=senderMap[n.sender_id]?.avatar || '';
+            }
+            allNotifs=[n,...allNotifs];
+            renderNotifications();
+            const toastText=((n.message||'').replace(/\*\*/g,'')).slice(0,60);
+            const toastType=n.type==='accepted'?'success':n.type==='rejected'?'error':'info';
+            showToast(toastText,toastType);
+        })
+        .on('postgres_changes',{event:'UPDATE',schema:'public',table:'notifications',filter:`recipient_id=eq.${userId}`},payload=>{
+            if(!payload.new)return;
+            allNotifs=allNotifs.map(n=>n.id===payload.new.id?{...n,...payload.new}:n);
+            renderNotifications();
+        })
+        .subscribe(status=>{if(status==='SUBSCRIBED')console.log('✅ Notifications realtime active');});
+
+    /* ── Realtime: new rating received (someone rated this helper) ── */
+    db.channel('ratings-helper-'+userId)
+        .on('postgres_changes',{event:'INSERT',schema:'public',table:'ratings',filter:`ratee_id=eq.${currentUserProfileId||userId}`},async payload=>{
+            if(!payload.new)return;
+            const r=payload.new;
+            const sp=r.rater_id?(_senderCache[r.rater_id]||await getSenderProfile(r.rater_id)):{name:T('seeker_unknown'),avatar:''};
+            const stars='⭐'.repeat(Math.round(r.score||0));
+            const msg=`⭐ **${sp.name}** ${T('notif_rating_received')} ${stars} (${r.score}/5)`;
+            const {data:inserted}=await db.from('notifications').insert({recipient_id:userId,sender_id:r.rater_id||null,post_id:null,type:'rating_received',message:msg,is_read:false}).select().maybeSingle();
+            if(inserted){const nn={...inserted,_senderName:sp.name,_senderAvatar:sp.avatar};allNotifs=[nn,...allNotifs];renderNotifications();showToast(msg.replace(/\*\*/g,'').slice(0,60),'info');}
+        })
+        .on('postgres_changes',{event:'UPDATE',schema:'public',table:'ratings',filter:`ratee_id=eq.${currentUserProfileId||userId}`},async payload=>{
+            if(!payload.new)return;
+            const r=payload.new;
+            const sp=r.rater_id?(_senderCache[r.rater_id]||await getSenderProfile(r.rater_id)):{name:T('seeker_unknown'),avatar:''};
+            const stars='⭐'.repeat(Math.round(r.score||0));
+            const msg=`🌟 **${sp.name}** ${T('notif_rating_updated')} ${stars} (${r.score}/5)`;
+            const {data:inserted}=await db.from('notifications').insert({recipient_id:userId,sender_id:r.rater_id||null,post_id:null,type:'rating_updated',message:msg,is_read:false}).select().maybeSingle();
+            if(inserted){const nn={...inserted,_senderName:sp.name,_senderAvatar:sp.avatar};allNotifs=[nn,...allNotifs];renderNotifications();showToast(msg.replace(/\*\*/g,'').slice(0,60),'info');}
+        })
+        .subscribe();
+
+    /* ── Realtime: tool request events ── */
+    db.channel('tools-helper-'+userId)
+        .on('postgres_changes',{event:'INSERT',schema:'public',table:'tool_requests',filter:`owner_id=eq.${userId}`},async payload=>{
+            if(!payload.new)return;
+            const tr=payload.new;
+            const sp=tr.requester_id?(_senderCache[tr.requester_id]||await getSenderProfile(tr.requester_id)):{name:T('seeker_unknown'),avatar:''};
+            const msg=`🛠️ **${sp.name}** ${T('notif_tool_borrowed')}`;
+            await db.from('notifications').insert({recipient_id:userId,sender_id:tr.requester_id||null,post_id:tr.tool_id||null,type:'tool_borrowed',message:msg,is_read:false});
+            const nn={id:'tmp-'+Date.now(),sender_id:tr.requester_id,post_id:tr.tool_id,type:'tool_borrowed',message:msg,is_read:false,created_at:new Date().toISOString(),_senderName:sp.name,_senderAvatar:sp.avatar};
+            allNotifs=[nn,...allNotifs];renderNotifications();showToast(msg.replace(/\*\*/g,'').slice(0,60),'info');
+        })
+        .on('postgres_changes',{event:'UPDATE',schema:'public',table:'tool_requests'},async payload=>{
+            if(!payload.new)return;
+            const tr=payload.new;
+            const isOwner=tr.owner_id===userId;
+            const isRequester=tr.requester_id===userId;
+            if(!isOwner&&!isRequester)return;
+            const otherId=isOwner?tr.requester_id:tr.owner_id;
+            const sp=otherId?(_senderCache[otherId]||await getSenderProfile(otherId)):{name:T('seeker_unknown'),avatar:''};
+            let notifType='',notifMsg='';
+            const statusMap={returned:{type:'tool_returned',msgKey:'notif_tool_returned',icon:'📦'},approved:{type:'tool_approved',msgKey:'notif_tool_approved',icon:'✅'},cancelled:{type:'tool_cancelled',msgKey:'notif_tool_cancelled',icon:'🚫'},overdue:{type:'tool_overdue',msgKey:'notif_tool_overdue',icon:'⏰'}};
+            const s=statusMap[tr.status];if(!s)return;
+            notifType=s.type;notifMsg=`${s.icon} **${sp.name}** ${T(s.msgKey)}`;
+            const recipientId=tr.status==='returned'||tr.status==='approved'?tr.owner_id:tr.requester_id;
+            if(recipientId!==userId)return;
+            await db.from('notifications').insert({recipient_id:userId,sender_id:otherId||null,post_id:tr.tool_id||null,type:notifType,message:notifMsg,is_read:false});
+            const nn={id:'tmp-'+Date.now(),sender_id:otherId,post_id:tr.tool_id,type:notifType,message:notifMsg,is_read:false,created_at:new Date().toISOString(),_senderName:sp.name,_senderAvatar:sp.avatar};
+            allNotifs=[nn,...allNotifs];renderNotifications();showToast(notifMsg.replace(/\*\*/g,'').slice(0,60),'info');
+        })
+        .subscribe();
+
+    /* ── Realtime: account / profile activity ── */
+    if(currentUserProfileId){
+        db.channel('profile-activity-'+userId)
+            .on('postgres_changes',{event:'UPDATE',schema:'public',table:'profiles',filter:`auth_user_id=eq.${userId}`},payload=>{
+                if(!payload.new)return;
+                const msg=`🔄 ${T('notif_account_update')}`;
+                db.from('notifications').insert({recipient_id:userId,sender_id:null,post_id:null,type:'account_update',message:msg,is_read:false});
+                const nn={id:'tmp-'+Date.now(),sender_id:null,post_id:null,type:'account_update',message:msg,is_read:false,created_at:new Date().toISOString(),_senderName:'Sa3dni DZ',_senderAvatar:''};
+                allNotifs=[nn,...allNotifs];renderNotifications();showToast(msg,'info');
+            })
+            .subscribe();
+    }
+
+    /* NOTE: Offer accepted/rejected notifications are triggered by respondOffer() on the seeker side,
+       which inserts a row into `notifications` with type='accepted' or 'rejected'.
+       The notifChannel INSERT listener above picks that up automatically — no extra channel needed. */
+
+    /* ── Realtime: new message received → notification panel entry ── */
+    /* The badge is handled by setupMessagesRealtime(); here we add a panel row */
+    db.channel('new-msg-notif-helper-'+userId)
+        .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'},async payload=>{
+            if(!payload.new)return;
+            const m=payload.new;
+            /* Ignore own messages */
+            if(m.sender_id===currentUserProfileId||m.sender_id===userId)return;
+            /* Check this message is in a conversation that involves current user */
+            if(!currentUserProfileId)return;
+            const{data:conv}=await db.from('conversations').select('participant_a,participant_b')
+                .eq('id',m.conversation_id).maybeSingle();
+            if(!conv)return;
+            const isParticipant=conv.participant_a===currentUserProfileId||conv.participant_b===currentUserProfileId;
+            if(!isParticipant)return;
+            /* Resolve sender name */
+            const sp=m.sender_id?(_senderCache[m.sender_id]||await getSenderProfile(m.sender_id)):{name:T('seeker_unknown'),avatar:''};
+            const preview=(m.content||'').slice(0,50)+(m.content&&m.content.length>50?'…':'');
+            const msg=`💬 **${sp.name}**: ${preview}`;
+            /* Insert notification (avoid duplicates: check last 5 seconds) */
+            const recent=allNotifs.find(n=>n.type==='message'&&n.sender_id===m.sender_id&&(Date.now()-new Date(n.created_at).getTime())<5000);
+            if(recent)return;
+            const{data:inserted}=await db.from('notifications').insert({
+                recipient_id:userId,sender_id:m.sender_id||null,post_id:m.conversation_id||null,
+                type:'message',message:msg,is_read:false
+            }).select().maybeSingle();
+            const nn=inserted
+                ?{...inserted,_senderName:sp.name,_senderAvatar:sp.avatar}
+                :{id:'tmp-'+Date.now(),sender_id:m.sender_id,post_id:m.conversation_id,type:'message',message:msg,is_read:false,created_at:new Date().toISOString(),_senderName:sp.name,_senderAvatar:sp.avatar};
+            allNotifs=[nn,...allNotifs];
+            renderNotifications();
+            showToast(`${sp.name}: ${preview}`,'info');
+        })
+        .subscribe(status=>{if(status==='SUBSCRIBED')console.log('✅ Message notification realtime active');});
+}
+
+/* ══════ HELPER: Insert notification ══════
+   Usage: insertHelperNotification(recipientId, senderId, postId, type, messageKey, senderName)
+   type examples: 'rating_received','tool_borrowed','tool_returned','tool_approved','tool_cancelled','tool_overdue','account_verified','account_flagged'
+*/
+async function insertHelperNotification(recipientId, senderId, postId, type, message){
+    try{
+        const{data}=await db.from('notifications').insert({
+            recipient_id:recipientId,sender_id:senderId||null,post_id:postId||null,
+            type,message,is_read:false
+        }).select().maybeSingle();
+        return data;
+    }catch(e){console.warn('insertHelperNotification error:',e);return null;}
+}
+
+/* ══════ WELCOME notification (first visit) ══════ */
+async function maybeInsertWelcomeNotif(userId){
+    try{
+        const key='sa3dni_welcomed_'+userId;
+        if(localStorage.getItem(key))return;
+        const{count}=await db.from('notifications').select('id',{count:'exact',head:true}).eq('recipient_id',userId).eq('type','account_welcome');
+        if(!count||count===0){
+            const msg=`🎉 ${T('notif_account_welcome')}`;
+            await db.from('notifications').insert({recipient_id:userId,sender_id:null,post_id:null,type:'account_welcome',message:msg,is_read:false});
+        }
+        localStorage.setItem(key,'1');
+    }catch(e){/* non-fatal */}
+}
+function renderMessagesBadge(count){const b=document.getElementById('messagesBadge');if(!b)return;b.style.display=count>0?'inline':'none';b.textContent=count>9?'9+':String(count);}
+async function loadMessagesBadge(){
+    if(!currentUserProfileId)return;
+    try{
+        const{data:convs}=await db.from('conversations').select('id').or(`participant_a.eq.${currentUserProfileId},participant_b.eq.${currentUserProfileId}`);
+        if(!(convs||[]).length){renderMessagesBadge(0);return;}
+        const{count}=await db.from('messages').select('id',{count:'exact',head:true}).in('conversation_id',convs.map(c=>c.id)).neq('sender_id',currentUserProfileId).is('read_at',null);
+        renderMessagesBadge(count||0);
+    }catch(e){console.warn('Messages badge error:',e);}
+}
+function setupMessagesRealtime(){
+    if(!currentUserProfileId)return;
+    if(msgChannel){try{db.removeChannel(msgChannel);}catch(e){}}
+    msgChannel=db.channel('msgs-badge-helper-'+currentUserProfileId)
+        .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'},async()=>{await loadMessagesBadge();})
+        .on('postgres_changes',{event:'UPDATE',schema:'public',table:'messages'},()=>{loadMessagesBadge();})
+        .subscribe(status=>{if(status==='SUBSCRIBED')console.log('✅ Messages badge realtime active');});
+}
+
+/* ══════ LOAD REQUESTS ══════ */
+async function loadRequests(){
+    document.getElementById('skeletonGrid').style.display='grid';
+    document.getElementById('requestsSection').style.display='none';
+    document.getElementById('emptyState').style.display='none';
+    const{data,error}=await db.from('help_requests').select('id,seeker_id,title,description,category,wilaya,commune,urgency,quantity,price_unit,created_at').eq('status','open').order('urgency',{ascending:false}).order('created_at',{ascending:false});
+    document.getElementById('skeletonGrid').style.display='none';
+    if(error){document.getElementById('emptyState').style.display='block';console.error('Load requests error:',error);return;}
+    allRequests=data||[];
+
+    /* FIX: Load seeker profiles with full name cascade */
+    const seekerIds=[...new Set(allRequests.map(r=>r.seeker_id).filter(Boolean))];
+    if(seekerIds.length){
+        /* FIX: Query by both auth_user_id and id since seeker_id could be either */
+        let {data:profiles}=await db.from('profiles').select('id,auth_user_id,full_name,username,email,avatar_url').in('auth_user_id',seekerIds);
+        const foundAuthIds=new Set((profiles||[]).map(p=>p.auth_user_id));
+        const missingIds=seekerIds.filter(id=>!foundAuthIds.has(id));
+        if(missingIds.length){
+            const{data:profilesById}=await db.from('profiles').select('id,auth_user_id,full_name,username,email,avatar_url').in('id',missingIds);
+            if(profilesById&&profilesById.length){
+                profiles=(profiles||[]).concat(profilesById);
+            }
+        }
+        /* FIX: Also try a broader query if still missing */
+        const stillMissing = seekerIds.filter(id => !(profiles||[]).some(p => p.auth_user_id === id || p.id === id));
+        if (stillMissing.length) {
+            const {data: fallbackProfiles} = await db.from('profiles').select('id,auth_user_id,full_name,email,avatar_url,username');
+            if (fallbackProfiles) {
+                const matched = fallbackProfiles.filter(p => stillMissing.includes(p.auth_user_id) || stillMissing.includes(p.id));
+                profiles = (profiles||[]).concat(matched);
+            }
+        }
+        const profileIds=(profiles||[]).map(p=>p.id).filter(Boolean);
+        let ratingRows=[];
+        if(profileIds.length){const{data:rd}=await db.from('ratings').select('ratee_id,score').in('ratee_id',profileIds);ratingRows=rd||[];}
+        const ratingsByProfile={};
+        ratingRows.forEach(r=>{if(!r?.ratee_id||r.score==null)return;if(!ratingsByProfile[r.ratee_id])ratingsByProfile[r.ratee_id]=[];ratingsByProfile[r.ratee_id].push(Number(r.score));});
+        const seekerMap={};
+        (profiles||[]).forEach(p=>{
+            const scores=ratingsByProfile[p.id]||[];
+            const avg=scores.length?(scores.reduce((s,v)=>s+v,0)/scores.length):null;
+            /* FIX: cascade — full_name → email prefix → fallback */
+            const name=(p.full_name||'').trim()||(p.username||'').trim()||(p.email?p.email.split('@')[0]:'');
+            const entry={name:name||'',avatar:p.avatar_url||'',profileId:p.id,rating:avg,ratingCount:scores.length};
+if(p.auth_user_id) seekerMap[p.auth_user_id]=entry;
+seekerMap[p.id]=entry; // also key by profile id in case seeker_id stores profile id
+_senderCache[p.auth_user_id||p.id]={name:entry.name,avatar:entry.avatar,profileId:p.id};
+        });
+        allRequests=allRequests.map(r=>{
+            const info=seekerMap[r.seeker_id]||seekerMap[r.id]||{name:'',avatar:'',profileId:null,rating:null,ratingCount:0};
+            return{...r,_seekerAuthId:r.seeker_id,_seekerName:info.name,_seekerAvatar:info.avatar,_seekerProfileId:info.profileId,_seekerRating:info.rating,_seekerRatingCount:info.ratingCount};
+        });
+    }
+
+    /* FIX: Background fetch for any missing seeker profiles */
+    const missingSeekerIds = allRequests
+        .filter(r => !r._seekerName && r.seeker_id)
+        .map(r => r.seeker_id);
+    if (missingSeekerIds.length) {
+        getSenderProfile(missingSeekerIds[0]).then(() => {
+            // Cache will be populated, re-render if needed
+            if (document.getElementById('requestsSection').style.display !== 'none') {
+                filterCards();
+            }
+        });
+    }
+
+    if(allRequests.length){
+        const ids=allRequests.map(r=>r.id);
+        const{data:offerCounts}=await db.from('help_offers').select('help_request_id').in('help_request_id',ids);
+        const countMap={};(offerCounts||[]).forEach(o=>{countMap[o.help_request_id]=(countMap[o.help_request_id]||0)+1;});
+        allRequests=allRequests.map(r=>({...r,_offerCount:countMap[r.id]||0}));
+    }
+    if(currentUserId&&allRequests.length){
+        const ids=allRequests.map(r=>r.id);
+        const{data:myOffers}=await db.from('help_offers').select('id,help_request_id').eq('helper_id',currentUserId).in('help_request_id',ids);
+        myOffersByPost={};(myOffers||[]).forEach(o=>{myOffersByPost[o.help_request_id]=o.id;});
+    }
+
+    filterCards();
+
+    const focusId=new URLSearchParams(window.location.search).get('focus');
+    if(focusId){
+        setTimeout(()=>{
+            const el=document.getElementById('card-'+focusId);
+            if(el){el.scrollIntoView({behavior:'smooth',block:'center'});toggleOffersComments(focusId);}
+        },600);
+    }
+
+    /* Realtime new requests */
+    if(requestsChannel){try{db.removeChannel(requestsChannel);}catch(e){}}
+    requestsChannel=db.channel('requests-live-helper-'+Date.now())
+        .on('postgres_changes',{event:'INSERT',schema:'public',table:'help_requests'},async payload=>{
+            const nr={...payload.new};
+            if(nr.status&&nr.status!=='open')return;
+            if(nr.seeker_id===currentUserId)return;
+            if(nr.seeker_id){
+                /* FIX: use cache or fetch seeker profile */
+                const sp=_senderCache[nr.seeker_id]||await getSenderProfile(nr.seeker_id);
+                nr._seekerAuthId=nr.seeker_id;
+                nr._seekerName=sp.name||'';
+                nr._seekerAvatar=sp.avatar||'';
+                nr._seekerProfileId=sp.profileId||'';
+                nr._seekerRating=null;nr._seekerRatingCount=0;
+            }
+            if(!nr._seekerName)nr._seekerName='';
+            nr._offerCount=0;
+            allRequests=[nr,...allRequests];
+            showNewRequestBanner();
+            showToast(`🆕 ${nr.title||T('new_request_banner')}`.slice(0,60),'info');
+            /* ── Panel entry: new request notification ── */
+            try{
+                const reqTitle=(nr.title||'').slice(0,50);
+                const seekerPart=nr._seekerName?`**${nr._seekerName}** `:'';
+                const notifMsg=`🆕 ${seekerPart}${T('notif_new_request')}: "${reqTitle}"`;
+                const{data:ins}=await db.from('notifications').insert({
+                    recipient_id:currentUserId,sender_id:nr.seeker_id||null,
+                    post_id:nr.id,type:'new_request',message:notifMsg,is_read:false
+                }).select().maybeSingle();
+                if(ins){
+                    allNotifs=[{...ins,_senderName:nr._seekerName||'',_senderAvatar:nr._seekerAvatar||''},...allNotifs];
+                    renderNotifications();
+                }
+            }catch(e){console.warn('new_request notif (non-fatal):',e);}
+        })
+        .subscribe(status=>{if(status==='SUBSCRIBED')console.log('✅ Requests realtime active');});
+}
+
+/* ══════ LOAD USER ══════ */
+async function loadUser(){
+    const{data:{user},error}=await db.auth.getUser();
+    if(!user||error){window.location.href='index.html';return;}
+    currentUserId=user.id;
+    const{data:profile}=await db.from('profiles').select('id,full_name,avatar_url,email').eq('auth_user_id',user.id).maybeSingle();
+    currentUserProfileId=profile?.id||null;
+    /* FIX: cascade name */
+    currentUserProfileName=(profile?.full_name||'').trim()||(profile?.email?profile.email.split('@')[0]:null)||(user.email?user.email.split('@')[0]:null)||null;
+    currentUserAvatar=profile?.avatar_url||null;
+    /* Cache own profile */
+    if(currentUserProfileName){
+        _senderCache[user.id]={name:currentUserProfileName,avatar:profile?.avatar_url||'',profileId:profile?.id||''};
+    }
+    const avatarEl=document.getElementById('userAvatarBtn'),initialEl=document.getElementById('userAvatarInitial');
+    const name=currentUserProfileName||'م';
+    if(profile?.avatar_url)avatarEl.innerHTML=`<img src="${escapeAttr(profile.avatar_url)}" alt="">`;
+    else initialEl.textContent=name.charAt(0).toUpperCase();
+    await loadNotifications(user.id);
+    await maybeInsertWelcomeNotif(user.id);
+    await loadMessagesBadge();
+    setupMessagesRealtime();
+}
+
+applyLang(currentLang);
+loadUser().then(()=>loadRequests());
+</script>
+</body>
+</html>

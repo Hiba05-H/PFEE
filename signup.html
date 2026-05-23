@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التسجيل - Sa3dni DZ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        :root {
+            --primary-500: #4F46E5;
+            --primary-600: #4338CA;
+            --primary-700: #3730A3;
+            --primary-50: #EEF2FF;
+            --primary-100: #E0E7FF;
+            --secondary-500: #06B6D4;
+            --success-500: #10B981;
+            --warning-500: #F59E0B;
+            --alert-500: #EF4444;
+            --gray-50: #F8FAFC;
+            --gray-100: #F1F5F9;
+            --gray-200: #E2E8F0;
+            --gray-300: #CBD5E1;
+            --gray-400: #94A3B8;
+            --gray-500: #64748B;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1E293B;
+            --gray-900: #0F172A;
+            --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem;
+            --space-4: 1rem; --space-5: 1.25rem; --space-6: 1.5rem;
+            --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem; --space-16: 4rem;
+            --text-xs: 0.75rem; --text-sm: 0.875rem; --text-base: 1rem;
+            --text-lg: 1.125rem; --text-xl: 1.25rem; --text-2xl: 1.5rem;
+            --text-3xl: 1.875rem; --text-4xl: 2.25rem;
+            --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+            --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+            background: linear-gradient(135deg, var(--primary-50) 0%, var(--gray-50) 100%);
+            color: var(--gray-700);
+            line-height: 1.7;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(79,70,229,0.08) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(6,182,212,0.08) 0%, transparent 40%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        header {
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--gray-200);
+            padding: var(--space-5) 0;
+            animation: headerSlide 0.6s cubic-bezier(0.16,1,0.3,1);
+        }
+
+        @keyframes headerSlide {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .header-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 var(--space-8);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            text-decoration: none;
+            color: var(--gray-900);
+        }
+
+        .logo-mark {
+            width: 48px; height: 48px;
+            background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 14px rgba(79,70,229,0.39);
+        }
+
+        .logo-text h1 {
+            font-family: 'Almarai', sans-serif;
+            font-size: var(--text-xl);
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+        }
+
+        .lang-switcher { position: relative; }
+
+        .lang-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: var(--space-2) var(--space-4);
+            border: 1.5px solid var(--gray-200);
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+            font-size: var(--text-sm);
+            font-weight: 500;
+            color: var(--gray-700);
+            transition: all var(--transition-base);
+            white-space: nowrap;
+        }
+
+        .lang-btn:hover { border-color: var(--primary-500); color: var(--primary-600); background: var(--primary-50); }
+        .lang-btn .arrow { font-size: 10px; color: var(--gray-400); transition: transform 0.2s; }
+        .lang-btn.open .arrow { transform: rotate(180deg); }
+
+        .lang-dropdown {
+            display: none;
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            background: white;
+            border: 1.5px solid var(--gray-200);
+            border-radius: 10px;
+            min-width: 150px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            z-index: 999;
+            overflow: hidden;
+        }
+
+        html[dir="ltr"] .lang-dropdown { left: auto; right: 0; }
+        .lang-dropdown.open { display: block; }
+
+        .lang-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0.625rem 1rem;
+            cursor: pointer;
+            font-size: var(--text-sm);
+            color: var(--gray-700);
+            transition: background 0.15s;
+        }
+
+        .lang-option:hover { background: var(--gray-100); }
+        .lang-option.active { background: var(--primary-50); color: var(--primary-600); font-weight: 600; }
+        .lang-option .check { margin-inline-start: auto; font-size: 12px; opacity: 0; }
+        .lang-option.active .check { opacity: 1; }
+
+        .back-link {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            color: var(--gray-600);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: var(--text-sm);
+            padding: var(--space-2) var(--space-4);
+            border-radius: 8px;
+            transition: all var(--transition-base);
+        }
+
+        .back-link:hover { background: var(--gray-100); color: var(--primary-600); }
+
+        .container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-12) var(--space-6);
+        }
+
+        .form-wrapper {
+            width: 100%;
+            max-width: 1000px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+            animation: formReveal 0.8s cubic-bezier(0.16,1,0.3,1) 0.3s both;
+        }
+
+        @keyframes formReveal {
+            from { opacity: 0; transform: translateY(30px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .form-section { padding: var(--space-12) var(--space-10); }
+
+        .form-header { margin-bottom: var(--space-8); }
+
+        .form-header h2 {
+            font-family: 'Almarai', sans-serif;
+            font-size: var(--text-3xl);
+            font-weight: 800;
+            color: var(--gray-900);
+            margin-bottom: var(--space-2);
+            letter-spacing: -0.5px;
+        }
+
+        .form-header p { color: var(--gray-600); font-size: var(--text-base); }
+
+        .form-group { margin-bottom: var(--space-6); }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: var(--text-sm);
+            color: var(--gray-700);
+            margin-bottom: var(--space-2);
+        }
+
+        .required { color: var(--alert-500); margin-right: var(--space-1); }
+
+        input, select, textarea {
+            width: 100%;
+            padding: var(--space-3) var(--space-4);
+            border: 1.5px solid var(--gray-200);
+            border-radius: 10px;
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+            font-size: var(--text-base);
+            color: var(--gray-700);
+            transition: all var(--transition-base);
+            background: white;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-500);
+            box-shadow: 0 0 0 3px rgba(79,70,229,0.1);
+        }
+
+        input:hover, select:hover, textarea:hover { border-color: var(--gray-300); }
+        textarea { resize: vertical; min-height: 100px; }
+        .input-hint { font-size: var(--text-xs); color: var(--gray-500); margin-top: var(--space-1); }
+
+        /* Wilaya code badge */
+        .wilaya-select-wrap { position: relative; }
+        .wilaya-code-badge {
+            position: absolute;
+            top: 50%; transform: translateY(-50%);
+            inset-inline-end: 36px;
+            background: var(--primary-100);
+            color: var(--primary-700);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 20px;
+            pointer-events: none;
+            display: none;
+        }
+
+        .checkbox-group, .radio-group { display: flex; flex-direction: column; gap: var(--space-3); }
+        .checkbox-item, .radio-item { display: flex; align-items: center; gap: var(--space-2); }
+
+        input[type="checkbox"], input[type="radio"] {
+            width: 20px; height: 20px;
+            cursor: pointer;
+            accent-color: var(--primary-500);
+        }
+
+        .checkbox-item label, .radio-item label { margin-bottom: 0; cursor: pointer; font-weight: 400; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-2);
+            padding: var(--space-4) var(--space-8);
+            border-radius: 10px;
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+            font-weight: 600;
+            font-size: var(--text-base);
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+            color: white;
+            box-shadow: 0 4px 14px rgba(79,70,229,0.39);
+        }
+
+        .btn-primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(79,70,229,0.5); }
+        .btn-primary:active:not(:disabled) { transform: translateY(0); }
+        .btn-primary:disabled { opacity: 0.7; cursor: not-allowed; }
+
+        .btn-spinner {
+            width: 18px; height: 18px;
+            border: 2px solid rgba(255,255,255,0.4);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            display: none;
+        }
+
+        .btn-primary.loading .btn-spinner { display: block; }
+        .btn-primary.loading .btn-label { opacity: 0.7; }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+            margin: var(--space-6) 0;
+            color: var(--gray-400);
+            font-size: var(--text-sm);
+        }
+
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--gray-200);
+        }
+
+        .social-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+
+        .btn-social {
+            padding: var(--space-3) var(--space-4);
+            border: 1.5px solid var(--gray-200);
+            background: white;
+            color: var(--gray-700);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-2);
+            border-radius: 10px;
+            font-weight: 500;
+            font-size: var(--text-sm);
+            cursor: pointer;
+            transition: all var(--transition-base);
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+        }
+
+        .btn-social:hover { background: var(--gray-50); border-color: var(--gray-300); }
+
+        .form-footer {
+            margin-top: var(--space-6);
+            text-align: center;
+            font-size: var(--text-sm);
+            color: var(--gray-600);
+        }
+
+        .form-footer a { color: var(--primary-600); text-decoration: none; font-weight: 600; }
+        .form-footer a:hover { text-decoration: underline; }
+
+        .info-panel {
+            background: linear-gradient(135deg, var(--primary-500), var(--primary-700));
+            padding: var(--space-12) var(--space-10);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-panel::before {
+            content: '';
+            position: absolute;
+            top: -50%; right: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        .info-content { position: relative; z-index: 1; }
+
+        .info-content h3 {
+            font-family: 'Almarai', sans-serif;
+            font-size: var(--text-3xl);
+            font-weight: 800;
+            margin-bottom: var(--space-6);
+            line-height: 1.3;
+        }
+
+        .benefits-list { list-style: none; }
+
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-4);
+            margin-bottom: var(--space-6);
+            padding: var(--space-4);
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+
+        .benefit-icon {
+            width: 48px; height: 48px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .benefit-text h4 { font-weight: 700; font-size: var(--text-lg); margin-bottom: var(--space-1); }
+        .benefit-text p { font-size: var(--text-sm); opacity: 0.9; line-height: 1.6; }
+
+        .info-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-4);
+            margin-top: var(--space-8);
+            padding-top: var(--space-8);
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .stat-item { text-align: center; }
+
+        .stat-number {
+            font-family: 'Almarai', sans-serif;
+            font-size: var(--text-3xl);
+            font-weight: 800;
+            margin-bottom: var(--space-1);
+        }
+
+        .stat-label { font-size: var(--text-xs); opacity: 0.9; }
+
+        .error-message {
+            background: rgba(239,68,68,0.1);
+            border: 1px solid var(--alert-500);
+            color: var(--alert-500);
+            padding: var(--space-3) var(--space-4);
+            border-radius: 8px;
+            font-size: var(--text-sm);
+            margin-bottom: var(--space-4);
+            display: none;
+        }
+
+        .error-message.show { display: block; }
+
+        .success-message {
+            background: rgba(16,185,129,0.1);
+            border: 1px solid var(--success-500);
+            color: var(--success-500);
+            padding: var(--space-3) var(--space-4);
+            border-radius: 8px;
+            font-size: var(--text-sm);
+            margin-bottom: var(--space-4);
+            display: none;
+        }
+
+        .success-message.show { display: block; }
+
+        @media (max-width: 968px) {
+            .form-wrapper { grid-template-columns: 1fr; }
+            .info-panel { order: -1; padding: var(--space-8) var(--space-6); }
+            .info-content h3 { font-size: var(--text-2xl); }
+            .benefits-list { display: none; }
+            .info-stats { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        @media (max-width: 640px) {
+            .form-section { padding: var(--space-8) var(--space-6); }
+            .form-row { grid-template-columns: 1fr; }
+            .social-buttons { grid-template-columns: 1fr; }
+            .header-inner { padding: 0 var(--space-4); }
+            .info-stats { grid-template-columns: 1fr; gap: var(--space-3); }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <a href="index.html" class="logo">
+            <div class="logo-mark">🤝</div>
+            <div class="logo-text"><h1>Sa3dni DZ</h1></div>
+        </a>
+
+        <div class="header-actions">
+            <div class="lang-switcher" id="langSwitcher">
+                <button class="lang-btn" id="langBtn" onclick="toggleLangDropdown()">
+                    <span id="langFlag">🇩🇿</span>
+                    <span id="langLabel">عربي</span>
+                    <span class="arrow">▼</span>
+                </button>
+                <div class="lang-dropdown" id="langDropdown">
+                    <div class="lang-option active" data-lang="ar" onclick="setLanguage('ar')">
+                        <span>🇩🇿</span><span>عربي</span><span class="check">✓</span>
+                    </div>
+                    <div class="lang-option" data-lang="fr" onclick="setLanguage('fr')">
+                        <span>🇫🇷</span><span>Français</span><span class="check">✓</span>
+                    </div>
+                    <div class="lang-option" data-lang="en" onclick="setLanguage('en')">
+                        <span>🇬🇧</span><span>English</span><span class="check">✓</span>
+                    </div>
+                </div>
+            </div>
+
+            <a href="index.html" class="back-link" id="back-link">
+                <span>←</span>
+                <span data-i18n="back">العودة للرئيسية</span>
+            </a>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+    <div class="form-wrapper">
+        <!-- Form Side -->
+        <div class="form-section">
+            <div class="form-header">
+                <h2 data-i18n="formTitle">أنشئ حسابك المجاني</h2>
+                <p data-i18n="formSubtitle">انضم إلى مجتمع Sa3dni DZ وابدأ في المساعدة والحصول على المساعدة</p>
+            </div>
+
+            <div id="errorMessage" class="error-message"></div>
+            <div id="successMessage" class="success-message"></div>
+
+            <form id="registrationForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><span class="required">*</span> <span data-i18n="firstName">الاسم الأول</span></label>
+                        <input type="text" name="firstName" id="firstNameInput" placeholder="أحمد" required>
+                    </div>
+                    <div class="form-group">
+                        <label><span class="required">*</span> <span data-i18n="lastName">اسم العائلة</span></label>
+                        <input type="text" name="lastName" id="lastNameInput" placeholder="بن علي" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="required">*</span> <span data-i18n="email">البريد الإلكتروني</span></label>
+                    <input type="email" name="email" id="emailInput" placeholder="ahmed@example.com" required>
+                    <p class="input-hint" data-i18n="emailHint">سنرسل لك رسالة تأكيد على هذا البريد</p>
+                </div>
+
+                <div class="form-group">
+                    <label><span class="required">*</span> <span data-i18n="phone">رقم الهاتف</span></label>
+                    <input type="tel" name="phone" placeholder="0555 123 456" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><span class="required">*</span> <span data-i18n="wilayaLabel">الولاية</span></label>
+                        <div class="wilaya-select-wrap">
+                            <select name="wilaya" id="wilayaSelect" required onchange="onWilayaChange(this)">
+                                <option value="" data-i18n="selectWilaya">اختر الولاية</option>
+                                <!-- Populated by JS -->
+                            </select>
+                            <span class="wilaya-code-badge" id="wilayaCodeBadge"></span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label><span class="required">*</span> <span data-i18n="commune">البلدية</span></label>
+                        <select name="commune" id="communeSelect" required>
+                            <option value="" data-i18n="selectCommune">اختر البلدية</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><span class="required">*</span> <span data-i18n="password">كلمة المرور</span></label>
+                        <input type="password" name="password" id="passwordInput" placeholder="••••••••" minlength="8" required>
+                        <p class="input-hint" data-i18n="passwordHint">8 أحرف على الأقل</p>
+                    </div>
+                    <div class="form-group">
+                        <label><span class="required">*</span> <span data-i18n="confirmPassword">تأكيد كلمة المرور</span></label>
+                        <input type="password" name="confirmPassword" id="confirmPasswordInput" placeholder="••••••••" minlength="8" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label data-i18n="iWantTo">أريد أن أكون</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="helper" name="userType" value="helper">
+                            <label for="helper" data-i18n="roleHelper">مساعد - أقدم المساعدة والأدوات</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="seeker" name="userType" value="seeker">
+                            <label for="seeker" data-i18n="roleSeeker">باحث - أحتاج المساعدة والأدوات</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="terms" name="terms" required>
+                        <label for="terms" data-i18n="termsLabel">أوافق على <a href="#">شروط الاستخدام</a> و <a href="#">سياسة الخصوصية</a></label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="submitBtn">
+                    <div class="btn-spinner"></div>
+                    <span class="btn-label" data-i18n="submitBtn">إنشاء الحساب</span>
+                </button>
+
+                <div class="divider"><span data-i18n="or">أو</span></div>
+
+                <div class="social-buttons">
+                    <button type="button" class="btn-social"><span>📘</span><span>Facebook</span></button>
+                    <button type="button" class="btn-social"><span>🔍</span><span>Google</span></button>
+                </div>
+
+                <div class="form-footer">
+                    <span data-i18n="hasAccount">لديك حساب بالفعل؟</span> <a href="login.html" data-i18n="login">تسجيل الدخول</a>
+                </div>
+            </form>
+        </div>
+
+        <!-- Info Panel -->
+        <div class="info-panel">
+            <div class="info-content">
+                <h3 data-i18n="panelTitle">انضم إلى مجتمع يهتم بالمساعدة المتبادلة</h3>
+
+                <ul class="benefits-list">
+                    <li class="benefit-item">
+                        <div class="benefit-icon">🤝</div>
+                        <div class="benefit-text">
+                            <h4 data-i18n="b1Title">مجتمع متعاون</h4>
+                            <p data-i18n="b1Desc">تواصل مع جيرانك وابني علاقات قوية في محيطك</p>
+                        </div>
+                    </li>
+                    <li class="benefit-item">
+                        <div class="benefit-icon">🔒</div>
+                        <div class="benefit-text">
+                            <h4 data-i18n="b2Title">آمن وموثوق</h4>
+                            <p data-i18n="b2Desc">نظام تقييمات ومراجعات لضمان الثقة والأمان</p>
+                        </div>
+                    </li>
+                    <li class="benefit-item">
+                        <div class="benefit-icon">💰</div>
+                        <div class="benefit-text">
+                            <h4 data-i18n="b3Title">وفر المال</h4>
+                            <p data-i18n="b3Desc">استعر الأدوات بدلاً من شرائها ووفر نفقاتك</p>
+                        </div>
+                    </li>
+                </ul>
+
+                <div class="info-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">1,200+</div>
+                        <div class="stat-label" data-i18n="statUsers">مستخدم نشط</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">3,500+</div>
+                        <div class="stat-label" data-i18n="statAds">إعلان</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-label" data-i18n="statSatisfy">رضا</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════
+   ALL 58 ALGERIAN WILAYAS + COMMUNES
+   Format: { code, key, ar, fr, en, communes: {ar:[], fr:[], en:[]} }
+══════════════════════════════════════ */
+const WILAYAS = [
+  { code:"01", key:"adrar", ar:"أدرار", fr:"Adrar", en:"Adrar",
+    communes:{ ar:["أدرار","أولف","رقان","تيميمون","بودة","زاوية كنتة","أقبلي","تامنطيت","فنوغيل","تسابيت","بورج باجي مختار","عين صالح","عين قزام","تيدكلت","شروين","أكابلي","دلدول","تيمقتن","أوغرت","تيمي"],
+              fr:["Adrar","Aoulef","Reggane","Timimoun","Bouda","Zaouiet Kounta","Akabli","Tamentit","Fenoughil","Tsabit","Bordj Badji Mokhtar","In Salah","In Zghmir","Tit","Charouine","Akabli","Deldoul","Timokten","Ouguert","Timi"],
+              en:["Adrar","Aoulef","Reggane","Timimoun","Bouda","Zaouiet Kounta","Akabli","Tamentit","Fenoughil","Tsabit","Bordj Badji Mokhtar","In Salah","In Zghmir","Tit","Charouine","Akabli","Deldoul","Timokten","Ouguert","Timi"] } },
+  { code:"02", key:"chlef", ar:"الشلف", fr:"Chlef", en:"Chlef",
+    communes:{ ar:["الشلف","تنس","بني حواء","بوقدير","وادي سلي","الهرندة","تاجنة","المرسى","بريرة","بنايرية","حرشون","سيدي عكاشة","زبوجة","أبو الحسن","سنجاس","بني بوعتاب","بني رحال","الظهرة","الدهمان","خميس مليانة","الأبيض سي الشيخ","لمناور","الحجاج","صندل"],
+              fr:["Chlef","Ténès","Beni Haoua","Boukadir","Oued Sly","Hérenda","Tadjna","El Marsa","Breira","Benairia","Harchoun","Sidi Akkacha","Zeboujda","Abou El Hassan","Sendjas","Beni Bouattab","Beni Rached","El Djahra","El Dahmen","Khemis Miliana","El Abiodh Sis","Lamanour","El Hadjadj","Sandal"],
+              en:["Chlef","Ténès","Beni Haoua","Boukadir","Oued Sly","Hérenda","Tadjna","El Marsa","Breira","Benairia","Harchoun","Sidi Akkacha","Zeboujda","Abou El Hassan","Sendjas","Beni Bouattab","Beni Rached","El Djahra","El Dahmen","Khemis Miliana","El Abiodh Sis","Lamanour","El Hadjadj","Sandal"] } },
+  { code:"03", key:"laghouat", ar:"الأغواط", fr:"Laghouat", en:"Laghouat",
+    communes:{ ar:["الأغواط","آفلو","قصر الحيران","حاسي الرمل","السبعة","عين مهدي","تاجموت","بريدة","بنور","عين سيدي علي","سيدي بوزيد","الغيشة","الخنق","الحاج المشري","عين ماضي","عروس","وادي مرة","سبقاق","الحويطة","تاويالة"],
+              fr:["Laghouat","Aflou","Ksar El Hirane","Hassi R'Mel","Sebgag","Ain Mahdi","Tadjmout","Brida","Benaour","Ain Sidi Ali","Sidi Bouzid","El Ghicha","El Khneg","El Hadj Mechri","Ain Madhi","Arouss","Oued Morra","Sebgag","El Houaita","Taouiala"],
+              en:["Laghouat","Aflou","Ksar El Hirane","Hassi R'Mel","Sebgag","Ain Mahdi","Tadjmout","Brida","Benaour","Ain Sidi Ali","Sidi Bouzid","El Ghicha","El Khneg","El Hadj Mechri","Ain Madhi","Arouss","Oued Morra","Sebgag","El Houaita","Taouiala"] } },
+  { code:"04", key:"oum-bouaghi", ar:"أم البواقي", fr:"Oum El Bouaghi", en:"Oum El Bouaghi",
+    communes:{ ar:["أم البواقي","عين البيضاء","عين فكرون","قصيبة","مسكيانة","عين بابوش","عين كرشة","بهير شرقي","فكرين","عين الديس","سوق نعمان","عين مليلة","المشيرة","هركالة","ضلعة","بئر الشهداء","الراحية","سيقوس","عين زيتونة"],
+              fr:["Oum El Bouaghi","Ain Beida","Ain Fakroun","Ksar Sbahi","Meskiana","Ain Babouche","Ain Kercha","Berriche","Fkirina","Ain El Diss","Souk Naamane","Ain Mlila","El Mecheraa","Herkala","Dhalaa","Bir Chouhada","Rahia","Sigus","Ain Zitoun"],
+              en:["Oum El Bouaghi","Ain Beida","Ain Fakroun","Ksar Sbahi","Meskiana","Ain Babouche","Ain Kercha","Berriche","Fkirina","Ain El Diss","Souk Naamane","Ain Mlila","El Mecheraa","Herkala","Dhalaa","Bir Chouhada","Rahia","Sigus","Ain Zitoun"] } },
+  { code:"05", key:"batna", ar:"باتنة", fr:"Batna", en:"Batna",
+    communes:{ ar:["باتنة","عيون العصافير","بيطام","غسيرة","مروانة","نقاوس","بريكة","رأس العيون","الشير","منعة","تازولت","إشمول","مدينة","أريس","تيمقاد","عين التوتة","فسديس","أولاد عمار","زانة البيضاء","جرمة","ثنية العابد","قصر بلزمة","سريانة","بومقر","بوزينة","الغسيرة","تيغانيمين","واد الشعبة","تيغرغار","أولاد فاضل","لمسان","الحاج بخت","كيمل","لمباركية","تكوت","عين جاسر","حيدوس","سقانة","إبخاش","الجازية","واد معمر","بومقر","أولاد سلام","بولهيلات","أولاد عوف","أولاد عمار","بولهيلات","بنفليس","شير"],
+              fr:["Batna","Ouyoun El Assafir","Bitam","Ghassira","Marouana","N'gaous","Barika","Ras El Aioun","Chir","Menaa","Tazult","Ichmoul","Mdina","Arris","Timgad","Ain Touta","Fesdis","Ouled Ammar","Zana El Beida","Djerma","Théniet El Abed","Ksar Belezma","Seriana","Boumagueur","Bouzina","Ghassira","Tighanimine","Oued Chaaba","Tigharghare","Ouled Fadel","Lemsen","El Hadj Bakhta","Kimmel","El Mbarekia","Tighanimine","Ain Djasser","Hidous","Seggana","Ibkhassen","El Djazia","Oued Maamer","Boumagueur","Ouled Sellam","Boullhilat","Ouled Aouf","Ouled Ammar","Boullhilat","Benflis","Chir"],
+              en:["Batna","Ouyoun El Assafir","Bitam","Ghassira","Marouana","N'gaous","Barika","Ras El Aioun","Chir","Menaa","Tazult","Ichmoul","Mdina","Arris","Timgad","Ain Touta","Fesdis","Ouled Ammar","Zana El Beida","Djerma","Théniet El Abed","Ksar Belezma","Seriana","Boumagueur","Bouzina","Ghassira","Tighanimine","Oued Chaaba","Tigharghare","Ouled Fadel","Lemsen","El Hadj Bakhta","Kimmel","El Mbarekia","Tighanimine","Ain Djasser","Hidous","Seggana","Ibkhassen","El Djazia","Oued Maamer","Boumagueur","Ouled Sellam","Boullhilat","Ouled Aouf","Ouled Ammar","Boullhilat","Benflis","Chir"] } },
+  { code:"06", key:"bejaia", ar:"بجاية", fr:"Béjaïa", en:"Bejaia",
+    communes:{ ar:["بجاية","عمروش","تيشي","أقبو","خراطة","بني مليكش","بني كسيلة","ثنية الأحد","تيزي نبربر","أوزلاقن","صدوق","تاسكريوت","بني معوش","إفري","سيدي عيش","أوقاس","تيمزريت","سوق الإثنين","العوانة","الفلاي","درعان","مالبو","بني جليل","الحجف","تيغيليت","تاوريرت","بني بولايد"],
+              fr:["Béjaïa","Amrouche","Tichi","Akbou","Kherrata","Beni Maouche","Beni Ksila","Théniet El Abed","Tizi N'Berber","Ouzellaguen","Seddouk","Tascerouet","Beni Maouche","Ifri","Sidi Aich","Aokas","Timezrit","Souk El Tenine","El Aouana","El Flaye","Darguinah","Melbou","Beni Djellil","El Hachimia","Tighilt","Taourirt","Beni Boulaïd"],
+              en:["Bejaia","Amrouche","Tichi","Akbou","Kherrata","Beni Maouche","Beni Ksila","Théniet El Abed","Tizi N'Berber","Ouzellaguen","Seddouk","Tascerouet","Beni Maouche","Ifri","Sidi Aich","Aokas","Timezrit","Souk El Tenine","El Aouana","El Flaye","Darguinah","Melbou","Beni Djellil","El Hachimia","Tighilt","Taourirt","Beni Boulaïd"] } },
+  { code:"07", key:"biskra", ar:"بسكرة", fr:"Biskra", en:"Biskra",
+    communes:{ ar:["بسكرة","سيدي عقبة","أولاد جلال","طولقة","سيدي خالد","أوماش","مشونش","زريبة الوادي","البسباس","عين الناقة","القنطرة","لوطاية","فوغالة","الحاجب","برانيس","مليلي","الغروس","الدوسن","ثليجان","عين زعطوط","خنقة سيدي ناجي","سوق الغزلان","عين البرادعة","الفيض"],
+              fr:["Biskra","Sidi Okba","Ouled Djellal","Tolga","Sidi Khaled","Oumaache","Mechounèche","Zeribet El Oued","El Besbes","Ain Naga","El Kantara","Loutaya","Foughala","El Hadjeb","Branis","Mlili","El Ghrous","El Doucen","Djemorah","Ain Zaatout","Khanguet Sidi Nadji","Souk Ahras","Ain El Beida","El Feidh"],
+              en:["Biskra","Sidi Okba","Ouled Djellal","Tolga","Sidi Khaled","Oumaache","Mechounèche","Zeribet El Oued","El Besbes","Ain Naga","El Kantara","Loutaya","Foughala","El Hadjeb","Branis","Mlili","El Ghrous","El Doucen","Djemorah","Ain Zaatout","Khanguet Sidi Nadji","Souk Ahras","Ain El Beida","El Feidh"] } },
+  { code:"08", key:"bechar", ar:"بشار", fr:"Béchar", en:"Bechar",
+    communes:{ ar:["بشار","بني ونيف","القنادسة","عين الصفراء","تبلبالة","إيش","بكاي","مرقوبة","موغل","قصابي"],
+              fr:["Béchar","Beni Ounif","El Ouata","Ain Sefra","Tiout","Icht","Beni Ikhlef","Merkalla","Mogheul","Kenadsa"],
+              en:["Bechar","Beni Ounif","El Ouata","Ain Sefra","Tiout","Icht","Beni Ikhlef","Merkalla","Mogheul","Kenadsa"] } },
+  { code:"09", key:"blida", ar:"البليدة", fr:"Blida", en:"Blida",
+    communes:{ ar:["البليدة","بوعرفة","العفرون","موزاية","بني مراد","بوقرة","بوفاريك","الأربعاء","الشفة","شبلي","وادي الشعبة","مفتاح","خميس الخشنة","سوهان","بن خليل","العمرية","أولاد يعيش","أولاد صالح","صيدال","بوعكاز","مزافران","قارة","لارباع","بنصر","أولاد علاج"],
+              fr:["Blida","Bougara","Larbaa","Mouzaïa","Beni Merad","Boufarik","Boufarik","Larbaa","Chiffa","Chebli","Oued El Alleug","Meftah","Khemis El Khechna","Souhane","Benkhelouf","El Afroun","Ouled Yaïch","Ouled Slama","Soumaa","Bouakaz","Mouzaïa","Guerrouaou","Larbaa","Bensour","Ouled Alaleg"],
+              en:["Blida","Bougara","Larbaa","Mouzaia","Beni Merad","Boufarik","Boufarik","Larbaa","Chiffa","Chebli","Oued El Alleug","Meftah","Khemis El Khechna","Souhane","Benkhelouf","El Afroun","Ouled Yaich","Ouled Slama","Soumaa","Bouakaz","Mouzaia","Guerrouaou","Larbaa","Bensour","Ouled Alaleg"] } },
+  { code:"10", key:"bouira", ar:"البويرة", fr:"Bouira", en:"Bouira",
+    communes:{ ar:["البويرة","عين بسام","الأخضرية","سور الغزلان","عين لحجر","تاغزوت","ماعلة","درة","الأسنام","عين الترك","رواقة","مسعد","العزازقة","تاريشت","حيزر","ولجة","بودربالة","المعمورة","بئر غبالو"],
+              fr:["Bouira","Ain Bessam","El Akhdharia","Sour El Ghozlane","Ain Lahdjar","Taghzout","Maala","Draa El Bordj","Raouraoua","Ain Turk","Rovigo","Maamoura","Ahl El Ksar","Taricht","Haizer","Oulja","Bouderbala","El Maamora","Bir Ghbalou"],
+              en:["Bouira","Ain Bessam","El Akhdharia","Sour El Ghozlane","Ain Lahdjar","Taghzout","Maala","Draa El Bordj","Raouraoua","Ain Turk","Rovigo","Maamoura","Ahl El Ksar","Taricht","Haizer","Oulja","Bouderbala","El Maamora","Bir Ghbalou"] } },
+  { code:"11", key:"tamanrasset", ar:"تمنراست", fr:"Tamanrasset", en:"Tamanrasset",
+    communes:{ ar:["تمنراست","عين صالح","إن قزام","عين قزام","فوقاريت","إيليزي"],
+              fr:["Tamanrasset","In Salah","In Guezzam","Tin Zaouatine","Foggaret Ez Zoua","Illizi"],
+              en:["Tamanrasset","In Salah","In Guezzam","Tin Zaouatine","Foggaret Ez Zoua","Illizi"] } },
+  { code:"12", key:"tebessa", ar:"تبسة", fr:"Tébessa", en:"Tebessa",
+    communes:{ ar:["تبسة","الونزة","شريعة","السطح","مرسط","بئر الذهب","عين الزرقاء","بولحاف العدة","القصرين","النقرين","فركان","بكاريا","التطة","أولاد رضا","تينبير","حمام النبايل","عين مليلة","حجر السود"],
+              fr:["Tébessa","Ouenza","Cheria","El Sath","Morssott","Bir El Ater","Ain Zerga","Boulhaf Dyr","El Kouif","Negrine","Ferkane","Bakkaria","El Tata","Ouled Riah","Tinhir","Hammamet","Bir Dheheb","El Ogla"],
+              en:["Tebessa","Ouenza","Cheria","El Sath","Morssott","Bir El Ater","Ain Zerga","Boulhaf Dyr","El Kouif","Negrine","Ferkane","Bakkaria","El Tata","Ouled Riah","Tinhir","Hammamet","Bir Dheheb","El Ogla"] } },
+  { code:"13", key:"tlemcen", ar:"تلمسان", fr:"Tlemcen", en:"Tlemcen",
+    communes:{ ar:["تلمسان","مغنية","بني صاف","الغزوات","نجم","وجدة الجديدة","الريمة","الحناية","بني وارسوس","سبدو","أولاد ميمون","عين قالا","جبالة","بنو عبدالله","بوحلو","سيدي مجاهد","بوسبع","الفحول","قطنة","عين تالوت","بني عمير","القور","إثرن","تيزي","شتوان","صبرة","هونين","بني خلاد","ركابة","المنصورة","بني بهدل","عين فتة"],
+              fr:["Tlemcen","Maghnia","Béni Saf","Ghazaouet","Nedroma","Oujda Sidi Yahia","Remchi","El Henaya","Beni Ouarsous","Sebdou","Ouled Mimoun","Ain Ghoraba","Djebala","Beni Abdellah","Bouhlou","Sidi Medjahed","Bou Sbia","El Fehoul","Ghettaine","Ain Tallout","Beni Amir","El Gor","Itatba","Tizi","Chetouane","Sabra","Honaine","Beni Khellad","Rekaba","El Mansourah","Beni Bahdel","Ain Fettah"],
+              en:["Tlemcen","Maghnia","Béni Saf","Ghazaouet","Nedroma","Oujda Sidi Yahia","Remchi","El Henaya","Beni Ouarsous","Sebdou","Ouled Mimoun","Ain Ghoraba","Djebala","Beni Abdellah","Bouhlou","Sidi Medjahed","Bou Sbia","El Fehoul","Ghettaine","Ain Tallout","Beni Amir","El Gor","Itatba","Tizi","Chetouane","Sabra","Honaine","Beni Khellad","Rekaba","El Mansourah","Beni Bahdel","Ain Fettah"] } },
+  { code:"14", key:"tiaret", ar:"تيارت", fr:"Tiaret", en:"Tiaret",
+    communes:{ ar:["تيارت","مهدية","قصر الشلالة","سوق أهراس","عين الذهب","التقدمية","سيدي علي ملال","الرحوية","خيران","سيدي بختي","غليزان","فرندة","رحوية","دهمو","بوقارة","ناووسة","سيدي حسين","أولاد جويعلة","عين دزاريت","المدية","سيدي علي بن عون","تخمارت","بلعسل","سيدي محمد"],
+              fr:["Tiaret","Mahdia","Ksar Chellala","Sougueur","Ain Deheb","Taktibt","Sidi Ali Mellal","Rechaïga","Kheyrane","Sidi Bakhti","Rahouia","Frenda","Rahouia","Dahmouni","Bougara","Naâma","Sidi Hosni","Ouled Djouia","Meghila","El Madher","Sidi Ali Ben Aoun","Takhemaret","Baâlache","Sidi Mohammed"],
+              en:["Tiaret","Mahdia","Ksar Chellala","Sougueur","Ain Deheb","Taktibt","Sidi Ali Mellal","Rechaïga","Kheyrane","Sidi Bakhti","Rahouia","Frenda","Rahouia","Dahmouni","Bougara","Naâma","Sidi Hosni","Ouled Djouia","Meghila","El Madher","Sidi Ali Ben Aoun","Takhemaret","Baâlache","Sidi Mohammed"] } },
+  { code:"15", key:"tizi-ouzou", ar:"تيزي وزو", fr:"Tizi Ouzou", en:"Tizi Ouzou",
+    communes:{ ar:["تيزي وزو","عزازقة","بني دوالة","ذراع بن خدة","إيلولة أومالو","بني يني","تيزي رشد","واضية","بني عيسي","دراع الميزان","أيت محمود","إفرحون","أيت عيسى ميمون","تيقزيرت","أدي قالة","تيفرات","إمزيزو","أيت عقيل","بوزقن","أوزلاقن","واكن","أيت الحسين","سوق الإثنين الحضنة","أيت توريت","أيت بودواين","تيمزريت","بني عمران","ذراع الميزان"],
+              fr:["Tizi Ouzou","Azzazga","Beni Douala","Draa Ben Khedda","Illilten","Beni Yenni","Tizi Rached","Ouadhia","Beni Aïssi","Draa El Mizan","Aït Mahmoud","Iferhounène","Aït Aïssa Mimoun","Tigzirt","Addi Guemgoum","Tiferet","Imzizou","Aït Chafaa","Bouzeguène","Ouzellaguen","Wakken","Aït El Houssaïne","Souk El Had","Aït Toudert","Aït Bouaddou","Timizart","Beni Amrane","Draa El Mizan"],
+              en:["Tizi Ouzou","Azzazga","Beni Douala","Draa Ben Khedda","Illilten","Beni Yenni","Tizi Rached","Ouadhia","Beni Aïssi","Draa El Mizan","Aït Mahmoud","Iferhounène","Aït Aïssa Mimoun","Tigzirt","Addi Guemgoum","Tiferet","Imzizou","Aït Chafaa","Bouzeguène","Ouzellaguen","Wakken","Aït El Houssaïne","Souk El Had","Aït Toudert","Aït Bouaddou","Timizart","Beni Amrane","Draa El Mizan"] } },
+  { code:"16", key:"alger", ar:"الجزائر", fr:"Alger", en:"Algiers",
+    communes:{ ar:["الجزائر الوسط","سيدي محمد","الأبيار","بئر مراد رايس","بئر خادم","الدار البيضاء","الحراش","باب الوادي","بلوزداد","القبة","الأرقوب","القصبة","سيدي امحمد","المحمدية","برج الكيفان","الدويرة","رويبة","أولاد فايت","المرادية","بوزريعة","الأبيار","السويدانية","الحامة","عين بنيان","الرغاية","حمامات القبة","بئر توتة","تيزي","خرايسية","زرالدة","سيدي يوسف","قاسم","الكاليتوس","القبة","الشراقة"],
+              fr:["Alger Centre","Sidi M'Hamed","El Biar","Birkhadem","Bir Mourad Raïs","El Harrach","Bab El Oued","Belouizdad","El Madania","El Mouradia","Bachdjerrah","La Casbah","Sidi M'Hamed","El Magharia","Bordj El Kiffan","El Biar","Rouiba","Ouled Fayet","El Mouradia","Bouzaréah","El Biar","Souïdania","El Hammamet","Aïn Benian","Raïs Hamidou","Hammamet","Bir Touta","Tixeraïne","Khraïssia","Zeralda","Sidi Yahia","Gué de Constantine","Eucalyptus","El Qobbe","Cheraga"],
+              en:["Algiers Centre","Sidi M'Hamed","El Biar","Birkhadem","Bir Mourad Raïs","El Harrach","Bab El Oued","Belouizdad","El Madania","El Mouradia","Bachdjerrah","La Casbah","Sidi M'Hamed","El Magharia","Bordj El Kiffan","El Biar","Rouiba","Ouled Fayet","El Mouradia","Bouzaréah","El Biar","Souïdania","El Hammamet","Aïn Benian","Raïs Hamidou","Hammamet","Bir Touta","Tixeraïne","Khraïssia","Zeralda","Sidi Yahia","Gué de Constantine","Eucalyptus","El Qobbe","Cheraga"] } },
+  { code:"17", key:"djelfa", ar:"الجلفة", fr:"Djelfa", en:"Djelfa",
+    communes:{ ar:["الجلفة","عين وسارة","سيدي لعجال","بيرين","دار الشيوخ","الإدريسية","مسعد","السبيت","حاسي بحبح","تاجلاجين","حاسي العش","الفيض","ملابتة","بني يعقوب","سلمانة","أيا","قطارة","سعد","أولاد نائل","عين الإبل","قسرين","زكار","عمورة","أولاد حليم","الشارف","الخميس","السبعة"],
+              fr:["Djelfa","Ain Oussera","Sidi Ladjel","Birine","Dar Chioukh","El Idrissia","M'Sad","El Sbeïta","Hassi Bahbah","Tadjelahine","Hassi El Euch","El Feidh","Mliliha","Beni Yacoub","Selmana","Aïn Chouhada","Guettara","Sed","Ouled Nail","Ain El Ibel","Ksouri","Zaâfrane","Amourah","Ouled Halim","El Charref","El Khamis","El Sebaia"],
+              en:["Djelfa","Ain Oussera","Sidi Ladjel","Birine","Dar Chioukh","El Idrissia","M'Sad","El Sbeïta","Hassi Bahbah","Tadjelahine","Hassi El Euch","El Feidh","Mliliha","Beni Yacoub","Selmana","Aïn Chouhada","Guettara","Sed","Ouled Nail","Ain El Ibel","Ksouri","Zaâfrane","Amourah","Ouled Halim","El Charref","El Khamis","El Sebaia"] } },
+  { code:"18", key:"jijel", ar:"جيجل", fr:"Jijel", en:"Jijel",
+    communes:{ ar:["جيجل","الشقفة","الميلية","الطاهير","تاكسنة","عوانة","إيلولة","غبالة","بودريعة","أولاد يحيى","الأنصار","سيدي مزغيش","كاوس","العوامر","قنجرة","بوسيف أوثمان","تازقايت","عزابة"],
+              fr:["Jijel","Chekfa","El Milia","El Taher","Taксana","El Aouana","Emir Abdelkader","Ghebala","Bouraoui Belhadef","Ouled Yahia Khedroussa","El Anasser","Sidi Maarouf","Kaous","El Aouana","Djimla","Bousif Outhman","Tazagaïne","Erraguene"],
+              en:["Jijel","Chekfa","El Milia","El Taher","Taksana","El Aouana","Emir Abdelkader","Ghebala","Bouraoui Belhadef","Ouled Yahia Khedroussa","El Anasser","Sidi Maarouf","Kaous","El Aouana","Djimla","Bousif Ouathman","Tazagaïne","Erraguene"] } },
+  { code:"19", key:"setif", ar:"سطيف", fr:"Sétif", en:"Setif",
+    communes:{ ar:["سطيف","عين أرنات","عين الكبيرة","بوغزول","بابار","أيت نويلا","قجال","رابطة","صالح باي","معاوية","عمورة","بير العرش","الولجة","أولاد سيدي أحمد","الحامة","الأغلال","بني وارتيلان","القلتة","عين لقرج","غزال","القرار","خوبانة","مجانة","حمام قرقور","بازر سقرة","دراع قانطرة","بوغاا","عين إبراهيم","بني عزيز","تامالوس","مزلوقة","معن"],
+              fr:["Sétif","Ain Arnat","Ain El Kebira","Boutaleb","Babar","Aïn Oulmane","Guidjel","Rabta","Salah Bey","Guenzet","Amoucha","Bir El Arch","Ouled Si Ahmed","El Ouricia","Ouled Si Ahmed","Ouled Tebben","Beni Ourtilane","Guellal","Ain Legraj","El Ouricia","El Karma","Khoubane","Médjana","Hammam Guergour","Bazer Sekra","Draa Kebila","Bougaa","Ain Abessa","Beni Aziz","Tamelaht","Mezloug","Maâouia"],
+              en:["Setif","Ain Arnat","Ain El Kebira","Boutaleb","Babar","Ain Oulmane","Guidjel","Rabta","Salah Bey","Guenzet","Amoucha","Bir El Arch","Ouled Si Ahmed","El Ouricia","Ouled Si Ahmed","Ouled Tebben","Beni Ourtilane","Guellal","Ain Legraj","El Ouricia","El Karma","Khoubane","Médjana","Hammam Guergour","Bazer Sekra","Draa Kebila","Bougaa","Ain Abessa","Beni Aziz","Tamelaht","Mezloug","Maaouia"] } },
+  { code:"20", key:"saida", ar:"سعيدة", fr:"Saïda", en:"Saida",
+    communes:{ ar:["سعيدة","عين الحجر","العيسى","تيرارة","سيدي بوبكر","يوب","حوطة","سيدي أحمد","مولاي لرسفة","أولاد خالد"],
+              fr:["Saïda","Ain El Hadjar","El Aïssa","Tircine","Sidi Boubekeur","Youb","Hounet","Sidi Ahmed","Moulays Larsef","Ouled Khaled"],
+              en:["Saida","Ain El Hadjar","El Aïssa","Tircine","Sidi Boubekeur","Youb","Hounet","Sidi Ahmed","Moulay Larsef","Ouled Khaled"] } },
+  { code:"21", key:"skikda", ar:"سكيكدة", fr:"Skikda", en:"Skikda",
+    communes:{ ar:["سكيكدة","القل","الحروش","زيغود يوسف","رمضان جمال","عزابة","رأس الكرشة","كركرة","أولاد حبابة","عين خروف","سيدي مزغيش","بوشطاطة","قنجرة","السبت","المشروحة","صالح سليم","تمالوس","بن عزوز","عين بازيز","الحروش"],
+              fr:["Skikda","El Harrouch","El Harrouch","Zighoud Youcef","Ramdane Djamel","Azzaba","Ras El Oued","Kerkera","Ouled Attia","Ain Kechra","Sidi Mezghiche","Bouchetata","Djendel","El Sath","El Mecheraa","Salah Salim","Tamalous","Ben Azzouz","Ain Bouziane","Collo"],
+              en:["Skikda","El Harrouch","El Harrouch","Zighoud Youcef","Ramdane Djamel","Azzaba","Ras El Oued","Kerkera","Ouled Attia","Ain Kechra","Sidi Mezghiche","Bouchetata","Djendel","El Sath","El Mecheraa","Salah Salim","Tamalous","Ben Azzouz","Ain Bouziane","Collo"] } },
+  { code:"22", key:"sidi-bel-abbes", ar:"سيدي بلعباس", fr:"Sidi Bel Abbès", en:"Sidi Bel Abbes",
+    communes:{ ar:["سيدي بلعباس","تلاغ","مرحوم","بن باديس","سيدي حمادوش","ملالة","سيدي الخير","المصطفى","عين تيندامين","حمام بوغرارة","سيدي داود","الحساسنة","سيدي يحيى","بئر الحمام","أولاد خالد","تفسور","مسيد"],
+              fr:["Sidi Bel Abbès","Tessala","Marhoum","Ben Badis","Sidi Hamadouche","Merine","Sidi El Djilali","Mostefa Ben Brahim","Ain Tindamine","Hammam Bou Ghrar","Sidi Daoud","El Hacaiba","Sidi Yacoub","Bir El Hammam","Ouled Khaled","Tafessour","Messidd"],
+              en:["Sidi Bel Abbes","Tessala","Marhoum","Ben Badis","Sidi Hamadouche","Merine","Sidi El Djilali","Mostefa Ben Brahim","Ain Tindamine","Hammam Bou Ghrar","Sidi Daoud","El Hacaiba","Sidi Yacoub","Bir El Hammam","Ouled Khaled","Tafessour","Messid"] } },
+  { code:"23", key:"annaba", ar:"عنابة", fr:"Annaba", en:"Annaba",
+    communes:{ ar:["عنابة","سرايدي","عين الباردة","البوني","الشريعة","سيدي عمار","المسروقين","الحجار","وادي العنب","عين قرقور"],
+              fr:["Annaba","Seraïdi","Ain Barbar","El Bouni","Chetaïbi","Sidi Amar","Berrahhal","El Hadjar","Oued El Aneb","Ain Berda"],
+              en:["Annaba","Seraïdi","Ain Barbar","El Bouni","Chetaïbi","Sidi Amar","Berrahhal","El Hadjar","Oued El Aneb","Ain Berda"] } },
+  { code:"24", key:"guelma", ar:"قالمة", fr:"Guelma", en:"Guelma",
+    communes:{ ar:["قالمة","بوعاتي محمود","هيليوبوليس","النشيمة","دجملة","بنشيشة","عين مخلوف","ريه","خزارة","بوحامد","بوهشمه","أولاد عقبة","عين العربي","خرارزة","عين صندل","داريا","روسافا"],
+              fr:["Guelma","Bou Hamdane","Héliopolis","Nechmaya","Djemaa Douebbes","Bendjerrah","Ain Makhlouf","Ria","Khezaras","Bouhamide","Ain Ben Beida","Ain Reggada","Ain El Arb","Khararza","Ain Sandel","Darea","Roknia"],
+              en:["Guelma","Bou Hamdane","Héliopolis","Nechmaya","Djemaa Douebbes","Bendjerrah","Ain Makhlouf","Ria","Khezaras","Bouhamide","Ain Ben Beida","Ain Reggada","Ain El Arb","Khararza","Ain Sandel","Darea","Roknia"] } },
+  { code:"25", key:"constantine", ar:"قسنطينة", fr:"Constantine", en:"Constantine",
+    communes:{ ar:["قسنطينة","الخروب","حامة بوزيان","زيغود يوسف","عين عبيد","ديدوش مراد","إبن زياد","بني حميدان","عين سمارة"],
+              fr:["Constantine","El Khroub","Hamma Bouziane","Zighoud Youcef","Ain Abid","Didouche Mourad","Ibn Badis","Beni Hamidene","Ain Smara"],
+              en:["Constantine","El Khroub","Hamma Bouziane","Zighoud Youcef","Ain Abid","Didouche Mourad","Ibn Badis","Beni Hamidene","Ain Smara"] } },
+  { code:"26", key:"medea", ar:"المدية", fr:"Médéa", en:"Medea",
+    communes:{ ar:["المدية","القلب الكبير","ملقو","أولاد معاشة","خمس مليانة","الحمدانية","بوساعادة","أولاد يوسف","سيدي راشد","دراع النصر","شلالة العذاورة","تابلاط","سغيرة","بوسكن","القصبات","واد الدوس","سيدي نعمان","السواقي","بني سليمان","القرابة","قاديرة","العزيزية","أولاد ابراهيم","أم القصب"],
+              fr:["Médéa","Guelb El Kebir","Moudjbara","Ouled Maaref","Ksar El Boukhari","Hamdania","Bou Saâda","Ouled Youcef","Sidi Rahal","Draa Essamar","Chellalat El Adhaoura","Tablat","Seghira","Bouskene","El Oqasba","Oued Ed Douss","Sidi Naamane","El Azizia","Beni Slimane","El Keraiba","Gueddara","El Azizia","Ouled Brahim","Ain Ouksoul"],
+              en:["Medea","Guelb El Kebir","Moudjbara","Ouled Maaref","Ksar El Boukhari","Hamdania","Bou Saâda","Ouled Youcef","Sidi Rahal","Draa Essamar","Chellalat El Adhaoura","Tablat","Seghira","Bouskene","El Oqasba","Oued Ed Douss","Sidi Naamane","El Azizia","Beni Slimane","El Keraiba","Gueddara","El Azizia","Ouled Brahim","Ain Ouksoul"] } },
+  { code:"27", key:"mostaganem", ar:"مستغانم", fr:"Mostaganem", en:"Mostaganem",
+    communes:{ ar:["مستغانم","مزغران","صفصاف","عشعاش","سيدي لخضر","خضرة","عين تدلس","عين بودينار","القيطنة","أولاد مع الله","حاسي ماملة","سيدي علي","أورلال","الصفصاف","ستيدية","سيدي بلعطار"],
+              fr:["Mostaganem","Mazagran","Saf Saf","Achaacha","Sidi Lakhdar","Khedhara","Ain Tedles","Ain Boudinar","Kheireddine","Ouled Maallah","Hassi Mameche","Sidi Ali","Ouréah","El Saf Saf","Sttidia","Sidi Belatar"],
+              en:["Mostaganem","Mazagran","Saf Saf","Achaacha","Sidi Lakhdar","Khedhara","Ain Tedles","Ain Boudinar","Kheireddine","Ouled Maallah","Hassi Mameche","Sidi Ali","Ouréah","El Saf Saf","Sttidia","Sidi Belatar"] } },
+  { code:"28", key:"msila", ar:"المسيلة", fr:"M'Sila", en:"M'Sila",
+    communes:{ ar:["المسيلة","بوسعادة","سيدي عيسى","مقرة","بلعاليا","أولاد موسى","دهاهنة","أولاد دراج","عين الخضراء","أولاد عدي لقبالة","سيدي عمار","ماضي","بن سرور","أولاد سلامة","خبانة","أولاد يحيى الشرقي","الشلالة","الحوامد","عين الريش","بوطي"],
+              fr:["M'Sila","Bou Saâda","Sidi Aïssa","M'Cif","Belailia","Ouled Maaref","Dehahna","Ouled Derradj","Ain El Khadra","Ouled Addi Leguebala","Sidi Ameur","Madhi","Ben Srour","Ouled Slama","Khoubana","Ouled Yahia Khedroussa","Salah Bey","El Hammadia","Ain Errich","Bouti"],
+              en:["M'Sila","Bou Saâda","Sidi Aïssa","M'Cif","Belailia","Ouled Maaref","Dehahna","Ouled Derradj","Ain El Khadra","Ouled Addi Leguebala","Sidi Ameur","Madhi","Ben Srour","Ouled Slama","Khoubana","Ouled Yahia Khedroussa","Salah Bey","El Hammadia","Ain Errich","Bouti"] } },
+  { code:"29", key:"mascara", ar:"معسكر", fr:"Mascara", en:"Mascara",
+    communes:{ ar:["معسكر","سيق","بوهني","الغمري","تيغنيف","حاسي مامش","نسمو","الحشم","محمد بن عيسى","زهانة","سيدي قادة","أولاد مامية","أولاد قادة","الخليل","غريس","المقطع","فروحة","سيدي عبدالمومن"],
+              fr:["Mascara","Sig","Bouhanifia","El Ghomri","Tighenif","Hassi Mefsoukh","Nesmoth","El Hachem","Mohammadia","Zahana","Sidi Kada","Ouled Mamia","Ouled Kaddour","El Keurt","Ghriss","El Mekmen","Froha","Sidi Abdeloued"],
+              en:["Mascara","Sig","Bouhanifia","El Ghomri","Tighenif","Hassi Mefsoukh","Nesmoth","El Hachem","Mohammadia","Zahana","Sidi Kada","Ouled Mamia","Ouled Kaddour","El Keurt","Ghriss","El Mekmen","Froha","Sidi Abdeloued"] } },
+  { code:"30", key:"ouargla", ar:"ورقلة", fr:"Ouargla", en:"Ouargla",
+    communes:{ ar:["ورقلة","تقرت","حاسي مسعود","سيدي خويلد","المقارين","النقوسة","عين البيضاء","رقان","بسباس","تبسبست","حاسي بن عبد الله","المنقر","بنقانة","تماسين"],
+              fr:["Ouargla","Touggourt","Hassi Messaoud","Sidi Khouiled","El Meghaier","Nezla","N'goussa","Rouissat","El Bour","Tebesbest","Hassi Ben Abdallah","El Mnaguer","Benaceur","Temacine"],
+              en:["Ouargla","Touggourt","Hassi Messaoud","Sidi Khouiled","El Meghaier","Nezla","N'goussa","Rouissat","El Bour","Tebesbest","Hassi Ben Abdallah","El Mnaguer","Benaceur","Temacine"] } },
+  { code:"31", key:"oran", ar:"وهران", fr:"Oran", en:"Oran",
+    communes:{ ar:["وهران","مرسى الكبير","عين الترك","برج البحري","سيدي الشحمي","القطنة","بطيوة","مسرغين","حاسي بن عقة","تلاغمة","سيدي موسى","عين البية","ارزيو","بوتليليس","العنصر","السانيا","وادي تليلات","حمام بوحجر"],
+              fr:["Oran","Mers El Kébir","Ain El Turk","Gdyel","Sidi Chami","El Kerama","Boutlelis","Misserghin","Hassi Ben Okba","Tafraoui","Sidi Marouf","Ain El Bya","Arzew","Boutlelis","El Ançor","Es Senia","Oued Tlelat","Hammam Bouhdjar"],
+              en:["Oran","Mers El Kébir","Ain El Turk","Gdyel","Sidi Chami","El Kerama","Boutlelis","Misserghin","Hassi Ben Okba","Tafraoui","Sidi Marouf","Ain El Bya","Arzew","Boutlelis","El Ançor","Es Senia","Oued Tlelat","Hammam Bouhdjar"] } },
+  { code:"32", key:"el-bayadh", ar:"البيض", fr:"El Bayadh", en:"El Bayadh",
+    communes:{ ar:["البيض","بوقطب","بريزينة","الأبيض سي الشيخ","الكرايمة","غاسول","الشلالة","سيدي الخطاب","الرقيبات","المهارة","طرارة","بوسمغون","قصدير"],
+              fr:["El Bayadh","Bouktoub","Brezina","El Abiodh Sidi Cheikh","Kerakda","Ghassoul","Chellala","Sidi El Khattab","Rogassa","El Mehara","Stitten","Boussemghoun","Ksar Hirane"],
+              en:["El Bayadh","Bouktoub","Brezina","El Abiodh Sidi Cheikh","Kerakda","Ghassoul","Chellala","Sidi El Khattab","Rogassa","El Mehara","Stitten","Boussemghoun","Ksar Hirane"] } },
+  { code:"33", key:"illizi", ar:"إليزي", fr:"Illizi", en:"Illizi",
+    communes:{ ar:["إليزي","دبداب","عين أمناس","برج عمر إدريس"],
+              fr:["Illizi","Debdeb","Ain Amenas","Bordj Omar Driss"],
+              en:["Illizi","Debdeb","Ain Amenas","Bordj Omar Driss"] } },
+  { code:"34", key:"bordj-bou-arreridj", ar:"برج بوعريريج", fr:"Bordj Bou Arréridj", en:"Bordj Bou Arreridj",
+    communes:{ ar:["برج بوعريريج","رأس الوادي","بئر كاسدة","العش","عين تسرة","بلعيمة","تقلعت","ثنية الأحد","حمام الضلعة","المهير","مجانة","التيمة","عزيزية","بوجارة","الأنصار","بسباس","تيكستار"],
+              fr:["Bordj Bou Arréridj","Ras El Oued","Bir Kasdali","El Anseur","Ain Tesra","Belimour","Taglait","Théniet El Nasr","Hamam Dhalaa","El Main","Khelil","El Tamine","El Hamadia","Djaafra","El Anseur","Rabta","Tixter"],
+              en:["Bordj Bou Arreridj","Ras El Oued","Bir Kasdali","El Anseur","Ain Tesra","Belimour","Taglait","Théniet El Nasr","Hamam Dhalaa","El Main","Khelil","El Tamine","El Hamadia","Djaafra","El Anseur","Rabta","Tixter"] } },
+  { code:"35", key:"boumerdes", ar:"بومرداس", fr:"Boumerdès", en:"Boumerdes",
+    communes:{ ar:["بومرداس","تيزي راشد","دلس","نبي يوسف","الخروبة","برج منايل","أقبو","حمادي","سي مصطفى","بودوايو","أولاد هداج","سيدي ناعم","عمال","إسحاقن","أولاد موسى","براقي","تيجلابين"],
+              fr:["Boumerdès","Tidjelabine","Dellys","Naciria","Khemis El Khechna","Bordj Ménaïel","Baghlia","Hammedi","Si Mustapha","Boudouaou","Ouled Hedadj","Sidi Naamane","Ammal","Chabet El Ameur","Ouled Moussa","Bougara","Tidjelabine"],
+              en:["Boumerdes","Tidjelabine","Dellys","Naciria","Khemis El Khechna","Bordj Ménaïel","Baghlia","Hammedi","Si Mustapha","Boudouaou","Ouled Hedadj","Sidi Naamane","Ammal","Chabet El Ameur","Ouled Moussa","Bougara","Tidjelabine"] } },
+  { code:"36", key:"el-tarf", ar:"الطارف", fr:"El Tarf", en:"El Tarf",
+    communes:{ ar:["الطارف","القالة","بن مهيدي","بوثلجة","عصفور","الشافية","الرمل","عين العسل","سوق ثلاثاء","أولاد زياد","الزيتونة","بوقوس","شبيطة"],
+              fr:["El Tarf","El Kala","Ben M'Hidi","Bouteldja","Asfour","Cheffia","Berrihane","Ain El Assel","Souarekh","Ouled Ziad","El Zitoun","Boukous","Chebaïta Mokhtar"],
+              en:["El Tarf","El Kala","Ben M'Hidi","Bouteldja","Asfour","Cheffia","Berrihane","Ain El Assel","Souarekh","Ouled Ziad","El Zitoun","Boukous","Chebaïta Mokhtar"] } },
+  { code:"37", key:"tindouf", ar:"تندوف", fr:"Tindouf", en:"Tindouf",
+    communes:{ ar:["تندوف","أوكسن"],
+              fr:["Tindouf","Ouksem"],
+              en:["Tindouf","Ouksem"] } },
+  { code:"38", key:"tissemsilt", ar:"تيسمسيلت", fr:"Tissemsilt", en:"Tissemsilt",
+    communes:{ ar:["تيسمسيلت","تانسمان","الأربعاء","بوقائد","لعزيز","خميس مليانة","المدية","الزروق","سيدي بوتشنت","سيدي العنتري","البرج","أولاد بسام"],
+              fr:["Tissemsilt","Theniet El Had","Larbaa","Boukadir","Lardjem","Khemisti","Bordj Bounaamane","Lazharia","Sidi Boutchnak","Sidi Lantri","Boucaid","Ouled Bessem"],
+              en:["Tissemsilt","Theniet El Had","Larbaa","Boukadir","Lardjem","Khemisti","Bordj Bounaamane","Lazharia","Sidi Boutchnak","Sidi Lantri","Boucaid","Ouled Bessem"] } },
+  { code:"39", key:"el-oued", ar:"الوادي", fr:"El Oued", en:"El Oued",
+    communes:{ ar:["الوادي","الرباح","الطالب العربي","حمرايا","الدبيلة","البياضة","تغزوت","قمار","ورماس","النخلة","المقرون","بائرة العامر","الحمراية","الشط","سيدي خليل","وادي العلندة","الوادي","جامعة","سيدي عون"],
+              fr:["El Oued","Reguiba","Taleb Larbi","Hamraia","Debila","El Bayadha","Taghzout","Guemar","Ourmas","El Ogla","Magrane","Baier el Aamar","El Hamraia","El Chott","Sidi Khelil","Oued El Alenda","El Oued","Djamaa","Sidi Aoun"],
+              en:["El Oued","Reguiba","Taleb Larbi","Hamraia","Debila","El Bayadha","Taghzout","Guemar","Ourmas","El Ogla","Magrane","Baier el Aamar","El Hamraia","El Chott","Sidi Khelil","Oued El Alenda","El Oued","Djamaa","Sidi Aoun"] } },
+  { code:"40", key:"khenchela", ar:"خنشلة", fr:"Khenchela", en:"Khenchela",
+    communes:{ ar:["خنشلة","بغاي","شلية","قايس","أم علي","تاوزيانت","قصر الصبيحي","الرميلة","ششيرة"],
+              fr:["Khenchela","Baghain","Chellia","Kais","Oum Ali","Taouzient","Ksar Sbahi","El Rmila","El Hamma"],
+              en:["Khenchela","Baghain","Chellia","Kais","Oum Ali","Taouzient","Ksar Sbahi","El Rmila","El Hamma"] } },
+  { code:"41", key:"souk-ahras", ar:"سوق أهراس", fr:"Souk Ahras", en:"Souk Ahras",
+    communes:{ ar:["سوق أهراس","سدراتة","تاورة","أم العظائم","عين سلطان","ترقالت","حنانشة","المشرقة","أولاد ادريس","العقلة","مداوروش","ولاية","عين الزانة"],
+              fr:["Souk Ahras","Sedrata","Taoura","Oum El Adhaim","Ain Sultan","Tergalt","Hanancha","El Machroha","Ouled Driss","Khedara","Medjez Sfa","Bir Bou Haouch","Ain Zana"],
+              en:["Souk Ahras","Sedrata","Taoura","Oum El Adhaim","Ain Sultan","Tergalt","Hanancha","El Machroha","Ouled Driss","Khedara","Medjez Sfa","Bir Bou Haouch","Ain Zana"] } },
+  { code:"42", key:"tipaza", ar:"تيبازة", fr:"Tipaza", en:"Tipaza",
+    communes:{ ar:["تيبازة","قوراية","أحمر العين","الشعيبة","دواودة","بواسماعيل","خميس الخشنة","بوهارون","أولاد يلس","سيدي راشد","أوناصا","أحمر","سيدي سميان","مناصر","القوقة","فواسماعيل","حجوط"],
+              fr:["Tipaza","Koléa","Ahmer El Ain","Chaïba","Douaouda","Bou Ismail","Attatba","Bou Haroun","Ouled Yaïch","Sidi Rached","Oued El Alleug","Hadjout","Sidi Semiane","Menaceur","El Afroun","Fouka","Hadjout"],
+              en:["Tipaza","Koléa","Ahmer El Ain","Chaïba","Douaouda","Bou Ismail","Attatba","Bou Haroun","Ouled Yaïch","Sidi Rached","Oued El Alleug","Hadjout","Sidi Semiane","Menaceur","El Afroun","Fouka","Hadjout"] } },
+  { code:"43", key:"mila", ar:"ميلة", fr:"Mila", en:"Mila",
+    communes:{ ar:["ميلة","فرجيوة","الشقفة","تاسواق","أولاد خلوف","شلقوم العيد","سيدي خليل","بني يالة","أحمد راشدي","بوحاتم","ذراع الدحمانية","بني علوانة","تيبانة","زغاية","الرواشد","أولاد عبد النور"],
+              fr:["Mila","Ferdjioua","Chigara","Tassadane Haddada","Ouled Khellouf","Chelghoum El Aid","Sidi Khelifa","Benyahia Abderrahmane","Ahmed Rachedi","Bouhatem","Draa Errih","Beni Khalfallah","Tiberguent","Zeghaia","Rouached","Ouled Belhadj"],
+              en:["Mila","Ferdjioua","Chigara","Tassadane Haddada","Ouled Khellouf","Chelghoum El Aid","Sidi Khelifa","Benyahia Abderrahmane","Ahmed Rachedi","Bouhatem","Draa Errih","Beni Khalfallah","Tiberguent","Zeghaia","Rouached","Ouled Belhadj"] } },
+  { code:"44", key:"ain-defla", ar:"عين الدفلى", fr:"Aïn Defla", en:"Ain Defla",
+    communes:{ ar:["عين الدفلى","الخميس","عبادية","تاشتة","جميلة","حجوط","بئر ولد خليفة","مياني","دميلة","واد الشرفة","بلعاص","القلبة","طارق ابن زياد","سيدي لعزيز","الاشريفات","رواطيا","بودواو","العطاف","أولاد سيدي ابراهيم","خميس بوعراس"],
+              fr:["Aïn Defla","El Khemis","Aïn Lechiakh","Tacheta Zougara","Djemaâ Ouled Chikh","Hadjout","Bir Ould Khelifa","Miliana","Djendel","Oued El Cherfa","Belaas","El Abadia","Tarik Ibn Ziad","Sidi Lakhdar","Bathia","Rouina","Boumedfaa","El Attaf","Ouled Slama","Khemis Miliana"],
+              en:["Ain Defla","El Khemis","Ain Lechiakh","Tacheta Zougara","Djemaâ Ouled Chikh","Hadjout","Bir Ould Khelifa","Miliana","Djendel","Oued El Cherfa","Belaas","El Abadia","Tarik Ibn Ziad","Sidi Lakhdar","Bathia","Rouina","Boumedfaa","El Attaf","Ouled Slama","Khemis Miliana"] } },
+  { code:"45", key:"naama", ar:"النعامة", fr:"Naâma", en:"Naama",
+    communes:{ ar:["النعامة","مشرية","عسلة","المكمن","عين بن خليل","صفيصيفة","القصبة","تيوت","بئر العتر"],
+              fr:["Naâma","Mecheria","Asla","Moghrar","Ain Beni Mathar","Sfissifa","El Kasba","Tiout","Bir El Ater"],
+              en:["Naama","Mecheria","Asla","Moghrar","Ain Beni Mathar","Sfissifa","El Kasba","Tiout","Bir El Ater"] } },
+  { code:"46", key:"ain-temouchent", ar:"عين تموشنت", fr:"Aïn Témouchent", en:"Ain Temouchent",
+    communes:{ ar:["عين تموشنت","الصبيحة","بني صاف","أقلو","حمام بوحجر","شعبة اللحم","أولاد كيحل","الغزوات","سيدي سعيد","مساعد","بري","تارقة"],
+              fr:["Aïn Témouchent","Beni Saf","Béni Saf","Aghlal","Hammam Bou Hadjar","Chaâbet El Ham","Ouled Kihal","El Malah","Sidi Safi","Messaid","Bri","Terga"],
+              en:["Ain Temouchent","Beni Saf","Béni Saf","Aghlal","Hammam Bou Hadjar","Chaâbet El Ham","Ouled Kihal","El Malah","Sidi Safi","Messaid","Bri","Terga"] } },
+  { code:"47", key:"ghardaia", ar:"غرداية", fr:"Ghardaïa", en:"Ghardaia",
+    communes:{ ar:["غرداية","بريان","القرارة","الميزاب","الأبيض","زلفانة","منيعة","حاسي الفحل","سبسب","ضاية بن ضحوة","متليلي"],
+              fr:["Ghardaïa","Berriane","El Guerrara","Metlili","El Abiodh","Zelfana","El Meniaa","Hassi El Fehal","Sebseb","Daïa Ben Dahoua","Metlili"],
+              en:["Ghardaia","Berriane","El Guerrara","Metlili","El Abiodh","Zelfana","El Meniaa","Hassi El Fehal","Sebseb","Daya Ben Dahoua","Metlili"] } },
+  { code:"48", key:"relizane", ar:"غليزان", fr:"Relizane", en:"Relizane",
+    communes:{ ar:["غليزان","عمي موسى","المطمر","ماسرة","أولاد يحيى","حمري","سيدي مصطفى","يلل","مناصر","بلقصر","قلعة","وادي رهيو","المجادبة","زمورة","عين الطرك","سيدي خطاب","الحمادنة","سيدي لزرق","قصرية"],
+              fr:["Relizane","Oued Rhiou","El Matmar","Mazouna","Ouled Yaich","Hamri","Sidi M'Hamed Ben Ali","Yellel","Mendes","Belaassel Bouzegza","Kalaa","Oued Rhiou","Djidioua","Zmalet Emir Abdelkader","Ain Tarek","Sidi Khattab","El Hamadna","Sidi Lazreg","Ain El Hamam"],
+              en:["Relizane","Oued Rhiou","El Matmar","Mazouna","Ouled Yaich","Hamri","Sidi M'Hamed Ben Ali","Yellel","Mendes","Belaassel Bouzegza","Kalaa","Oued Rhiou","Djidioua","Zmalet Emir Abdelkader","Ain Tarek","Sidi Khattab","El Hamadna","Sidi Lazreg","Ain El Hamam"] } },
+  /* NEW WILAYAS (49-58) created in 2019 */
+  { code:"49", key:"timimoun", ar:"تيميمون", fr:"Timimoun", en:"Timimoun",
+    communes:{ ar:["تيميمون","أوقرمت","أوفي","تيمي","شروين"],
+              fr:["Timimoun","Ouguert","Aougrout","Charouine","Timi"],
+              en:["Timimoun","Ouguert","Aougrout","Charouine","Timi"] } },
+  { code:"50", key:"bordj-badji-mokhtar", ar:"برج باجي مختار", fr:"Bordj Badji Mokhtar", en:"Bordj Badji Mokhtar",
+    communes:{ ar:["برج باجي مختار","تيمياوين"],
+              fr:["Bordj Badji Mokhtar","Timiaouine"],
+              en:["Bordj Badji Mokhtar","Timiaouine"] } },
+  { code:"51", key:"ouled-djellal", ar:"أولاد جلال", fr:"Ouled Djellal", en:"Ouled Djellal",
+    communes:{ ar:["أولاد جلال","سيدي خالد","البسباس"],
+              fr:["Ouled Djellal","Sidi Khaled","El Besbes"],
+              en:["Ouled Djellal","Sidi Khaled","El Besbes"] } },
+  { code:"52", key:"beni-abbes", ar:"بني عباس", fr:"Béni Abbès", en:"Beni Abbes",
+    communes:{ ar:["بني عباس","إيش","كرزاز"],
+              fr:["Béni Abbès","Icht","Kerzaz"],
+              en:["Beni Abbes","Icht","Kerzaz"] } },
+  { code:"53", key:"in-salah", ar:"عين صالح", fr:"In Salah", en:"In Salah",
+    communes:{ ar:["عين صالح","عين قزام","فوقاريت"],
+              fr:["In Salah","In Guezzam","Foggaret Ez Zoua"],
+              en:["In Salah","In Guezzam","Foggaret Ez Zoua"] } },
+  { code:"54", key:"in-guezzam", ar:"عين قزام", fr:"In Guezzam", en:"In Guezzam",
+    communes:{ ar:["عين قزام","تين زاواتين"],
+              fr:["In Guezzam","Tin Zaouatine"],
+              en:["In Guezzam","Tin Zaouatine"] } },
+  { code:"55", key:"touggourt", ar:"تقرت", fr:"Touggourt", en:"Touggourt",
+    communes:{ ar:["تقرت","المقارين","النخلة","تماسين"],
+              fr:["Touggourt","El Meghaier","El Ogla","Temacine"],
+              en:["Touggourt","El Meghaier","El Ogla","Temacine"] } },
+  { code:"56", key:"djanet", ar:"جانت", fr:"Djanet", en:"Djanet",
+    communes:{ ar:["جانت","برج عمر إدريس"],
+              fr:["Djanet","Bordj Omar Driss"],
+              en:["Djanet","Bordj Omar Driss"] } },
+  { code:"57", key:"el-meghaier", ar:"المغير", fr:"El M'Ghair", en:"El Meghaier",
+    communes:{ ar:["المغير","جامعة","سيدي عون"],
+              fr:["El M'Ghair","Djamaa","Sidi Aoun"],
+              en:["El Meghaier","Djamaa","Sidi Aoun"] } },
+  { code:"58", key:"el-meniaa", ar:"المنيعة", fr:"El Meniaa", en:"El Meniaa",
+    communes:{ ar:["المنيعة","حاسي الفحل","سبسب"],
+              fr:["El Meniaa","Hassi El Fehal","Sebseb"],
+              en:["El Meniaa","Hassi El Fehal","Sebseb"] } }
+];
+
+/* ══════════════════════════════════════
+   SUPABASE INIT
+══════════════════════════════════════ */
+const SUPABASE_URL = 'https://luxfkqjlslktxclbogrc.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_92DtTiyqFGWf4rH2I8Jpow_5fXNvv52';
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+/* ══════════════════════════════════════
+   TRANSLATIONS
+══════════════════════════════════════ */
+const translations = {
+    ar: {
+        langFlag: "🇩🇿", langLabel: "عربي",
+        back: "العودة للرئيسية",
+        formTitle: "أنشئ حسابك المجاني",
+        formSubtitle: "انضم إلى مجتمع Sa3dni DZ وابدأ في المساعدة والحصول على المساعدة",
+        firstName: "الاسم الأول", firstNamePh: "أحمد",
+        lastName: "اسم العائلة", lastNamePh: "بن علي",
+        email: "البريد الإلكتروني",
+        emailHint: "سنرسل لك رسالة تأكيد على هذا البريد",
+        phone: "رقم الهاتف",
+        wilayaLabel: "الولاية", selectWilaya: "اختر الولاية",
+        commune: "البلدية", selectCommune: "اختر البلدية",
+        password: "كلمة المرور", passwordHint: "8 أحرف على الأقل",
+        confirmPassword: "تأكيد كلمة المرور",
+        iWantTo: "أريد أن أكون",
+        roleHelper: "مساعد - أقدم المساعدة والأدوات",
+        roleSeeker: "باحث - أحتاج المساعدة والأدوات",
+        termsLabel: 'أوافق على <a href="#">شروط الاستخدام</a> و <a href="#">سياسة الخصوصية</a>',
+        submitBtn: "إنشاء الحساب",
+        or: "أو",
+        hasAccount: "لديك حساب بالفعل؟", login: "تسجيل الدخول",
+        panelTitle: "انضم إلى مجتمع يهتم بالمساعدة المتبادلة",
+        b1Title: "مجتمع متعاون", b1Desc: "تواصل مع جيرانك وابني علاقات قوية في محيطك",
+        b2Title: "آمن وموثوق", b2Desc: "نظام تقييمات ومراجعات لضمان الثقة والأمان",
+        b3Title: "وفر المال", b3Desc: "استعر الأدوات بدلاً من شرائها ووفر نفقاتك",
+        statUsers: "مستخدم نشط", statAds: "إعلان", statSatisfy: "رضا",
+        errPassword: "كلمات المرور غير متطابقة",
+        errUserType: "يرجى اختيار نوع المستخدم (مساعد و/أو باحث)",
+        errEmailTaken: "هذا البريد مسجّل مسبقاً. يرجى تسجيل الدخول.",
+        successMsg: "تم إنشاء حسابك بنجاح! جاري تحويلك إلى الصفحة المناسبة..."
+    },
+    fr: {
+        langFlag: "🇫🇷", langLabel: "Français",
+        back: "Retour à l'accueil",
+        formTitle: "Créez votre compte gratuit",
+        formSubtitle: "Rejoignez la communauté Sa3dni DZ et commencez à donner et recevoir de l'aide",
+        firstName: "Prénom", firstNamePh: "Ahmed",
+        lastName: "Nom de famille", lastNamePh: "Ben Ali",
+        email: "Adresse e-mail",
+        emailHint: "Nous vous enverrons un e-mail de confirmation",
+        phone: "Numéro de téléphone",
+        wilayaLabel: "Wilaya", selectWilaya: "Choisir une wilaya",
+        commune: "Commune", selectCommune: "Choisir une commune",
+        password: "Mot de passe", passwordHint: "Au moins 8 caractères",
+        confirmPassword: "Confirmer le mot de passe",
+        iWantTo: "Je veux être",
+        roleHelper: "Aidant — je propose de l'aide et des outils",
+        roleSeeker: "Demandeur — j'ai besoin d'aide et d'outils",
+        termsLabel: "J'accepte les <a href=\"#\">conditions d'utilisation</a> et la <a href=\"#\">politique de confidentialité</a>",
+        submitBtn: "Créer mon compte",
+        or: "ou",
+        hasAccount: "Vous avez déjà un compte ?", login: "Se connecter",
+        panelTitle: "Rejoignez une communauté fondée sur l'entraide",
+        b1Title: "Communauté solidaire", b1Desc: "Connectez-vous à vos voisins et tissez des liens forts autour de vous",
+        b2Title: "Sûr et fiable", b2Desc: "Système de notes et d'avis pour garantir confiance et sécurité",
+        b3Title: "Économisez de l'argent", b3Desc: "Empruntez des outils au lieu de les acheter et réduisez vos dépenses",
+        statUsers: "utilisateurs actifs", statAds: "annonces", statSatisfy: "satisfaction",
+        errPassword: "Les mots de passe ne correspondent pas",
+        errUserType: "Veuillez choisir un type d'utilisateur (aidant et/ou demandeur)",
+        errEmailTaken: "Cet email est déjà utilisé. Veuillez vous connecter.",
+        successMsg: "Compte créé avec succès ! Redirection vers votre page..."
+    },
+    en: {
+        langFlag: "🇬🇧", langLabel: "English",
+        back: "Back to Home",
+        formTitle: "Create your free account",
+        formSubtitle: "Join the Sa3dni DZ community and start giving and getting help",
+        firstName: "First name", firstNamePh: "Ahmed",
+        lastName: "Last name", lastNamePh: "Ben Ali",
+        email: "Email address",
+        emailHint: "We'll send a confirmation email to this address",
+        phone: "Phone number",
+        wilayaLabel: "Wilaya", selectWilaya: "Select a wilaya",
+        commune: "Commune", selectCommune: "Select a commune",
+        password: "Password", passwordHint: "At least 8 characters",
+        confirmPassword: "Confirm password",
+        iWantTo: "I want to be",
+        roleHelper: "Helper — I offer help and tools",
+        roleSeeker: "Seeker — I need help and tools",
+        termsLabel: 'I agree to the <a href="#">Terms of Use</a> and <a href="#">Privacy Policy</a>',
+        submitBtn: "Create Account",
+        or: "or",
+        hasAccount: "Already have an account?", login: "Log in",
+        panelTitle: "Join a community that cares about mutual help",
+        b1Title: "Cooperative community", b1Desc: "Connect with your neighbors and build strong local relationships",
+        b2Title: "Safe & trusted", b2Desc: "Ratings and reviews system to ensure trust and safety",
+        b3Title: "Save money", b3Desc: "Borrow tools instead of buying them and cut your expenses",
+        statUsers: "active users", statAds: "listings", statSatisfy: "satisfaction",
+        errPassword: "Passwords do not match",
+        errUserType: "Please select a user type (helper and/or seeker)",
+        errEmailTaken: "This email is already registered. Please log in.",
+        successMsg: "Account created successfully! Taking you to your page..."
+    }
+};
+
+/* ══════════════════════════════════════
+   LANGUAGE ENGINE
+══════════════════════════════════════ */
+const STORAGE_KEY = 'sa3dni_lang';
+
+function getCurrentLang() {
+    return localStorage.getItem(STORAGE_KEY) || 'ar';
+}
+
+/* ══════════════════════════════════════
+   WILAYA SELECT POPULATION
+══════════════════════════════════════ */
+function buildWilayaOptions(lang) {
+    const sel = document.getElementById('wilayaSelect');
+    const t = translations[lang];
+    const currentVal = sel.value;
+    sel.innerHTML = `<option value="">${t.selectWilaya}</option>`;
+    WILAYAS.forEach(w => {
+        const opt = document.createElement('option');
+        opt.value = w.key;
+        opt.dataset.code = w.code;
+        opt.textContent = `${w.code} - ${w[lang]}`;
+        if (opt.value === currentVal) opt.selected = true;
+        sel.appendChild(opt);
+    });
+    // Rebuild commune list too
+    if (currentVal) buildCommuneOptions(lang, currentVal);
+}
+
+function buildCommuneOptions(lang, wilayaKey) {
+    const sel = document.getElementById('communeSelect');
+    const t = translations[lang];
+    sel.innerHTML = `<option value="">${t.selectCommune}</option>`;
+    if (!wilayaKey) return;
+    const wilaya = WILAYAS.find(w => w.key === wilayaKey);
+    if (!wilaya) return;
+    const communes = wilaya.communes[lang] || wilaya.communes['fr'];
+    communes.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c;
+        opt.textContent = c;
+        sel.appendChild(opt);
+    });
+}
+
+function onWilayaChange(selectEl) {
+    const lang = getCurrentLang();
+    const key = selectEl.value;
+    // Show code badge
+    const badge = document.getElementById('wilayaCodeBadge');
+    if (key) {
+        const w = WILAYAS.find(w => w.key === key);
+        if (w) { badge.textContent = w.code; badge.style.display = 'block'; }
+    } else {
+        badge.style.display = 'none';
+    }
+    buildCommuneOptions(lang, key);
+}
+
+/* ══════════════════════════════════════
+   APPLY LANGUAGE
+══════════════════════════════════════ */
+function applyLanguage(lang) {
+    const t = translations[lang];
+    if (!t) return;
+
+    const isRTL = lang === 'ar';
+    document.documentElement.setAttribute('lang', lang);
+    document.documentElement.setAttribute('dir', isRTL ? 'rtl' : 'ltr');
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key] !== undefined) {
+            if (key === 'termsLabel') {
+                el.innerHTML = t[key];
+            } else {
+                el.textContent = t[key];
+            }
+        }
+    });
+
+    document.getElementById('firstNameInput').placeholder = t.firstNamePh;
+    document.getElementById('lastNameInput').placeholder  = t.lastNamePh;
+
+    document.getElementById('langFlag').textContent  = t.langFlag;
+    document.getElementById('langLabel').textContent = t.langLabel;
+
+    document.querySelectorAll('.lang-option').forEach(opt => {
+        opt.classList.toggle('active', opt.dataset.lang === lang);
+    });
+
+    buildWilayaOptions(lang);
+}
+
+function setLanguage(lang) {
+    localStorage.setItem(STORAGE_KEY, lang);
+    applyLanguage(lang);
+    closeLangDropdown();
+}
+
+/* ══════════════════════════════════════
+   DROPDOWN
+══════════════════════════════════════ */
+function toggleLangDropdown() {
+    const btn      = document.getElementById('langBtn');
+    const dropdown = document.getElementById('langDropdown');
+    const isOpen   = dropdown.classList.contains('open');
+    if (isOpen) closeLangDropdown();
+    else { dropdown.classList.add('open'); btn.classList.add('open'); }
+}
+
+function closeLangDropdown() {
+    document.getElementById('langDropdown').classList.remove('open');
+    document.getElementById('langBtn').classList.remove('open');
+}
+
+document.addEventListener('click', function (e) {
+    if (!document.getElementById('langSwitcher').contains(e.target)) closeLangDropdown();
+});
+
+/* ══════════════════════════════════════
+   HELPER: Email duplicate detection
+══════════════════════════════════════ */
+function isEmailTakenError(msg) {
+    if (!msg) return false;
+    const lower = msg.toLowerCase();
+    return lower.includes('already registered') ||      // ← this covers it ✅
+           lower.includes('already been registered') ||
+           lower.includes('user already exists') ||
+           lower.includes('email address is already') ||
+           lower.includes('already taken');
+}
+
+/* ══════════════════════════════════════
+   SUPABASE SIGN UP
+══════════════════════════════════════ */
+async function signUp(formData) {
+    const email     = formData.get('email');
+    const password  = formData.get('password');
+    const firstName = formData.get('firstName');
+    const lastName  = formData.get('lastName');
+    const fullName  = `${firstName} ${lastName}`.trim();
+    const phone     = formData.get('phone');
+    const wilayaKey = formData.get('wilaya');
+    const commune   = formData.get('commune');
+    const userTypes = formData.getAll('userType');
+    const lang      = getCurrentLang();
+
+    // Get wilaya full info
+    const wilayaObj = WILAYAS.find(w => w.key === wilayaKey);
+    const wilayaCode = wilayaObj ? wilayaObj.code : null;
+    const wilayaName = wilayaObj ? wilayaObj[lang] : wilayaKey;
+
+    const { data: authData, error: authError } = await db.auth.signUp({
+        email, password,
+        options: { data: { full_name: fullName } }
+    });
+
+    if (authError) throw authError;
+    if (!authData.user) throw new Error(translations[getCurrentLang()].errEmailTaken);
+
+    const { error: profileError } = await db
+    .from('profiles')
+    .upsert({
+        auth_user_id: authData.user.id,
+        full_name: fullName,
+        email: email,
+        phone: phone,
+        wilaya: wilayaKey,
+        wilaya_code: wilayaCode,
+        wilaya_name: wilayaName,
+        commune: commune,
+        user_types: userTypes,
+        preferred_language: lang
+    }, { onConflict: 'auth_user_id' });
+
+if (profileError) {
+    throw profileError;
+}
+
+
+
+    return authData;
+}
+
+/* ══════════════════════════════════════
+   FORM SUBMIT
+══════════════════════════════════════ */
+async function handleSubmit(event) {
+    event.preventDefault();
+    const form      = event.target;
+    const formData  = new FormData(form);
+    const errorEl   = document.getElementById('errorMessage');
+    const successEl = document.getElementById('successMessage');
+    const submitBtn = document.getElementById('submitBtn');
+    const lang      = getCurrentLang();
+    const t         = translations[lang];
+
+    errorEl.classList.remove('show');
+    successEl.classList.remove('show');
+
+    if (formData.get('password') !== formData.get('confirmPassword')) {
+        errorEl.textContent = t.errPassword; errorEl.classList.add('show'); return;
+    }
+    if (formData.getAll('userType').length === 0) {
+        errorEl.textContent = t.errUserType; errorEl.classList.add('show'); return;
+    }
+
+    const userTypes = formData.getAll('userType');
+    const isHelper = userTypes.includes('helper');
+    const isSeeker = userTypes.includes('seeker');
+    let destination = 'dashboard.html';
+    if (isHelper && !isSeeker) destination = 'helper-home.html';
+    else if (isSeeker && !isHelper) destination = 'seeker-home.html';
+
+    submitBtn.classList.add('loading');
+    submitBtn.disabled = true;
+
+    try {
+        await signUp(formData);
+        successEl.textContent = t.successMsg;
+        successEl.classList.add('show');
+        form.reset();
+        buildWilayaOptions(lang);
+        setTimeout(() => { window.location.href = destination; }, 2000);
+    } catch (error) {
+        console.error('Signup error:', error);
+        let msg = error.message || 'حدث خطأ غير متوقع';
+        if (isEmailTakenError(msg)) msg = t.errEmailTaken;
+        errorEl.textContent = msg;
+        errorEl.classList.add('show');
+    } finally {
+        submitBtn.classList.remove('loading');
+        submitBtn.disabled = false;
+    }
+}
+
+/* ══════════════════════════════════════
+   CONFIRM PASSWORD LIVE VALIDATION
+══════════════════════════════════════ */
+document.getElementById('confirmPasswordInput').addEventListener('input', function () {
+    const password = document.getElementById('passwordInput').value;
+    this.style.borderColor = (this.value && password !== this.value) ? 'var(--alert-500)' : 'var(--gray-200)';
+});
+
+/* ══════════════════════════════════════
+   INIT
+══════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', function () {
+    applyLanguage(getCurrentLang());
+    document.getElementById('registrationForm').addEventListener('submit', handleSubmit);
+});
+</script>
+</body>
+</html>

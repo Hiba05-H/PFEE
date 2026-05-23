@@ -1,0 +1,2391 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sa3dni DZ — Admin Panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════════════
+   DESIGN TOKENS
+════════════════════════════════════════════ */
+:root{
+  --bg:#F0FDF4;
+  --white:#ffffff;
+  --text:#1E293B;
+  --muted:#64748B;
+  --border:#E2E8F0;
+  --border-2:#CBD5E1;
+  --surface:#F8FAFC;
+  --green:#10B981;
+  --green-dark:#059669;
+  --green-light:#D1FAE5;
+  --green-xlight:#F0FDF4;
+  --amber:#F59E0B;
+  --amber-dark:#D97706;
+  --amber-light:#FEF3C7;
+  --red:#EF4444;
+  --red-dark:#DC2626;
+  --red-light:#FEE2E2;
+  --blue:#3B82F6;
+  --blue-dark:#2563EB;
+  --blue-light:#DBEAFE;
+  --purple:#8B5CF6;
+  --purple-light:#EDE9FE;
+  --indigo:#4F46E5;
+  --sidebar:256px;
+  --topnav:62px;
+  --radius:12px;
+  --radius-sm:8px;
+  --shadow:0 1px 4px rgba(0,0,0,.07),0 4px 16px rgba(0,0,0,.05);
+  --shadow-lg:0 8px 32px rgba(0,0,0,.12);
+  --transition:.16s cubic-bezier(.4,0,.2,1);
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'IBM Plex Sans Arabic',sans-serif;
+  background:var(--bg);color:var(--text);
+  min-height:100vh;display:flex;flex-direction:column;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select,textarea{font-family:inherit;font-size:inherit}
+a{text-decoration:none;color:inherit}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border-2);border-radius:99px}
+
+/* AUTH SCREEN */
+#authScreen{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--white);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;
+}
+.auth-spinner{
+  width:38px;height:38px;border-radius:50%;
+  border:3px solid var(--border);border-top-color:var(--green);
+  animation:spin .7s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.auth-msg{color:var(--muted);font-size:.88rem}
+
+/* TOP NAV */
+.topnav{
+  height:var(--topnav);background:var(--white);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;padding:0 1.5rem;gap:1rem;
+  position:sticky;top:0;z-index:100;
+  box-shadow:0 1px 4px rgba(0,0,0,.06);
+  flex-shrink:0;
+}
+.logo{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.logo-icon{
+  width:38px;height:38px;border-radius:10px;
+  background:linear-gradient(135deg,var(--amber),#F97316);
+  display:flex;align-items:center;justify-content:center;font-size:20px;
+}
+.logo-text{font-family:'Almarai',sans-serif;font-weight:800;font-size:1.1rem;color:var(--text)}
+.admin-crown{
+  background:linear-gradient(135deg,var(--amber),var(--amber-dark));
+  color:#fff;font-size:.62rem;font-weight:800;
+  padding:2px 7px;border-radius:99px;letter-spacing:.05em;
+  text-transform:uppercase;flex-shrink:0;
+}
+.topnav-spacer{flex:1}
+.topnav-right{display:flex;align-items:center;gap:8px}
+
+.icon-btn{
+  width:36px;height:36px;border-radius:8px;
+  border:1px solid var(--border);background:var(--white);
+  color:var(--muted);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:16px;transition:background var(--transition);
+  position:relative;flex-shrink:0;
+}
+.icon-btn:hover{background:var(--surface)}
+.notif-dot{
+  position:absolute;top:6px;right:6px;width:7px;height:7px;
+  border-radius:50%;background:var(--red);border:1.5px solid var(--white);
+}
+
+/* Lang dropdown */
+.dropdown-wrapper{position:relative}
+.dropdown-btn{
+  display:flex;align-items:center;gap:6px;padding:7px 12px;
+  border:1px solid var(--border);border-radius:var(--radius-sm);
+  background:var(--white);color:var(--text);cursor:pointer;
+  font-size:13px;font-weight:500;font-family:inherit;
+  transition:border-color var(--transition);white-space:nowrap;
+}
+.dropdown-btn:hover{border-color:var(--border-2)}
+.chevron{width:13px;height:13px;color:var(--muted);transition:transform .2s;flex-shrink:0}
+.dropdown-btn.open .chevron{transform:rotate(180deg)}
+.dropdown-menu{
+  display:none;position:absolute;top:calc(100% + 6px);right:0;
+  background:var(--white);border:1px solid var(--border);border-radius:var(--radius);
+  overflow:hidden;min-width:150px;z-index:300;
+  box-shadow:var(--shadow-lg);
+}
+.dropdown-menu.open{display:block;animation:fadeDown .15s ease}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.dropdown-option{
+  display:flex;align-items:center;gap:8px;padding:9px 14px;
+  cursor:pointer;font-size:.82rem;color:var(--text);transition:background var(--transition);
+}
+.dropdown-option:hover{background:var(--surface)}
+.dropdown-option.active{color:var(--green-dark);font-weight:600;background:var(--green-xlight)}
+
+.user-avatar{
+  width:36px;height:36px;border-radius:8px;
+  background:linear-gradient(135deg,var(--green),#06B6D4);
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-weight:800;font-size:13px;cursor:pointer;
+  text-transform:uppercase;flex-shrink:0;
+}
+
+/* BODY LAYOUT */
+.body-area{display:flex;flex:1;min-height:0;height:calc(100vh - var(--topnav))}
+
+/* SIDEBAR */
+.sidebar{
+  width:var(--sidebar);flex-shrink:0;
+  background:var(--white);border-inline-end:1px solid var(--border);
+  padding:1.25rem .875rem 1rem;
+  height:100%;overflow-y:auto;
+  display:flex;flex-direction:column;
+}
+.nav-section-label{
+  font-size:.65rem;font-weight:700;color:var(--muted);
+  letter-spacing:.08em;text-transform:uppercase;
+  padding:.5rem .625rem .3rem;
+}
+.nav-list{list-style:none;display:flex;flex-direction:column;gap:2px}
+.nav-link{
+  display:flex;align-items:center;gap:10px;
+  padding:.62rem .75rem;border-radius:var(--radius-sm);
+  color:var(--text);font-weight:500;font-size:.875rem;
+  cursor:pointer;transition:all var(--transition);
+  border:none;background:none;width:100%;
+  text-align:start;
+}
+.nav-link:hover{background:var(--surface);color:var(--text)}
+.nav-link.active{background:var(--green-xlight);color:var(--green-dark);font-weight:700;}
+.nav-icon-wrap{
+  width:32px;height:32px;border-radius:8px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;background:#F1F5F9;transition:background var(--transition);
+}
+.nav-link.active .nav-icon-wrap{background:var(--green-light)}
+.nav-link:hover .nav-icon-wrap{background:#E2E8F0}
+.nav-link.danger{color:var(--red-dark)}
+.nav-link.danger .nav-icon-wrap{background:var(--red-light)}
+.nav-link.danger:hover{background:var(--red-light)}
+.nav-badge-count{
+  margin-inline-start:auto;
+  background:var(--green);color:#fff;
+  font-size:.62rem;font-weight:800;
+  padding:1px 6px;border-radius:99px;min-width:18px;text-align:center;
+}
+.nav-badge-count.red{background:var(--red)}
+.nav-badge-count.amber{background:var(--amber)}
+.nav-divider{border-top:1px solid var(--border);margin:.625rem 0}
+.sidebar-footer{
+  margin-top:auto;padding-top:.875rem;
+  border-top:1px solid var(--border);
+}
+.sidebar-user{
+  display:flex;align-items:center;gap:.65rem;
+  padding:.6rem .75rem;border-radius:var(--radius-sm);
+  background:var(--surface);
+}
+.sb-avatar{
+  width:32px;height:32px;border-radius:8px;
+  background:linear-gradient(135deg,var(--green),#06B6D4);
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-weight:800;font-size:.72rem;flex-shrink:0;overflow:hidden;
+}
+.sb-avatar img{width:100%;height:100%;object-fit:cover}
+.sb-name{font-size:.8rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-role{font-size:.65rem;color:var(--green-dark);font-weight:700}
+
+/* MAIN CONTENT */
+.main{flex:1;overflow-y:auto;display:flex;flex-direction:column}
+
+.page-topbar{
+  background:var(--white);border-bottom:1px solid var(--border);
+  padding:.9rem 1.75rem;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;flex-wrap:wrap;flex-shrink:0;
+  position:sticky;top:0;z-index:9;
+}
+.pb-title{font-family:'Almarai',sans-serif;font-size:1.1rem;font-weight:800}
+.pb-sub{font-size:.77rem;color:var(--muted);margin-top:2px}
+.pb-right{display:flex;align-items:center;gap:.6rem}
+
+.search-box{
+  display:flex;align-items:center;gap:.5rem;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:.42rem .8rem;
+  transition:border-color var(--transition);
+}
+.search-box:focus-within{border-color:var(--green)}
+.search-box input{
+  background:none;border:none;outline:none;
+  color:var(--text);font-size:.85rem;width:200px;
+}
+.search-box input::placeholder{color:var(--muted)}
+
+.content{padding:1.5rem 1.75rem;flex:1}
+.tab-pane{display:none}
+.tab-pane.active{display:block;animation:fadeUp .2s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* BUTTONS */
+.btn-primary{
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.5rem 1.1rem;border-radius:var(--radius-sm);
+  background:linear-gradient(135deg,var(--green),var(--green-dark));
+  color:#fff;font-weight:700;font-size:.82rem;
+  border:none;cursor:pointer;transition:all var(--transition);
+  box-shadow:0 2px 8px rgba(16,185,129,.3);
+}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(16,185,129,.4)}
+.btn-secondary{
+  padding:.5rem 1rem;border-radius:var(--radius-sm);
+  background:var(--surface);border:1px solid var(--border);
+  color:var(--muted);font-size:.82rem;font-weight:600;
+  cursor:pointer;transition:all var(--transition);
+}
+.btn-secondary:hover{background:var(--border);color:var(--text)}
+.btn-xs{
+  display:inline-flex;align-items:center;gap:3px;
+  padding:4px 10px;border-radius:6px;font-size:.72rem;font-weight:700;
+  cursor:pointer;border:1px solid transparent;transition:all var(--transition);white-space:nowrap;
+}
+.btn-xs:disabled{opacity:.4;cursor:not-allowed}
+.btn-danger  {background:var(--red-light);   border-color:rgba(239,68,68,.3);   color:var(--red-dark)}
+.btn-danger:hover:not(:disabled)  {background:rgba(239,68,68,.2);border-color:var(--red)}
+.btn-warning {background:var(--amber-light); border-color:rgba(245,158,11,.3);  color:var(--amber-dark)}
+.btn-warning:hover:not(:disabled) {background:rgba(245,158,11,.2);border-color:var(--amber)}
+.btn-success {background:var(--green-light); border-color:rgba(16,185,129,.3);  color:var(--green-dark)}
+.btn-success:hover:not(:disabled) {background:rgba(16,185,129,.2);border-color:var(--green)}
+.btn-info    {background:var(--blue-light);  border-color:rgba(59,130,246,.3);  color:var(--blue-dark)}
+.btn-info:hover:not(:disabled)    {background:rgba(59,130,246,.2);border-color:var(--blue)}
+.btn-purple  {background:var(--purple-light);border-color:rgba(139,92,246,.3);  color:var(--purple)}
+.btn-purple:hover:not(:disabled)  {background:rgba(139,92,246,.2);border-color:var(--purple)}
+
+/* STATS GRID */
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:1rem;margin-bottom:1.5rem;
+}
+.stat-card{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.1rem 1.2rem;
+  display:flex;align-items:center;gap:.9rem;
+  box-shadow:var(--shadow);
+  transition:border-color var(--transition),transform var(--transition);
+}
+.stat-card:hover{border-color:var(--green);transform:translateY(-2px)}
+.stat-icon-wrap{
+  width:46px;height:46px;border-radius:11px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:20px;
+}
+.si-green {background:var(--green-light)}
+.si-amber {background:var(--amber-light)}
+.si-red   {background:var(--red-light)}
+.si-blue  {background:var(--blue-light)}
+.si-purple{background:var(--purple-light)}.si-indigo{background:#EEF2FF}
+.si-indigo{background:#EEF2FF}
+.stat-val{font-size:1.7rem;font-weight:800;color:#0F172A;line-height:1;font-family:'Almarai',sans-serif}
+.stat-lbl{font-size:.73rem;color:var(--muted);margin-top:3px}
+
+/* SECTION HEADER */
+.section-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:1rem;flex-wrap:wrap;gap:.75rem;
+}
+.section-title{
+  font-family:'Almarai',sans-serif;font-size:.97rem;font-weight:800;
+  display:flex;align-items:center;gap:.5rem;
+}
+.count-pill{
+  background:var(--surface);border:1px solid var(--border);
+  padding:2px 10px;border-radius:99px;font-size:.72rem;
+  font-weight:700;color:var(--muted);
+}
+.filter-bar{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.form-select{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:.42rem .75rem;
+  color:var(--text);font-size:.82rem;outline:none;
+  transition:border-color var(--transition);cursor:pointer;
+}
+.form-select:focus{border-color:var(--green)}
+
+/* TABLE */
+.table-wrap{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+}
+table{width:100%;border-collapse:collapse}
+thead tr{background:var(--surface);border-bottom:1px solid var(--border)}
+th{
+  padding:.65rem 1rem;text-align:start;font-size:.7rem;
+  font-weight:700;color:var(--muted);white-space:nowrap;
+  letter-spacing:.04em;text-transform:uppercase;
+}
+tbody tr{border-bottom:1px solid var(--border);transition:background var(--transition)}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:var(--green-xlight)}
+td{padding:.75rem 1rem;font-size:.85rem;vertical-align:middle}
+td.muted{color:var(--muted);font-size:.78rem}
+.action-group{display:flex;gap:.3rem;flex-wrap:wrap}
+.empty-state td{padding:2.5rem;text-align:center;color:var(--muted);font-size:.875rem}
+
+/* BADGES */
+.badge{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 9px;border-radius:99px;
+  font-size:.68rem;font-weight:700;white-space:nowrap;
+}
+.badge-seeker {background:var(--blue-light);  color:var(--blue-dark); border:1px solid rgba(59,130,246,.2)}
+.badge-helper {background:var(--green-light); color:var(--green-dark);border:1px solid rgba(16,185,129,.2)}
+.badge-admin  {background:var(--amber-light); color:var(--amber-dark);border:1px solid rgba(245,158,11,.2)}
+.badge-banned {background:var(--red-light);   color:var(--red-dark);  border:1px solid rgba(239,68,68,.2)}
+.badge-active {background:var(--green-light); color:var(--green-dark);border:1px solid rgba(16,185,129,.2)}
+.badge-open   {background:var(--green-light); color:var(--green-dark);border:1px solid rgba(16,185,129,.2)}
+.badge-closed {background:var(--surface);     color:var(--muted);     border:1px solid var(--border)}
+.badge-urgent {background:var(--red-light);   color:var(--red-dark);  border:1px solid rgba(239,68,68,.2)}
+.badge-normal {background:var(--surface);     color:var(--muted);     border:1px solid var(--border)}
+.badge-medium {background:var(--amber-light); color:var(--amber-dark);border:1px solid rgba(245,158,11,.2)}
+.badge-report {background:var(--purple-light);color:var(--purple);    border:1px solid rgba(139,92,246,.2)}
+.badge-resolved{background:var(--green-light);color:var(--green-dark);border:1px solid rgba(16,185,129,.2)}
+.badge-both   {background:var(--purple-light);color:var(--purple);    border:1px solid rgba(139,92,246,.2)}
+
+/* MODAL */
+.modal-overlay{
+  display:none;position:fixed;inset:0;z-index:9000;
+  background:rgba(15,23,42,.5);backdrop-filter:blur(4px);
+  align-items:center;justify-content:center;padding:1rem;
+}
+.modal-overlay.open{display:flex;animation:fadeIn .15s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:16px;width:100%;max-width:520px;
+  box-shadow:var(--shadow-lg);
+  animation:slideUp .2s cubic-bezier(.34,1.56,.64,1);overflow:hidden;
+}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)scale(.97)}to{opacity:1;transform:translateY(0)scale(1)}}
+.modal-sm{max-width:380px}
+.modal-lg{max-width:680px}
+.modal-header{
+  padding:1.1rem 1.4rem;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.modal-title{font-family:'Almarai',sans-serif;font-size:1rem;font-weight:800}
+.modal-close{
+  width:28px;height:28px;border-radius:6px;
+  background:var(--surface);border:1px solid var(--border);
+  color:var(--muted);font-size:16px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all var(--transition);
+}
+.modal-close:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.modal-body{padding:1.25rem 1.4rem;display:flex;flex-direction:column;gap:.85rem}
+.modal-footer{
+  padding:.9rem 1.4rem;border-top:1px solid var(--border);
+  display:flex;justify-content:flex-end;gap:.6rem;
+}
+.form-group{display:flex;flex-direction:column;gap:.35rem}
+.form-label{font-size:.77rem;font-weight:700;color:var(--muted)}
+.form-input,.form-textarea,.form-select-full{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:.55rem .85rem;
+  color:var(--text);font-size:.875rem;outline:none;
+  transition:border-color var(--transition),box-shadow var(--transition);width:100%;
+}
+.form-input:focus,.form-textarea:focus,.form-select-full:focus{
+  border-color:var(--green);box-shadow:0 0 0 3px rgba(16,185,129,.1);
+}
+.form-textarea{resize:vertical;min-height:80px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.form-note{
+  font-size:.75rem;color:var(--amber-dark);
+  background:var(--amber-light);border:1px solid rgba(245,158,11,.25);
+  padding:.6rem .8rem;border-radius:6px;line-height:1.5;
+}
+
+/* CONFIRM */
+#confirmOverlay{
+  display:none;position:fixed;inset:0;z-index:9999;
+  background:rgba(15,23,42,.6);backdrop-filter:blur(4px);
+  align-items:center;justify-content:center;padding:1rem;
+}
+#confirmOverlay.open{display:flex}
+.confirm-box{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:16px;padding:2rem;max-width:370px;width:100%;
+  text-align:center;box-shadow:var(--shadow-lg);
+  animation:slideUp .2s cubic-bezier(.34,1.56,.64,1);
+}
+.confirm-icon{font-size:38px;margin-bottom:.75rem}
+.confirm-title{font-family:'Almarai',sans-serif;font-size:1.05rem;font-weight:800;margin-bottom:.4rem}
+.confirm-desc{font-size:.84rem;color:var(--muted);margin-bottom:1.25rem;line-height:1.55}
+.confirm-actions{display:flex;gap:.6rem;justify-content:center}
+.btn-confirm-ok{
+  padding:.55rem 1.25rem;border-radius:var(--radius-sm);
+  background:linear-gradient(135deg,var(--red),var(--red-dark));
+  color:#fff;font-weight:700;font-size:.875rem;border:none;cursor:pointer;
+  transition:all var(--transition);
+}
+.btn-confirm-ok:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(239,68,68,.35)}
+.btn-confirm-green{
+  padding:.55rem 1.25rem;border-radius:var(--radius-sm);
+  background:linear-gradient(135deg,var(--green),var(--green-dark));
+  color:#fff;font-weight:700;font-size:.875rem;border:none;cursor:pointer;
+  transition:all var(--transition);
+}
+
+/* TOAST */
+#toastContainer{
+  position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);
+  z-index:99999;display:flex;flex-direction:column;
+  align-items:center;gap:.5rem;pointer-events:none;
+}
+.toast{
+  padding:.65rem 1.2rem;border-radius:var(--radius-sm);
+  font-size:.84rem;font-weight:600;box-shadow:var(--shadow-lg);
+  animation:toastIn .25s cubic-bezier(.34,1.56,.64,1);white-space:nowrap;
+}
+@keyframes toastIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.toast.success{background:#ECFDF5;border:1px solid var(--green);color:var(--green-dark)}
+.toast.error  {background:var(--red-light);border:1px solid var(--red);color:var(--red-dark)}
+.toast.info   {background:var(--blue-light);border:1px solid var(--blue);color:var(--blue-dark)}
+.toast.warning{background:var(--amber-light);border:1px solid var(--amber);color:var(--amber-dark)}
+
+/* WELCOME BANNER */
+.admin-banner{
+  background:linear-gradient(130deg,var(--green-dark) 0%,var(--green) 55%,#34D399 100%);
+  border-radius:var(--radius);padding:1.6rem 1.9rem;
+  position:relative;overflow:hidden;margin-bottom:1.5rem;
+  box-shadow:0 4px 24px rgba(16,185,129,.22);
+}
+.admin-banner::before{
+  content:'';position:absolute;top:-40px;right:-40px;
+  width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.08);
+}
+.admin-banner::after{
+  content:'';position:absolute;bottom:-25px;left:25%;
+  width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.06);
+}
+.banner-crown{
+  display:inline-flex;align-items:center;gap:.4rem;
+  background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);
+  border-radius:99px;padding:4px 12px;font-size:.72rem;
+  font-weight:700;color:#fff;margin-bottom:.75rem;
+}
+.banner-title{font-family:'Almarai',sans-serif;font-size:1.5rem;font-weight:800;color:#fff;margin-bottom:.35rem}
+.banner-sub{font-size:.87rem;color:rgba(255,255,255,.8)}
+.banner-stats{display:flex;gap:1.5rem;margin-top:1.1rem;flex-wrap:wrap}
+.bs-item{text-align:center}
+.bs-val{font-family:'Almarai',sans-serif;font-size:1.5rem;font-weight:800;color:#fff;line-height:1}
+.bs-lbl{font-size:.68rem;color:rgba(255,255,255,.7);margin-top:2px}
+
+/* CATEGORY MANAGER */
+.cat-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+  gap:.75rem;margin-bottom:1rem;
+}
+.cat-item-card{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:.75rem 1rem;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:.5rem;transition:border-color var(--transition);
+}
+.cat-item-card:hover{border-color:var(--green)}
+.cat-item-info{display:flex;align-items:center;gap:.5rem;flex:1;min-width:0}
+.cat-emoji-big{font-size:20px;flex-shrink:0}
+.cat-name-text{font-size:.82rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cat-key{font-size:.62rem;color:var(--muted);font-family:monospace;display:block}
+
+/* REPORTS */
+.report-card{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.1rem 1.25rem;
+  display:flex;align-items:flex-start;gap:1rem;
+  box-shadow:var(--shadow);margin-bottom:.75rem;
+  transition:border-color var(--transition);
+}
+.report-card:hover{border-color:var(--purple)}
+.report-card.resolved{opacity:.6}
+.report-icon{
+  width:42px;height:42px;border-radius:10px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+  background:var(--purple-light);
+}
+.report-info{flex:1;min-width:0}
+.report-title{font-size:.9rem;font-weight:700;margin-bottom:3px}
+.report-meta{font-size:.75rem;color:var(--muted);margin-bottom:.4rem}
+.report-reason{
+  font-size:.78rem;background:var(--surface);border:1px solid var(--border);
+  border-radius:6px;padding:.4rem .65rem;color:var(--text);
+  display:inline-block;margin-top:.35rem;
+}
+.report-actions{display:flex;gap:.35rem;margin-top:.5rem}
+
+/* OVERVIEW */
+.overview-row{display:grid;grid-template-columns:2fr 1fr;gap:1rem;margin-top:1.5rem}
+.card{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.2rem;box-shadow:var(--shadow);
+}
+.card-title{font-family:'Almarai',sans-serif;font-size:.95rem;font-weight:800;margin-bottom:1rem}
+.activity-item{
+  display:flex;align-items:center;gap:.75rem;
+  padding:.55rem 0;border-bottom:1px solid var(--border);
+}
+.activity-item:last-child{border-bottom:none}
+.ai-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.ai-green{background:var(--green)}
+.ai-red{background:var(--red)}
+.ai-amber{background:var(--amber)}
+.ai-blue{background:var(--blue)}
+.ai-text{flex:1;font-size:.82rem;line-height:1.4}
+.ai-time{font-size:.7rem;color:var(--muted);flex-shrink:0}
+
+.quick-actions{display:flex;flex-direction:column;gap:.6rem}
+.qa-btn{
+  display:flex;align-items:center;gap:.75rem;
+  padding:.7rem .9rem;border-radius:var(--radius-sm);
+  border:1px solid var(--border);background:var(--surface);
+  cursor:pointer;transition:all var(--transition);font-size:.84rem;font-weight:600;
+  color:var(--text);
+}
+.qa-btn:hover{background:var(--white);border-color:var(--green);color:var(--green-dark)}
+.qa-icon{width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.qa-green{background:var(--green-light)}
+.qa-amber{background:var(--amber-light)}
+.qa-red{background:var(--red-light)}
+.qa-blue{background:var(--blue-light)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .sidebar{display:none}
+  .overview-row{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:640px){
+  .content{padding:1rem}
+  th:nth-child(n+4),td:nth-child(n+4){display:none}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- AUTH SCREEN -->
+<div id="authScreen">
+  <div class="auth-spinner"></div>
+  <p class="auth-msg" id="authMsg">Checking permissions…</p>
+</div>
+
+<!-- CONFIRM DIALOG -->
+<div id="confirmOverlay">
+  <div class="confirm-box">
+    <div class="confirm-icon" id="cfIcon">⚠️</div>
+    <div class="confirm-title" id="cfTitle">Are you sure?</div>
+    <div class="confirm-desc"  id="cfDesc">This action cannot be undone.</div>
+    <div class="confirm-actions">
+      <button class="btn-secondary" onclick="closeConfirm()">Cancel</button>
+      <button id="cfOkBtn" class="btn-confirm-ok">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODALS -->
+
+<!-- Edit Request -->
+<div class="modal-overlay" id="editRequestModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">✏️ Edit Request</div>
+      <button class="modal-close" onclick="closeModal('editRequestModal')">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="erId">
+      <div class="form-group">
+        <label class="form-label">Title</label>
+        <input class="form-input" id="erTitle">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Description</label>
+        <textarea class="form-textarea" id="erDesc" rows="3"></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Priority (1-5)</label>
+          <input class="form-input" id="erUrgency" type="number" min="1" max="5">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Wilaya</label>
+          <input class="form-input" id="erWilaya">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <select class="form-input" id="erCategory"></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Status</label>
+          <select class="form-input" id="erStatus">
+            <option value="open">Open</option>
+            <option value="closed">Closed</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeModal('editRequestModal')">Cancel</button>
+      <button class="btn-primary" onclick="saveRequestEdit()">💾 Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Change Role -->
+<div class="modal-overlay" id="changeRoleModal">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <div class="modal-title">🔄 Change Role</div>
+      <button class="modal-close" onclick="closeModal('changeRoleModal')">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="crUserId">
+      <p style="font-size:.84rem;color:var(--muted)" id="crUserName"></p>
+      <div class="form-group" style="margin-top:.25rem">
+        <label class="form-label">New Role</label>
+        <select class="form-input" id="crRole">
+          <option value="seeker">Seeker</option>
+          <option value="helper">Helper</option>
+        </select>
+      </div>
+      <p class="form-note">⚠️ Admin role can only be set directly in the database.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeModal('changeRoleModal')">Cancel</button>
+      <button class="btn-primary" onclick="saveRoleChange()">Apply</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Category -->
+<div class="modal-overlay" id="addCatModal">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <div class="modal-title">➕ Add Category</div>
+      <button class="modal-close" onclick="closeModal('addCatModal')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Emoji</label>
+        <input class="form-input" id="newCatEmoji" placeholder="🆕" maxlength="4">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Name (Arabic)</label>
+        <input class="form-input" id="newCatAr" placeholder="اسم التصنيف">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Name (French)</label>
+        <input class="form-input" id="newCatFr" placeholder="Nom de catégorie">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Name (English)</label>
+        <input class="form-input" id="newCatEn" placeholder="Category name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Key (slug)</label>
+        <input class="form-input" id="newCatKey" placeholder="my_category">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeModal('addCatModal')">Cancel</button>
+      <button class="btn-primary" onclick="saveNewCategory()">➕ Add</button>
+    </div>
+  </div>
+</div>
+
+<!-- Report Detail -->
+<div class="modal-overlay" id="reportDetailModal">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <div class="modal-title">🚩 Report Detail</div>
+      <button class="modal-close" onclick="closeModal('reportDetailModal')">×</button>
+    </div>
+    <div class="modal-body" id="reportDetailBody"></div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeModal('reportDetailModal')">Close</button>
+      <button class="btn-primary" id="reportResolveBtn">✅ Mark Resolved</button>
+    </div>
+  </div>
+</div>
+
+<!-- User Detail -->
+<div class="modal-overlay" id="userDetailModal">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <div class="modal-title">👤 User Detail</div>
+      <button class="modal-close" onclick="closeModal('userDetailModal')">×</button>
+    </div>
+    <div class="modal-body" id="userDetailBody"></div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeModal('userDetailModal')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toastContainer"></div>
+
+<!-- MAIN APP -->
+<div id="appRoot" style="display:none;flex-direction:column;min-height:100vh">
+
+  <!-- TOP NAV -->
+  <nav class="topnav">
+    <a href="dashboard.html" class="logo">
+      <div class="logo-icon">🤝</div>
+      <span class="logo-text">Sa3dni DZ</span>
+    </a>
+    <span class="admin-crown">🛡️ ADMIN</span>
+
+    <div class="topnav-spacer"></div>
+    <div class="topnav-right">
+      <div class="icon-btn" title="Notifications" onclick="switchTab('reports')">
+        🔔<span class="notif-dot" id="notifDot" style="display:none"></span>
+      </div>
+
+      <div class="dropdown-wrapper">
+        <button class="dropdown-btn" id="langBtn" onclick="toggleDropdown('lang')">
+          <span id="langFlag">🇬🇧</span>
+          <span id="langLabel">English</span>
+          <svg class="chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7l5 5 5-5"/></svg>
+        </button>
+        <div class="dropdown-menu" id="langDropdown">
+          <div class="dropdown-option" id="langOpt-ar" onclick="setLang('ar')">🇩🇿 العربية</div>
+          <div class="dropdown-option" id="langOpt-fr" onclick="setLang('fr')">🇫🇷 Français</div>
+          <div class="dropdown-option active" id="langOpt-en" onclick="setLang('en')">🇬🇧 English</div>
+        </div>
+      </div>
+
+      <div class="user-avatar" id="topAvatar">A</div>
+    </div>
+  </nav>
+
+  <div class="body-area">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <ul class="nav-list">
+        <li>
+          <button class="nav-link active" id="tab-overview" onclick="switchTab('overview')">
+            <span class="nav-icon-wrap">📊</span>
+            <span data-t="nav_overview">Overview</span>
+          </button>
+        </li>
+        <li><div class="nav-divider"></div></li>
+        <div class="nav-section-label" data-t="nav_section_manage">Manage</div>
+        <li>
+          <button class="nav-link" id="tab-users" onclick="switchTab('users')">
+            <span class="nav-icon-wrap">👥</span>
+            <span data-t="nav_users">Users</span>
+            <span class="nav-badge-count" id="nbUsers">0</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link" id="tab-requests" onclick="switchTab('requests')">
+            <span class="nav-icon-wrap">📋</span>
+            <span data-t="nav_requests">Requests</span>
+            <span class="nav-badge-count" id="nbRequests">0</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link" id="tab-offers" onclick="switchTab('offers')">
+            <span class="nav-icon-wrap">✋</span>
+            <span data-t="nav_offers">Offers</span>
+            <span class="nav-badge-count" id="nbOffers">0</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link" id="tab-banned" onclick="switchTab('banned')">
+            <span class="nav-icon-wrap">🚫</span>
+            <span data-t="nav_banned">Banned</span>
+            <span class="nav-badge-count red" id="nbBanned">0</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link" id="tab-reports" onclick="switchTab('reports')">
+            <span class="nav-icon-wrap">🚩</span>
+            <span data-t="nav_reports">Reports</span>
+            <span class="nav-badge-count amber" id="nbReports">0</span>
+          </button>
+        </li>
+        <li><div class="nav-divider"></div></li>
+        <div class="nav-section-label" data-t="nav_section_config">Configuration</div>
+        <li>
+          <button class="nav-link" id="tab-categories" onclick="switchTab('categories')">
+            <span class="nav-icon-wrap">🏷️</span>
+            <span data-t="nav_categories">Categories</span>
+          </button>
+        </li>
+        <li><div class="nav-divider"></div></li>
+        <div class="nav-section-label" data-t="nav_section_app">App</div>
+        <li>
+          <a href="dashboard.html" class="nav-link">
+            <span class="nav-icon-wrap">🏠</span>
+            <span data-t="nav_home">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="seeker-home.html" class="nav-link">
+            <span class="nav-icon-wrap">🙋</span>
+            <span data-t="nav_seeker_page">Seeker View</span>
+          </a>
+        </li>
+        <li>
+          <a href="helper-home.html" class="nav-link">
+            <span class="nav-icon-wrap">🤝</span>
+            <span data-t="nav_helpers_page">Helper View</span>
+          </a>
+        </li>
+        <li><div class="nav-divider"></div></li>
+        <li>
+          <button class="nav-link danger" onclick="logout()">
+            <span class="nav-icon-wrap" style="background:var(--red-light)">🚪</span>
+            <span data-t="nav_logout">Log Out</span>
+          </button>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sb-avatar" id="sbAvatar">A</div>
+          <div style="flex:1;min-width:0">
+            <div class="sb-name" id="sbName">Loading…</div>
+            <div class="sb-role">🛡️ Admin</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="main">
+      <div class="page-topbar">
+        <div>
+          <div class="pb-title" id="pbTitle">Overview</div>
+          <div class="pb-sub"  id="pbSub">System-wide statistics</div>
+        </div>
+        <div class="pb-right">
+          <div class="search-box">
+            <span style="color:var(--muted)">🔍</span>
+            <input type="text" id="globalSearch" placeholder="Search…" oninput="handleSearch()">
+          </div>
+          <button class="btn-primary" onclick="refreshAll()">🔄 Refresh</button>
+        </div>
+      </div>
+
+      <div class="content">
+
+        <!-- OVERVIEW -->
+        <div class="tab-pane active" id="pane-overview">
+          <div class="admin-banner">
+            <div class="banner-crown">🛡️ Admin Panel</div>
+            <div class="banner-title" id="bannerWelcome">Welcome, Admin 👋</div>
+            <div class="banner-sub" data-t="banner_sub">Full system control at your fingertips</div>
+            <div class="banner-stats">
+              <div class="bs-item"><div class="bs-val" id="bsUsers">—</div><div class="bs-lbl" data-t="bs_users">Users</div></div>
+              <div class="bs-item"><div class="bs-val" id="bsRequests">—</div><div class="bs-lbl" data-t="bs_requests">Requests</div></div>
+              <div class="bs-item"><div class="bs-val" id="bsOffers">—</div><div class="bs-lbl" data-t="bs_offers">Offers</div></div>
+              <div class="bs-item"><div class="bs-val" id="bsBanned">—</div><div class="bs-lbl" data-t="bs_banned">Banned</div></div>
+              <div class="bs-item"><div class="bs-val" id="bsReports">—</div><div class="bs-lbl" data-t="bs_reports">Reports</div></div>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon-wrap si-green">👥</div>
+              <div><div class="stat-val" id="st-users">—</div><div class="stat-lbl" data-t="st_total_users">Total Users</div></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon-wrap si-blue">🤝</div>
+              <div><div class="stat-val" id="st-helpers">—</div><div class="stat-lbl" data-t="st_helpers">Helpers</div></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon-wrap si-amber">🙋</div>
+              <div><div class="stat-val" id="st-seekers">—</div><div class="stat-lbl" data-t="st_seekers">Seekers</div></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon-wrap si-red">🚫</div>
+              <div><div class="stat-val" id="st-banned">—</div><div class="stat-lbl" data-t="st_banned">Banned</div></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon-wrap si-purple">📋</div>
+              <div><div class="stat-val" id="st-requests">—</div><div class="stat-lbl" data-t="st_requests">Requests</div></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon-wrap si-green">🟢</div>
+              <div><div class="stat-val" id="st-open">—</div><div class="stat-lbl" data-t="st_open">Open</div></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon-wrap si-indigo">✋</div>
+              <div><div class="stat-val" id="st-offers">—</div><div class="stat-lbl" data-t="st_offers">Offers</div></div>
+            </div>
+          </div>
+
+          <div class="overview-row">
+            <div class="card">
+              <div class="card-title" data-t="card_recent_requests">Recent Requests</div>
+              <div id="recentActivity">
+                <div style="text-align:center;padding:1.5rem;color:var(--muted);font-size:.875rem">Loading…</div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-title" data-t="card_quick_actions">Quick Actions</div>
+              <div class="quick-actions">
+                <button class="qa-btn" onclick="switchTab('users')">
+                  <div class="qa-icon qa-green">👥</div>
+                  <span data-t="qa_manage_users">Manage Users</span>
+                </button>
+                <button class="qa-btn" onclick="switchTab('requests')">
+                  <div class="qa-icon qa-blue">📋</div>
+                  <span data-t="qa_manage_requests">Manage Requests</span>
+                </button>
+                <button class="qa-btn" onclick="switchTab('offers')">
+                  <div class="qa-icon" style="background:var(--purple-light)">✋</div>
+                  <span data-t="qa_manage_offers">Manage Offers</span>
+                </button>
+                <button class="qa-btn" onclick="switchTab('reports')">
+                  <div class="qa-icon qa-amber">🚩</div>
+                  <span data-t="qa_view_reports">View Reports</span>
+                </button>
+                <button class="qa-btn" onclick="switchTab('categories')">
+                  <div class="qa-icon qa-blue">🏷️</div>
+                  <span data-t="qa_categories">Manage Categories</span>
+                </button>
+                <button class="qa-btn" onclick="switchTab('banned')">
+                  <div class="qa-icon qa-red">🚫</div>
+                  <span data-t="qa_banned">View Banned</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- USERS -->
+        <div class="tab-pane" id="pane-users">
+          <div class="section-header">
+            <div class="section-title">Users <span class="count-pill" id="usersCount">0</span></div>
+            <div class="filter-bar">
+              <select class="form-select" id="roleFilterSelect" onchange="applyUserFilter()">
+                <option value="">All Roles</option>
+                <option value="seeker">Seeker</option>
+                <option value="helper">Helper</option>
+                <option value="both">Both</option>
+                <option value="admin">Admin</option>
+              </select>
+              <select class="form-select" id="statusFilterUsers" onchange="applyUserFilter()">
+                <option value="">All Status</option>
+                <option value="active">Active</option>
+                <option value="banned">Banned</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Wilaya</th>
+                <th>Joined</th>
+                <th>Actions</th>
+              </tr></thead>
+              <tbody id="usersTbody">
+                <tr><td colspan="7" class="muted" style="text-align:center;padding:2rem">Loading…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- REQUESTS -->
+        <div class="tab-pane" id="pane-requests">
+          <div class="section-header">
+            <div class="section-title">Requests <span class="count-pill" id="requestsCount">0</span></div>
+            <div class="filter-bar">
+              <select class="form-select" id="statusFilterSelect" onchange="applyRequestFilter()">
+                <option value="">All Statuses</option>
+                <option value="open">Open</option>
+                <option value="closed">Closed</option>
+              </select>
+              <select class="form-select" id="catFilterSelect" onchange="applyRequestFilter()">
+                <option value="">All Categories</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr>
+                <th>Title</th>
+                <th>Posted By</th>
+                <th>Category</th>
+                <th>Priority</th>
+                <th>Wilaya</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr></thead>
+              <tbody id="requestsTbody">
+                <tr><td colspan="7" class="muted" style="text-align:center;padding:2rem">Loading…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- BANNED -->
+        <!-- OFFERS -->
+        <div class="tab-pane" id="pane-offers">
+          <div class="section-header">
+            <div class="section-title">Offers <span class="count-pill" id="offersCount">0</span></div>
+            <div class="filter-bar">
+              <select class="form-select" id="offerTypeFilter" onchange="applyOfferFilter()">
+                <option value="">All Types</option>
+                <option value="help_offers">Helper Offers</option>
+                <option value="help_request_offers">Offers to Requests</option>
+              </select>
+              <select class="form-select" id="offerStatusFilter" onchange="applyOfferFilter()">
+                <option value="">All Statuses</option>
+                <option value="pending">Pending</option>
+                <option value="accepted">Accepted</option>
+                <option value="rejected">Rejected</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr>
+                <th>Title / Message</th>
+                <th>From (Helper)</th>
+                <th>Type</th>
+                <th>Wilaya</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr></thead>
+              <tbody id="offersTbody">
+                <tr><td colspan="7" class="muted" style="text-align:center;padding:2rem">Loading…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab-pane" id="pane-banned">
+          <div class="section-header">
+            <div class="section-title">Banned Users <span class="count-pill" id="bannedCount">0</span></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Wilaya</th>
+                <th>Actions</th>
+              </tr></thead>
+              <tbody id="bannedTbody">
+                <tr><td colspan="5" class="muted" style="text-align:center;padding:2rem">Loading…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- REPORTS -->
+        <div class="tab-pane" id="pane-reports">
+          <div class="section-header">
+            <div class="section-title">Reports & Flags <span class="count-pill" id="reportsCount">0</span></div>
+            <div class="filter-bar">
+              <select class="form-select" id="reportStatusFilter" onchange="renderReports()">
+                <option value="">All</option>
+                <option value="pending">Pending</option>
+                <option value="resolved">Resolved</option>
+              </select>
+            </div>
+          </div>
+          <div id="reportsList">
+            <div style="text-align:center;padding:2rem;color:var(--muted);font-size:.875rem">Loading…</div>
+          </div>
+        </div>
+
+        <!-- CATEGORIES -->
+        <div class="tab-pane" id="pane-categories">
+          <div class="section-header">
+            <div class="section-title">
+              Categories <span class="count-pill" id="catCount">0</span>
+            </div>
+            <button class="btn-primary" onclick="openModal('addCatModal')">➕ Add Category</button>
+          </div>
+          <div class="cat-grid" id="catGrid">
+            <div style="color:var(--muted);font-size:.875rem;padding:1rem">Loading…</div>
+          </div>
+        </div>
+
+      </div><!-- /content -->
+    </div><!-- /main -->
+  </div><!-- /body-area -->
+</div><!-- /appRoot -->
+
+<div class="modal-overlay" id="editOfferModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">✏️ Edit Offer</div>
+      <button class="modal-close" onclick="closeModal('editOfferModal')">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="eoId">
+      <input type="hidden" id="eoTable">
+      <div class="form-group">
+        <label class="form-label">Title / Message</label>
+        <input class="form-input" id="eoTitle" type="text">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Description</label>
+        <textarea class="form-textarea" id="eoDesc"></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Wilaya</label>
+          <input class="form-input" id="eoWilaya" type="text">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Status</label>
+          <select class="form-select-full" id="eoStatus">
+            <option value="pending">Pending</option>
+            <option value="accepted">Accepted</option>
+            <option value="rejected">Rejected</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeModal('editOfferModal')">Cancel</button>
+      <button class="btn-primary" onclick="saveOfferEdit()">💾 Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ══════════════════════════════════════════
+   CONFIG
+══════════════════════════════════════════ */
+const SUPABASE_URL = 'https://luxfkqjlslktxclbogrc.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx1eGZrcWpsc2xrdHhjbGJvZ3JjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY2MzAwNjAsImV4cCI6MjA5MjIwNjA2MH0._DIPhex_2XFBzfy_5m63Ql-F9zumZCVoGwwgXjtmAGU';
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+async function checkAuth({ requireRole } = {}) {
+  const { data: { user } } = await _db.auth.getUser();
+
+  if (!user) {
+    window.location.href = 'index.html';
+    return null;
+  }
+
+  const { data: profile } = await _db
+    .from('profiles')
+    .select('id, auth_user_id, full_name, role, is_banned, avatar_url')
+    .eq('auth_user_id', user.id)
+    .maybeSingle();
+
+  if (!profile) {
+    window.location.href = 'index.html';
+    return null;
+  }
+
+  // BANNED — sign them out and redirect to banned page
+  if (profile.is_banned) {
+    await _db.auth.signOut();
+    window.location.href = 'banned.html';
+    return null;
+  }
+
+  // Optional role check (e.g. requireRole: 'admin')
+  if (requireRole && profile.role !== requireRole) {
+    window.location.href = 'dashboard.html';
+    return null;
+  }
+
+  return { user, profile };
+}
+/* ══════════════════════════════════════════
+   TRANSLATIONS
+══════════════════════════════════════════ */
+const TR = {
+  en:{
+    dir:'ltr',flag:'🇬🇧',label:'English',
+    nav_overview:'Overview',nav_users:'Users',nav_requests:'Requests',
+    nav_banned:'Banned',nav_reports:'Reports',nav_categories:'Categories',
+    nav_home:'Home',nav_seeker_page:'Seeker View',nav_helpers_page:'Helper View',nav_offers:'Offers',nav_logout:'Log Out',
+    nav_section_manage:'Manage',nav_section_config:'Configuration',nav_section_app:'App',
+    tab_title_overview:'Overview',tab_sub_overview:'System-wide statistics',
+    tab_title_users:'Users',tab_sub_users:'Manage all user accounts',
+    tab_title_requests:'Requests',tab_sub_requests:'Manage all help requests',
+    tab_title_banned:'Banned Users',tab_sub_banned:'Suspended accounts',
+    tab_title_reports:'Reports & Flags',tab_sub_reports:'User-reported content',
+    tab_title_offers:'Offers',tab_sub_offers:'Manage all offers',tab_title_categories:'Categories',tab_sub_categories:'Manage request categories',
+    banner_sub:'Full system control at your fingertips',
+    bs_users:'Users',bs_requests:'Requests',bs_offers:'Offers',bs_banned:'Banned',bs_reports:'Reports',
+    st_total_users:'Total Users',st_helpers:'Helpers',st_seekers:'Seekers',
+    st_banned:'Banned',st_requests:'Requests',st_open:'Open',st_offers:'Offers',
+    card_recent_requests:'Recent Requests',card_quick_actions:'Quick Actions',
+    qa_manage_users:'Manage Users',qa_manage_requests:'Manage Requests',qa_manage_offers:'Manage Offers',
+    qa_view_reports:'View Reports',qa_categories:'Manage Categories',qa_banned:'View Banned',
+    lbl_urgency_normal:'Normal',lbl_urgency_medium:'Medium',lbl_urgency_urgent:'Urgent',
+    empty_users:'No users found',empty_requests:'No requests found',empty_offers:'No offers found',
+    empty_banned:'No banned users 🎉',empty_reports:'No reports found',
+    empty_categories:'No categories yet',
+    report_reason:'Reason',report_by:'Reported by',report_target:'Target',
+    user_info_email:'Email',user_info_role:'Role',user_info_status:'Status',
+    user_info_joined:'Joined',user_info_requests:'Requests',user_info_wilaya:'Wilaya',
+    toast_ban:'banned',toast_unban:'Unbanned',toast_role_changed:'Role changed to',
+    toast_req_updated:'Request updated',toast_req_deleted:'Request deleted',toast_offer_updated:'Offer updated',toast_offer_deleted:'Offer deleted',
+    toast_cat_added:'Category added',toast_cat_deleted:'Category deleted',
+    toast_report_resolved:'Report marked as resolved',
+    toast_user_deleted:'User deleted permanently',
+    toast_users_error:'Error loading users',toast_req_error:'Error loading requests',
+    confirm_ban_title:'Ban this user?',confirm_ban_desc:'They won\'t be able to post requests or offers.',
+    confirm_delete_user_title:'Delete user permanently?',
+    confirm_delete_user_desc:'This will remove their profile and all data. This cannot be undone.',
+    confirm_delete_req_title:'Delete this request?',confirm_delete_req_desc:'This action is irreversible.',confirm_delete_offer_title:'Delete this offer?',confirm_delete_offer_desc:'This action is irreversible.',
+    confirm_delete_cat_title:'Delete category?',confirm_delete_cat_desc:'Existing requests won\'t be affected.',
+    logout_confirm:'Log out of admin panel?',
+    auth_checking:'Checking permissions…',auth_denied:'Access denied — admins only.',
+  },
+  fr:{
+    dir:'ltr',flag:'🇫🇷',label:'Français',
+    nav_overview:'Vue générale',nav_users:'Utilisateurs',nav_requests:'Demandes',
+    nav_banned:'Bannis',nav_reports:'Signalements',nav_categories:'Catégories',
+    nav_home:'Accueil',nav_seeker_page:'Vue Demandeur',nav_helpers_page:'Vue Aidant',nav_offers:'Offres',nav_logout:'Déconnexion',
+    nav_section_manage:'Gérer',nav_section_config:'Configuration',nav_section_app:'Application',
+    tab_title_overview:'Vue générale',tab_sub_overview:'Statistiques globales',
+    tab_title_users:'Utilisateurs',tab_sub_users:'Gérer tous les comptes',
+    tab_title_requests:'Demandes',tab_sub_requests:"Gérer toutes les demandes d'aide",
+    tab_title_banned:'Utilisateurs bannis',tab_sub_banned:'Comptes suspendus',
+    tab_title_reports:'Signalements',tab_sub_reports:'Contenus signalés',
+    tab_title_categories:'Catégories',tab_sub_categories:'Gérer les catégories',
+    banner_sub:'Contrôle complet du système',
+    bs_users:'Utilisateurs',bs_requests:'Demandes',bs_offers:'Offres',bs_banned:'Bannis',bs_reports:'Signalements',
+    st_total_users:'Utilisateurs',st_helpers:'Aidants',st_seekers:'Demandeurs',
+    st_banned:'Bannis',st_requests:'Demandes',st_open:'Ouvertes',
+    card_recent_requests:'Dernières demandes',card_quick_actions:'Actions rapides',
+    qa_manage_users:'Utilisateurs',qa_manage_requests:'Demandes',qa_manage_offers:'Offres',
+    qa_view_reports:'Signalements',qa_categories:'Catégories',qa_banned:'Bannis',
+    lbl_urgency_normal:'Normal',lbl_urgency_medium:'Moyen',lbl_urgency_urgent:'Urgent',
+    empty_users:'Aucun utilisateur',empty_requests:'Aucune demande',empty_offers:'Aucune offre',
+    empty_banned:'Aucun banni 🎉',empty_reports:'Aucun signalement',empty_categories:'Aucune catégorie',
+    report_reason:'Raison',report_by:'Signalé par',report_target:'Cible',
+    user_info_email:'Email',user_info_role:'Rôle',user_info_status:'Statut',
+    user_info_joined:'Inscrit le',user_info_requests:'Demandes',user_info_wilaya:'Wilaya',
+    toast_ban:'banni',toast_unban:'Débanni',toast_role_changed:'Rôle changé en',
+    toast_req_updated:'Demande mise à jour',toast_req_deleted:'Demande supprimée',toast_offer_updated:'Offre mise à jour',toast_offer_deleted:'Offre supprimée',
+    toast_cat_added:'Catégorie ajoutée',toast_cat_deleted:'Catégorie supprimée',
+    toast_report_resolved:'Signalement résolu',toast_user_deleted:'Utilisateur supprimé',
+    toast_users_error:'Erreur chargement utilisateurs',toast_req_error:'Erreur chargement demandes',
+    confirm_ban_title:'Bannir cet utilisateur ?',confirm_ban_desc:'Il ne pourra plus poster.',
+    confirm_delete_user_title:'Supprimer cet utilisateur ?',confirm_delete_user_desc:'Suppression définitive.',
+    confirm_delete_req_title:'Supprimer la demande ?',confirm_delete_req_desc:'Action irréversible.',confirm_delete_offer_title:'Supprimer cette offre ?',confirm_delete_offer_desc:'Action irréversible.',
+    confirm_delete_cat_title:'Supprimer la catégorie ?',confirm_delete_cat_desc:'Les demandes existantes ne seront pas affectées.',
+    logout_confirm:'Se déconnecter du panneau admin ?',
+    auth_checking:'Vérification des droits…',auth_denied:'Accès refusé — admins uniquement.',
+  },
+  ar:{
+    dir:'rtl',flag:'🇩🇿',label:'العربية',
+    nav_overview:'نظرة عامة',nav_users:'المستخدمون',nav_requests:'الطلبات',
+    nav_banned:'المحظورون',nav_reports:'البلاغات',nav_categories:'التصنيفات',
+    nav_home:'الرئيسية',nav_seeker_page:'واجهة الطالب',nav_helpers_page:'واجهة المساعد',nav_offers:'العروض',nav_logout:'تسجيل الخروج',
+    nav_section_manage:'إدارة',nav_section_config:'الإعدادات',nav_section_app:'التطبيق',
+    tab_title_overview:'نظرة عامة',tab_sub_overview:'إحصائيات شاملة للنظام',
+    tab_title_users:'المستخدمون',tab_sub_users:'إدارة جميع الحسابات',
+    tab_title_requests:'الطلبات',tab_sub_requests:'إدارة جميع طلبات المساعدة',
+    tab_title_banned:'المحظورون',tab_sub_banned:'الحسابات الموقوفة',
+    tab_title_reports:'البلاغات',tab_sub_reports:'المحتوى المُبلَّغ عنه',
+    tab_title_categories:'التصنيفات',tab_sub_categories:'إدارة تصنيفات الطلبات',
+    banner_sub:'تحكم كامل في النظام',
+    bs_users:'مستخدمون',bs_requests:'طلبات',bs_offers:'عروض',bs_banned:'محظورون',bs_reports:'بلاغات',
+    st_total_users:'إجمالي المستخدمين',st_helpers:'المساعدون',st_seekers:'الطالبون',
+    st_banned:'محظورون',st_requests:'إجمالي الطلبات',st_open:'طلبات مفتوحة',
+    card_recent_requests:'أحدث الطلبات',card_quick_actions:'إجراءات سريعة',
+    qa_manage_users:'إدارة المستخدمين',qa_manage_requests:'إدارة الطلبات',
+    qa_view_reports:'عرض البلاغات',qa_categories:'التصنيفات',qa_banned:'المحظورون',
+    lbl_urgency_normal:'عادي',lbl_urgency_medium:'متوسط',lbl_urgency_urgent:'عاجل',
+    empty_users:'لا يوجد مستخدمون',empty_requests:'لا توجد طلبات',empty_offers:'لا توجد عروض',
+    empty_banned:'لا يوجد مستخدمون محظورون 🎉',empty_reports:'لا توجد بلاغات',
+    empty_categories:'لا توجد تصنيفات بعد',
+    report_reason:'السبب',report_by:'أبلغ عنه',report_target:'الهدف',
+    user_info_email:'البريد الإلكتروني',user_info_role:'الدور',user_info_status:'الحالة',
+    user_info_joined:'تاريخ الانضمام',user_info_requests:'الطلبات',user_info_wilaya:'الولاية',
+    toast_ban:'محظور',toast_unban:'تم رفع الحظر',toast_role_changed:'تم تغيير الدور إلى',
+    toast_req_updated:'تم تحديث الطلب',toast_req_deleted:'تم حذف الطلب',toast_offer_updated:'تم تحديث العرض',toast_offer_deleted:'تم حذف العرض',
+    toast_cat_added:'تمت إضافة التصنيف',toast_cat_deleted:'تم حذف التصنيف',
+    toast_report_resolved:'تم إغلاق البلاغ',toast_user_deleted:'تم حذف المستخدم نهائياً',
+    toast_users_error:'خطأ في تحميل المستخدمين',toast_req_error:'خطأ في تحميل الطلبات',
+    confirm_ban_title:'حظر هذا المستخدم؟',confirm_ban_desc:'لن يتمكن من نشر طلبات أو عروض.',
+    confirm_delete_user_title:'حذف المستخدم نهائياً؟',confirm_delete_user_desc:'سيتم حذف جميع البيانات. لا يمكن التراجع.',
+    confirm_delete_req_title:'حذف هذا الطلب؟',confirm_delete_req_desc:'لا يمكن التراجع.',confirm_delete_offer_title:'حذف هذا العرض؟',confirm_delete_offer_desc:'لا يمكن التراجع.',
+    confirm_delete_cat_title:'حذف التصنيف؟',confirm_delete_cat_desc:'الطلبات الموجودة لن تتأثر.',
+    logout_confirm:'تسجيل الخروج من لوحة الإدارة؟',
+    auth_checking:'جاري التحقق من الصلاحيات…',auth_denied:'الوصول مرفوض — للمسؤولين فقط.',
+  }
+};
+
+/* ══════════════════════════════════════════
+   STATE
+══════════════════════════════════════════ */
+let currentLang    = localStorage.getItem('sa3dni_admin_lang') || 'en';
+let currentAdmin   = null;
+let allUsers       = [];
+let allRequests    = [];
+let allOffers      = [];
+let allReports     = [];
+let allCategories  = {};
+let confirmCallback = null;
+
+/* ══════════════════════════════════════════
+   CATEGORIES
+══════════════════════════════════════════ */
+const DEFAULT_CATS = {
+  repair:       {emoji:'🔧', ar:'صيانة',       fr:'Réparation',  en:'Repair'},
+  transport:    {emoji:'🚗', ar:'نقل',          fr:'Transport',   en:'Transport'},
+  tutoring:     {emoji:'🎓', ar:'تعليم',        fr:'Tutorat',     en:'Tutoring'},
+  health:       {emoji:'🏥', ar:'صحة',          fr:'Santé',       en:'Health'},
+  food:         {emoji:'🍲', ar:'طعام',         fr:'Alimentation',en:'Food'},
+  tech:         {emoji:'💻', ar:'تقنية',        fr:'Tech',        en:'Tech'},
+  manual:       {emoji:'🔨', ar:'يدوي',         fr:'Manuel',      en:'Manual Labor'},
+  construction: {emoji:'🏗️', ar:'بناء',         fr:'Construction',en:'Construction'},
+  farming:      {emoji:'🌾', ar:'فلاحة',        fr:'Agriculture', en:'Farming'},
+  animals:      {emoji:'🐄', ar:'حيوانات',      fr:'Animaux',     en:'Animals'},
+  sports:       {emoji:'⚽', ar:'رياضة',        fr:'Sport',       en:'Sports'},
+  cleaning:     {emoji:'🧹', ar:'تنظيف',        fr:'Nettoyage',   en:'Cleaning'},
+  mechanical:   {emoji:'⚙️', ar:'ميكانيك',      fr:'Mécanique',   en:'Mechanical'},
+  electrical:   {emoji:'⚡', ar:'كهرباء',       fr:'Électricité', en:'Electrical'},
+  safety:       {emoji:'🛡️', ar:'سلامة',        fr:'Sécurité',    en:'Safety'},
+  outdoor:      {emoji:'🌿', ar:'خارجي',        fr:'Plein air',   en:'Outdoor'},
+  camping:      {emoji:'⛺', ar:'تخييم',        fr:'Camping',     en:'Camping'},
+  tools:        {emoji:'🪛', ar:'أدوات',        fr:'Outils',      en:'Tools'},
+  eco:          {emoji:'♻️', ar:'بيئي',         fr:'Écologie',    en:'Eco'},
+  other:        {emoji:'📦', ar:'أخرى',         fr:'Autre',       en:'Other'},
+};
+
+function loadCustomCats(){
+  try{
+    const stored = JSON.parse(localStorage.getItem('sa3dni_custom_cats')||'{}');
+    allCategories = {...DEFAULT_CATS, ...stored};
+  }catch{ allCategories = {...DEFAULT_CATS} }
+}
+function saveCustomCats(){
+  const custom = {};
+  for(const k in allCategories){
+    if(!DEFAULT_CATS[k]) custom[k] = allCategories[k];
+  }
+  localStorage.setItem('sa3dni_custom_cats', JSON.stringify(custom));
+}
+function getCatLabel(key){
+  const c = allCategories[key];
+  if(!c) return key||'—';
+  return `${c.emoji} ${c[currentLang]||c.en||key}`;
+}
+
+/* Mock reports — replace with a real 'reports' table when ready */
+// Remove getMockReports() entirely, replace with:
+async function loadReports() {
+  const { data, error } = await db
+    .from('reports')
+    .select(`
+      id, reason, details, status, created_at,
+      reporter_id, reported_user_id, offer_id
+    `)
+    .order('created_at', { ascending: false });
+
+  if (error) { showToast('Error loading reports: ' + error.message, 'error'); return; }
+
+  // Enrich with names from allUsers (already loaded)
+  allReports = (data || []).map(r => {
+    const reporter = allUsers.find(u => u.auth_user_id === r.reporter_id);
+    const target   = allUsers.find(u => u.auth_user_id === r.reported_user_id);
+    return {
+      ...r,
+      reported_by:  (reporter?.full_name || reporter?.email || r.reporter_id || '—'),
+      target_title: (target?.full_name   || target?.email   || r.reported_user_id || '—'),
+      target_type:  'user',
+      // keep target_profile_id for ban action
+      target_profile_id: target?.id || null,
+    };
+  });
+}
+
+/* ══════════════════════════════════════════
+   UTILITIES
+══════════════════════════════════════════ */
+function t(key){ return (TR[currentLang]||TR.en)[key]||key }
+
+function esc(v){
+  return String(v??'').replace(/[&<>"']/g, c =>
+    ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c])
+  );
+}
+
+function fmtDate(d){
+  if(!d) return '—';
+  return new Date(d).toLocaleDateString(
+    currentLang==='ar'?'ar-DZ':currentLang==='fr'?'fr-FR':'en-GB',
+    {year:'numeric',month:'short',day:'numeric'}
+  );
+}
+
+function urgTier(u){ return u<=2?'normal':u===3?'medium':'urgent' }
+function urgLabel(u){
+  const tier = urgTier(u||1);
+  return `<span class="badge badge-${tier}">${t('lbl_urgency_'+tier)}</span>`;
+}
+
+function showToast(msg, type='info'){
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.textContent = msg;
+  document.getElementById('toastContainer').appendChild(el);
+  setTimeout(()=>el.remove(), 3800);
+}
+
+function openConfirm(icon, title, desc, okClass, onOk){
+  document.getElementById('cfIcon').textContent  = icon;
+  document.getElementById('cfTitle').textContent = title;
+  document.getElementById('cfDesc').textContent  = desc;
+  const okBtn = document.getElementById('cfOkBtn');
+  okBtn.className = okClass || 'btn-confirm-ok';
+  confirmCallback = onOk;
+  document.getElementById('confirmOverlay').classList.add('open');
+}
+function closeConfirm(){
+  document.getElementById('confirmOverlay').classList.remove('open');
+  confirmCallback = null;
+}
+document.getElementById('cfOkBtn').onclick = ()=>{ if(confirmCallback) confirmCallback(); closeConfirm(); };
+document.getElementById('confirmOverlay').addEventListener('click', e=>{
+  if(e.target === document.getElementById('confirmOverlay')) closeConfirm();
+});
+
+function openModal(id){ document.getElementById(id).classList.add('open') }
+function closeModal(id){ document.getElementById(id).classList.remove('open') }
+document.querySelectorAll('.modal-overlay').forEach(m=>{
+  m.addEventListener('click', e=>{ if(e.target===m) m.classList.remove('open') });
+});
+
+/* ══════════════════════════════════════════
+   LANGUAGE
+══════════════════════════════════════════ */
+function applyLang(lang){
+  const tr = TR[lang]||TR.en;
+  currentLang = lang;
+  localStorage.setItem('sa3dni_admin_lang', lang);
+  document.documentElement.setAttribute('dir', tr.dir);
+  document.documentElement.setAttribute('lang', tr.dir==='rtl'?'ar':lang);
+  document.getElementById('langFlag').textContent  = tr.flag;
+  document.getElementById('langLabel').textContent = tr.label;
+  ['ar','fr','en'].forEach(l=>{
+    document.getElementById('langOpt-'+l)?.classList.toggle('active', l===lang);
+  });
+  document.querySelectorAll('[data-t]').forEach(el=>{
+    const k = el.getAttribute('data-t');
+    if(tr[k]!==undefined) el.textContent = tr[k];
+  });
+  document.getElementById('langDropdown').classList.remove('open');
+  document.getElementById('langBtn').classList.remove('open');
+  // Re-render with new language labels
+  if(allUsers.length)    renderUsers(filteredUsers());
+  if(allRequests.length){ renderRequests(filteredRequests()); populateCatFilter(); }
+  if(allOffers.length)   renderOffers(filteredOffers());
+  renderCategories();
+}
+function setLang(lang){ applyLang(lang) }
+
+function toggleDropdown(which){
+  const dd  = document.getElementById(which+'Dropdown');
+  const btn = document.getElementById(which+'Btn');
+  const open = dd.classList.toggle('open');
+  btn.classList.toggle('open', open);
+}
+document.addEventListener('click', e=>{
+  const btn = document.getElementById('langBtn');
+  const dd  = document.getElementById('langDropdown');
+  if(btn && !btn.contains(e.target) && dd && !dd.contains(e.target)){
+    dd.classList.remove('open');
+    btn.classList.remove('open');
+  }
+});
+
+/* ══════════════════════════════════════════
+   TABS
+══════════════════════════════════════════ */
+const TAB_META = {
+  overview:   ['tab_title_overview',  'tab_sub_overview'],
+  users:      ['tab_title_users',     'tab_sub_users'],
+  requests:   ['tab_title_requests',  'tab_sub_requests'],
+  offers:     ['tab_title_offers',    'tab_sub_offers'],
+  banned:     ['tab_title_banned',    'tab_sub_banned'],
+  reports:    ['tab_title_reports',   'tab_sub_reports'],
+  categories: ['tab_title_categories','tab_sub_categories'],
+};
+function switchTab(name){
+  document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  document.getElementById('pane-'+name)?.classList.add('active');
+  document.getElementById('tab-'+name)?.classList.add('active');
+  const [titleKey, subKey] = TAB_META[name]||['',''];
+  document.getElementById('pbTitle').textContent = t(titleKey);
+  document.getElementById('pbSub').textContent   = t(subKey);
+}
+
+/* ══════════════════════════════════════════
+   AUTH & INIT
+══════════════════════════════════════════ */
+async function init(){
+  document.getElementById('authMsg').textContent = t('auth_checking');
+  try{
+    const { data:{user}, error } = await db.auth.getUser();
+    if(error || !user){ redirectOut(); return; }
+
+    // FIX: select all actual columns from your profiles schema
+    const { data:profile, error:pe } = await db
+      .from('profiles')
+      .select('id, auth_user_id, full_name, email, avatar_url, role, is_banned, wilaya, wilaya_name, created_at, is_active, rating, rating_count, user_types, phone, bio')
+      .eq('auth_user_id', user.id)
+      .maybeSingle();
+
+    // Check admin: role column OR user_types array
+    const isAdmin = profile.role === 'admin' ||
+      (Array.isArray(profile.user_types) && profile.user_types.includes('admin'));
+
+    if(pe || !profile || !isAdmin){
+      // Show what we got for debugging
+      console.warn('Auth failed — profile:', profile);
+      console.warn('role:', profile?.role, '| user_types:', profile?.user_types);
+      document.getElementById('authMsg').textContent =
+        t('auth_denied') + (profile ? ` (role: ${profile.role})` : ' (no profile)');
+      setTimeout(redirectOut, 2500);
+      return;
+    }
+
+    currentAdmin = { ...user, profile };
+    const name     = (profile.full_name || profile.email || 'Admin').trim();
+    const initials = name.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+    document.getElementById('sbName').textContent      = name;
+    document.getElementById('sbAvatar').textContent    = initials;
+    document.getElementById('topAvatar').textContent   = initials;
+    document.getElementById('bannerWelcome').textContent = 'Welcome, '+name+' 👋';
+
+    document.getElementById('authScreen').style.display = 'none';
+    document.getElementById('appRoot').style.display    = 'flex';
+
+    loadCustomCats();
+    applyLang(currentLang);
+    await refreshAll();
+  }catch(err){
+    console.error('Init error', err);
+    redirectOut();
+  }
+}
+
+function redirectOut(){ window.location.href = 'index.html'; }
+
+async function logout(){
+  if(!confirm(t('logout_confirm'))) return;
+  await db.auth.signOut();
+  window.location.href = 'index.html';
+}
+
+/* ══════════════════════════════════════════
+   DATA LOADING
+══════════════════════════════════════════ */
+async function refreshAll() {
+  await Promise.all([loadUsers(), loadRequests(), loadOffers()]);
+  await loadReports(); // was getMockReports()
+  updateStats();
+  renderCategories();
+  populateCatFilter();
+  renderReports();
+}
+
+async function loadUsers(){
+  // FIX: select only columns that actually exist in your profiles table
+  const { data, error } = await db
+    .from('profiles')
+    .select('id, auth_user_id, full_name, email, avatar_url, role, is_banned, is_active, wilaya, wilaya_name, created_at, user_types, rating, rating_count')
+    .order('created_at', {ascending:false});
+
+  if(error){ showToast(t('toast_users_error'), 'error'); return; }
+  allUsers = data || [];
+  renderUsers(allUsers);
+  renderBanned(allUsers.filter(u => u.is_banned));
+  updateNavBadges();
+}
+
+async function loadRequests(){
+  const { data, error } = await db
+    .from('help_requests')
+    .select('id, seeker_id, title, description, category, wilaya, commune, urgency, status, created_at')
+    .order('created_at', {ascending:false});
+
+  if(error){ showToast(t('toast_req_error'), 'error'); return; }
+  allRequests = data || [];
+  renderRequests(allRequests);
+  renderRecentActivity(allRequests.slice(0, 7));
+  updateNavBadges();
+}
+
+function updateNavBadges(){
+  const bannedCount   = allUsers.filter(u=>u.is_banned).length;
+  const pendingReports = allReports.filter(r=>r.status==='pending').length;
+
+  document.getElementById('nbOffers').textContent   = allOffers.length;
+  document.getElementById('nbUsers').textContent    = allUsers.length;
+  document.getElementById('nbBanned').textContent   = bannedCount;
+  document.getElementById('nbRequests').textContent = allRequests.length;
+  document.getElementById('nbReports').textContent  = pendingReports;
+  document.getElementById('notifDot').style.display = pendingReports > 0 ? 'block' : 'none';
+
+  document.getElementById('offersCount').textContent   = allOffers.length;
+  document.getElementById('usersCount').textContent    = allUsers.length;
+  document.getElementById('requestsCount').textContent = allRequests.length;
+  document.getElementById('bannedCount').textContent   = bannedCount;
+  document.getElementById('reportsCount').textContent  = allReports.length;
+  document.getElementById('catsCount').textContent     = Object.keys(allCategories).length;
+}
+
+function updateStats(){
+  // FIX: use user_types array to count helpers/seekers properly
+  // user_types is an ARRAY column — a user can be ['helper'], ['seeker'], or ['helper','seeker']
+  const helpers = allUsers.filter(u => Array.isArray(u.user_types) ? u.user_types.includes('helper') : u.role==='helper').length;
+  const seekers = allUsers.filter(u => Array.isArray(u.user_types) ? u.user_types.includes('seeker') : u.role==='seeker').length;
+
+  document.getElementById('st-users').textContent    = allUsers.length;
+  document.getElementById('st-helpers').textContent  = helpers;
+  document.getElementById('st-seekers').textContent  = seekers;
+  document.getElementById('st-banned').textContent   = allUsers.filter(u=>u.is_banned).length;
+  document.getElementById('st-requests').textContent = allRequests.length;
+  document.getElementById('st-open').textContent     = allRequests.filter(r=>r.status==='open').length;
+
+  document.getElementById('st-offers').textContent   = allOffers.length;
+  document.getElementById('bsOffers').textContent    = allOffers.length;
+  document.getElementById('bsUsers').textContent    = allUsers.length;
+  document.getElementById('bsRequests').textContent = allRequests.length;
+  document.getElementById('bsBanned').textContent   = allUsers.filter(u=>u.is_banned).length;
+  document.getElementById('bsReports').textContent  = allReports.filter(r=>r.status==='pending').length;
+}
+
+/* ══════════════════════════════════════════
+   RENDER HELPERS
+══════════════════════════════════════════ */
+function renderRecentActivity(list){
+  const el = document.getElementById('recentActivity');
+  if(!list.length){
+    el.innerHTML = `<p style="color:var(--muted);font-size:.875rem;padding:.5rem 0">${t('empty_requests')}</p>`;
+    return;
+  }
+  el.innerHTML = list.map(r=>`
+    <div class="activity-item">
+      <div class="ai-dot ${r.status==='open'?'ai-green':'ai-blue'}"></div>
+      <div class="ai-text">
+        <strong>${esc(r.title||'—')}</strong><br>
+        <span style="color:var(--muted);font-size:.72rem">${getCatLabel(r.category)} · ${esc(r.wilaya||'—')}</span>
+      </div>
+      <span class="ai-time">${fmtDate(r.created_at)}</span>
+    </div>`).join('');
+}
+
+/* FIX: role badge now also handles 'both' (user_types has both helper+seeker) */
+function roleBadge(u){
+  // Prefer user_types array if present
+  if(Array.isArray(u.user_types) && u.user_types.length){
+    if(u.user_types.includes('helper') && u.user_types.includes('seeker'))
+      return `<span class="badge badge-both">Both</span>`;
+    if(u.user_types.includes('helper'))
+      return `<span class="badge badge-helper">Helper</span>`;
+    if(u.user_types.includes('seeker'))
+      return `<span class="badge badge-seeker">Seeker</span>`;
+  }
+  // Fallback to role column
+  const role = u.role || 'seeker';
+  return `<span class="badge badge-${role}">${esc(role)}</span>`;
+}
+
+/* FIX: getRoleString — used for filtering */
+function getRoleString(u){
+  if(u.role === 'admin') return 'admin';
+  if(Array.isArray(u.user_types) && u.user_types.length){
+    if(u.user_types.includes('helper') && u.user_types.includes('seeker')) return 'both';
+    if(u.user_types.includes('helper')) return 'helper';
+    if(u.user_types.includes('seeker')) return 'seeker';
+  }
+  return u.role || 'seeker';
+}
+
+/* ══════════════════════════════════════════
+   RENDER — USERS
+══════════════════════════════════════════ */
+function renderUsers(list){
+  const tb = document.getElementById('usersTbody');
+  if(!list.length){
+    tb.innerHTML = `<tr class="empty-state"><td colspan="7">${t('empty_users')}</td></tr>`;
+    return;
+  }
+  tb.innerHTML = list.map(u=>{
+    const name    = (u.full_name || u.email || '—').trim();
+    const ini     = name.charAt(0).toUpperCase();
+    const roleStr = getRoleString(u);
+    return `<tr>
+      <td>
+        <div style="display:flex;align-items:center;gap:.65rem">
+          <div style="width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--green),#06B6D4);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:.72rem;flex-shrink:0;overflow:hidden">
+            ${u.avatar_url
+              ? `<img src="${esc(u.avatar_url)}" style="width:100%;height:100%;object-fit:cover">`
+              : esc(ini)}
+          </div>
+          <div>
+            <div style="font-weight:600;font-size:.88rem">${esc(name)}</div>
+            ${u.is_banned ? `<span class="badge badge-banned" style="font-size:.6rem">banned</span>` : ''}
+          </div>
+        </div>
+      </td>
+      <td class="muted">${esc(u.email||'—')}</td>
+      <td>${roleBadge(u)}</td>
+      <td>${u.is_banned
+        ? `<span class="badge badge-banned">Banned</span>`
+        : `<span class="badge badge-active">Active</span>`}</td>
+      <td class="muted">${esc(u.wilaya_name || u.wilaya || '—')}</td>
+      <td class="muted">${fmtDate(u.created_at)}</td>
+      <td>
+        <div class="action-group">
+          <button class="btn-xs btn-info"    onclick="viewUser('${esc(u.id)}')">👁 View</button>
+          ${u.is_banned
+            ? `<button class="btn-xs btn-success" onclick="unbanUser('${esc(u.id)}')">✅ Unban</button>`
+            : `<button class="btn-xs btn-warning" onclick="banUser('${esc(u.id)}','${esc(name)}')">🚫 Ban</button>`}
+          ${roleStr !== 'admin'
+            ? `<button class="btn-xs btn-purple" onclick="openChangeRole('${esc(u.id)}','${esc(name)}','${esc(roleStr)}')">🔄 Role</button>`
+            : ''}
+          ${roleStr !== 'admin'
+            ? `<button class="btn-xs btn-danger" onclick="deleteUser('${esc(u.id)}','${esc(name)}')">🗑 Delete</button>`
+            : ''}
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+/* ══════════════════════════════════════════
+   RENDER — REQUESTS
+══════════════════════════════════════════ */
+function renderRequests(list){
+  const tb = document.getElementById('requestsTbody');
+  if(!list.length){
+    tb.innerHTML = `<tr class="empty-state"><td colspan="8">${t('empty_requests')}</td></tr>`;
+    return;
+  }
+  tb.innerHTML = list.map(r=>{
+    const seeker = allUsers.find(u => u.auth_user_id === r.seeker_id);
+    const seekerName = seeker ? (seeker.full_name || seeker.email || '—').trim() : '—';
+    return `
+    <tr>
+      <td style="max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600" title="${esc(r.title)}">${esc(r.title||'—')}</td>
+      <td class="muted" style="font-size:.78rem">${esc(seekerName)}</td>
+      <td class="muted">${esc(getCatLabel(r.category))}</td>
+      <td>${urgLabel(r.urgency)}</td>
+      <td class="muted">${esc(r.wilaya||'—')}</td>
+      <td class="muted">${fmtDate(r.created_at)}</td>
+      <td><span class="badge badge-${r.status==='open'?'open':'closed'}">${r.status==='open'?'Open':'Closed'}</span></td>
+      <td>
+        <div class="action-group">
+          <button class="btn-xs btn-info"   onclick="openEditRequest('${esc(r.id)}')">✏️ Edit</button>
+          <button class="btn-xs btn-danger" onclick="deleteRequest('${esc(r.id)}','${esc(r.title||'')}')">🗑 Delete</button>
+        </div>
+      </td>
+    </tr>`; }).join('');
+}
+
+/* ══════════════════════════════════════════
+   RENDER — BANNED
+══════════════════════════════════════════ */
+function renderBanned(list){
+  const tb = document.getElementById('bannedTbody');
+  if(!list.length){
+    tb.innerHTML = `<tr class="empty-state"><td colspan="5">${t('empty_banned')}</td></tr>`;
+    return;
+  }
+  tb.innerHTML = list.map(u=>{
+    const name = (u.full_name || u.email || '—').trim();
+    return `<tr>
+      <td style="font-weight:600">${esc(name)}</td>
+      <td class="muted">${esc(u.email||'—')}</td>
+      <td>${roleBadge(u)}</td>
+      <td class="muted">${esc(u.wilaya_name || u.wilaya || '—')}</td>
+      <td>
+        <div class="action-group">
+          <button class="btn-xs btn-success" onclick="unbanUser('${esc(u.id)}')">✅ Unban</button>
+          <button class="btn-xs btn-danger"  onclick="deleteUser('${esc(u.id)}','${esc(name)}')">🗑 Delete</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+/* ══════════════════════════════════════════
+   RENDER — REPORTS
+══════════════════════════════════════════ */
+function renderReports(){
+  const statusFilter = document.getElementById('reportStatusFilter')?.value || '';
+  const list = statusFilter ? allReports.filter(r=>r.status===statusFilter) : allReports;
+  const el   = document.getElementById('reportsList');
+  if(!list.length){
+    el.innerHTML = `<div style="text-align:center;padding:2rem;color:var(--muted);font-size:.875rem">${t('empty_reports')}</div>`;
+    return;
+  }
+  el.innerHTML = list.map(r=>`
+    <div class="report-card ${r.status==='resolved'?'resolved':''}">
+      <div class="report-icon">🚩</div>
+      <div class="report-info">
+        <div class="report-title">${esc(r.target_title||'Unknown')}</div>
+        <div class="report-meta">${t('report_by')}: <strong>${esc(r.reported_by)}</strong> · ${t('report_target')}: <span class="badge badge-${r.target_type==='user'?'seeker':'helper'}">${esc(r.target_type)}</span> · ${fmtDate(r.created_at)}</div>
+        <span class="report-reason">${t('report_reason')}: ${esc(r.reason)}</span>
+        <div class="report-actions">
+          ${r.status==='pending'
+            ? `<button class="btn-xs btn-success" onclick="resolveReport('${esc(r.id)}')">✅ Resolve</button>`
+            : `<span class="badge badge-resolved">✅ Resolved</span>`}
+          <button class="btn-xs btn-info" onclick="viewReportDetail('${esc(r.id)}')">👁 Detail</button>
+          ${r.target_type==='user'
+            ?`<button class="btn-xs btn-danger" onclick="banFromReport('${esc(r.reported_user_id)}','${esc(r.target_title)}')">🚫 Ban</button>`
+            : ''}
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+/* ══════════════════════════════════════════
+   RENDER — CATEGORIES
+══════════════════════════════════════════ */
+function renderCategories(){
+  const grid = document.getElementById('catGrid');
+  const keys = Object.keys(allCategories);
+  document.getElementById('catsCount').textContent = keys.length;
+  if(!keys.length){
+    grid.innerHTML = `<p style="color:var(--muted);font-size:.875rem;padding:.5rem">${t('empty_categories')}</p>`;
+    return;
+  }
+  grid.innerHTML = keys.map(k=>{
+    const c = allCategories[k];
+    const isDefault = !!DEFAULT_CATS[k];
+    return `<div class="cat-item-card">
+      <div class="cat-item-info">
+        <span class="cat-emoji-big">${c.emoji}</span>
+        <div style="min-width:0">
+          <div class="cat-name-text">${esc(c[currentLang]||c.en||k)}</div>
+          <span class="cat-key">${k}</span>
+        </div>
+      </div>
+      ${!isDefault
+        ? `<button class="btn-xs btn-danger" onclick="deleteCategory('${esc(k)}')">🗑</button>`
+        : `<span style="font-size:.65rem;color:var(--muted)">default</span>`}
+    </div>`;
+  }).join('');
+  populateCategorySelect();
+}
+
+function populateCategorySelect(){
+  const sel = document.getElementById('erCategory');
+  if(!sel) return;
+  sel.innerHTML = Object.entries(allCategories).map(([k,c])=>
+    `<option value="${k}">${c.emoji} ${c[currentLang]||c.en||k}</option>`
+  ).join('');
+}
+
+function populateCatFilter(){
+  const sel = document.getElementById('catFilterSelect');
+  if(!sel) return;
+  sel.innerHTML = `<option value="">All Categories</option>` +
+    Object.entries(allCategories).map(([k,c])=>
+      `<option value="${k}">${c.emoji} ${c[currentLang]||c.en||k}</option>`
+    ).join('');
+}
+
+/* ══════════════════════════════════════════
+   FILTERS & SEARCH
+══════════════════════════════════════════ */
+function filteredUsers(){
+  const role       = document.getElementById('roleFilterSelect').value;
+  const statusF    = document.getElementById('statusFilterUsers')?.value || '';
+  const q          = document.getElementById('globalSearch').value.toLowerCase().trim();
+
+  return allUsers.filter(u=>{
+    // Role filter — compare against computed role string
+    if(role && getRoleString(u) !== role) return false;
+    // Status filter
+    if(statusF === 'active'  && u.is_banned)  return false;
+    if(statusF === 'banned'  && !u.is_banned) return false;
+    // Text search
+    if(q){
+      const haystack = (u.full_name||'') + ' ' + (u.email||'') + ' ' + (u.wilaya_name||u.wilaya||'');
+      if(!haystack.toLowerCase().includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function filteredRequests(){
+  const status = document.getElementById('statusFilterSelect').value;
+  const cat    = document.getElementById('catFilterSelect')?.value || '';
+  const q      = document.getElementById('globalSearch').value.toLowerCase().trim();
+
+  return allRequests.filter(r=>{
+    if(status && r.status !== status) return false;
+    if(cat    && r.category !== cat)  return false;
+    if(q){
+      const hay = (r.title||'') + ' ' + (r.description||'') + ' ' + (r.wilaya||'');
+      if(!hay.toLowerCase().includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function applyUserFilter()   { renderUsers(filteredUsers()) }
+function applyRequestFilter(){ renderRequests(filteredRequests()) }
+function handleSearch(){
+  renderUsers(filteredUsers());
+  renderRequests(filteredRequests());
+  renderOffers(filteredOffers());
+}
+
+/* ══════════════════════════════════════════
+   ACTIONS — USERS
+══════════════════════════════════════════ */
+async function banUser(profileId, name) {
+  openConfirm('🚫', t('confirm_ban_title'), t('confirm_ban_desc'), 'btn-confirm-ok', async () => {
+    
+    // 1. Set is_banned = true in profiles
+    const { error } = await db
+      .from('profiles')
+      .update({ is_banned: true })
+      .eq('id', profileId);
+
+    if (error) { showToast('Error: ' + error.message, 'error'); return; }
+
+    // 2. Get the auth_user_id so we can also check via realtime on their pages
+    const banned = allUsers.find(u => u.id === profileId);
+    
+    // 3. Update local state
+    allUsers = allUsers.map(u =>
+      u.id === profileId ? { ...u, is_banned: true } : u
+    );
+    renderUsers(filteredUsers());
+    renderBanned(allUsers.filter(u => u.is_banned));
+    updateStats();
+    updateNavBadges();
+    showToast('🚫 ' + name + ' ' + t('toast_ban'), 'warning');
+  });
+}
+
+async function unbanUser(profileId){
+  const { error } = await db.from('profiles').update({is_banned:false}).eq('id', profileId);
+  if(error){ showToast('Error: '+error.message, 'error'); return; }
+  allUsers = allUsers.map(u => u.id===profileId ? {...u, is_banned:false} : u);
+  renderUsers(filteredUsers());
+  renderBanned(allUsers.filter(u=>u.is_banned));
+  updateStats(); updateNavBadges();
+  showToast('✅ '+t('toast_unban'), 'success');
+}
+
+async function deleteUser(profileId, name){
+  openConfirm('🗑️', t('confirm_delete_user_title'), t('confirm_delete_user_desc'), 'btn-confirm-ok', async()=>{
+    const { error } = await db.from('profiles').delete().eq('id', profileId);
+    if(error){ showToast('Error: '+error.message, 'error'); return; }
+    allUsers = allUsers.filter(u => u.id !== profileId);
+    renderUsers(filteredUsers());
+    renderBanned(allUsers.filter(u=>u.is_banned));
+    updateStats(); updateNavBadges();
+    showToast('🗑 '+t('toast_user_deleted'), 'warning');
+  });
+}
+
+function viewUser(profileId){
+  const u = allUsers.find(x=>x.id===profileId);
+  if(!u) return;
+  const name = (u.full_name || u.email || '—').trim();
+  const userRequests = allRequests.filter(r => r.seeker_id === u.auth_user_id);
+
+  document.getElementById('userDetailBody').innerHTML = `
+    <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem">
+      <div style="width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--green),#06B6D4);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:1.3rem;flex-shrink:0;overflow:hidden">
+        ${u.avatar_url
+          ? `<img src="${esc(u.avatar_url)}" style="width:100%;height:100%;object-fit:cover;border-radius:12px">`
+          : name.charAt(0).toUpperCase()}
+      </div>
+      <div>
+        <div style="font-size:1.1rem;font-weight:800">${esc(name)}</div>
+        <div style="display:flex;gap:.5rem;margin-top:.3rem;flex-wrap:wrap">
+          ${roleBadge(u)}
+          ${u.is_banned
+            ? `<span class="badge badge-banned">Banned</span>`
+            : `<span class="badge badge-active">Active</span>`}
+          ${u.is_verified ? `<span class="badge badge-resolved">✓ Verified</span>` : ''}
+        </div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;background:var(--surface);border-radius:var(--radius-sm);padding:1rem;margin-bottom:1rem">
+      <div>
+        <div style="font-size:.7rem;color:var(--muted);font-weight:700;text-transform:uppercase;margin-bottom:3px">${t('user_info_email')}</div>
+        <div style="font-size:.88rem;word-break:break-all">${esc(u.email||'—')}</div>
+      </div>
+      <div>
+        <div style="font-size:.7rem;color:var(--muted);font-weight:700;text-transform:uppercase;margin-bottom:3px">${t('user_info_wilaya')}</div>
+        <div style="font-size:.88rem">${esc(u.wilaya_name || u.wilaya || '—')}</div>
+      </div>
+      <div>
+        <div style="font-size:.7rem;color:var(--muted);font-weight:700;text-transform:uppercase;margin-bottom:3px">${t('user_info_joined')}</div>
+        <div style="font-size:.88rem">${fmtDate(u.created_at)}</div>
+      </div>
+      <div>
+        <div style="font-size:.7rem;color:var(--muted);font-weight:700;text-transform:uppercase;margin-bottom:3px">${t('user_info_requests')}</div>
+        <div style="font-size:.88rem;font-weight:700">${userRequests.length}</div>
+      </div>
+      ${u.rating ? `
+      <div>
+        <div style="font-size:.7rem;color:var(--muted);font-weight:700;text-transform:uppercase;margin-bottom:3px">Rating</div>
+        <div style="font-size:.88rem">⭐ ${parseFloat(u.rating).toFixed(1)} (${u.rating_count||0})</div>
+      </div>` : ''}
+      <div>
+        <div style="font-size:.7rem;color:var(--muted);font-weight:700;text-transform:uppercase;margin-bottom:3px">Auth UID</div>
+        <div style="font-size:.66rem;font-family:monospace;word-break:break-all;color:var(--muted)">${esc(u.auth_user_id||'—')}</div>
+      </div>
+    </div>
+    ${userRequests.length ? `
+    <div style="font-size:.82rem;font-weight:700;margin-bottom:.6rem;color:var(--muted)">${t('user_info_requests')} (${userRequests.length})</div>
+    <div style="max-height:180px;overflow-y:auto">
+      ${userRequests.map(r=>`
+        <div style="padding:.5rem .75rem;background:var(--surface);border:1px solid var(--border);border-radius:8px;margin-bottom:.4rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem">
+          <div style="font-size:.82rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.title||'—')}</div>
+          <span class="badge badge-${r.status==='open'?'open':'closed'}">${r.status}</span>
+        </div>`).join('')}
+    </div>` : ''}
+  `;
+  openModal('userDetailModal');
+}
+
+function openChangeRole(profileId, name, currentRoleStr){
+  document.getElementById('crUserId').value   = profileId;
+  document.getElementById('crUserName').textContent = name + ' · ' + currentRoleStr;
+  // Default to seeker if current is 'both' or unknown
+  document.getElementById('crRole').value =
+    currentRoleStr === 'helper' ? 'helper' : 'seeker';
+  openModal('changeRoleModal');
+}
+
+async function saveRoleChange(){
+  const profileId = document.getElementById('crUserId').value;
+  const newRole   = document.getElementById('crRole').value; // 'seeker' or 'helper'
+
+  // FIX: update both 'role' column AND 'user_types' array for schema consistency
+  const updates = {
+    role: newRole,
+    user_types: [newRole],
+  };
+
+  const { error } = await db.from('profiles').update(updates).eq('id', profileId);
+  if(error){ showToast('Error: '+error.message, 'error'); return; }
+
+  allUsers = allUsers.map(u =>
+    u.id===profileId ? {...u, role:newRole, user_types:[newRole]} : u
+  );
+  renderUsers(filteredUsers());
+  closeModal('changeRoleModal');
+  showToast('✅ '+t('toast_role_changed')+' "'+newRole+'"', 'success');
+}
+
+/* ══════════════════════════════════════════
+   ACTIONS — REQUESTS
+══════════════════════════════════════════ */
+function openEditRequest(id){
+  const r = allRequests.find(x=>x.id===id);
+  if(!r) return;
+  document.getElementById('erId').value      = r.id;
+  document.getElementById('erTitle').value   = r.title || '';
+  document.getElementById('erDesc').value    = r.description || '';
+  document.getElementById('erUrgency').value = r.urgency || 1;
+  document.getElementById('erWilaya').value  = r.wilaya || '';
+  document.getElementById('erStatus').value  = r.status || 'open';
+  populateCategorySelect();
+  document.getElementById('erCategory').value = r.category || 'other';
+  openModal('editRequestModal');
+}
+
+async function saveRequestEdit(){
+  const id = document.getElementById('erId').value;
+  const updates = {
+    title:       document.getElementById('erTitle').value.trim(),
+    description: document.getElementById('erDesc').value.trim(),
+    urgency:     parseInt(document.getElementById('erUrgency').value)||1,
+    wilaya:      document.getElementById('erWilaya').value.trim(),
+    status:      document.getElementById('erStatus').value,
+    category:    document.getElementById('erCategory').value,
+  };
+  if(!updates.title){ showToast('Title is required', 'error'); return; }
+  const { error } = await db.from('help_requests').update(updates).eq('id', id);
+  if(error){ showToast('Error: '+error.message, 'error'); return; }
+  allRequests = allRequests.map(r => r.id===id ? {...r, ...updates} : r);
+  renderRequests(filteredRequests());
+  renderRecentActivity(allRequests.slice(0,7));
+  closeModal('editRequestModal');
+  showToast('✅ '+t('toast_req_updated'), 'success');
+}
+
+async function deleteRequest(id, title){
+  openConfirm('🗑️', t('confirm_delete_req_title'), t('confirm_delete_req_desc'), 'btn-confirm-ok', async()=>{
+    const { error } = await db.from('help_requests').delete().eq('id', id);
+    if(error){ showToast('Error: '+error.message, 'error'); return; }
+    allRequests = allRequests.filter(r=>r.id!==id);
+    renderRequests(filteredRequests());
+    renderRecentActivity(allRequests.slice(0,7));
+    updateStats(); updateNavBadges();
+    showToast('🗑 '+t('toast_req_deleted'), 'warning');
+  });
+}
+
+/* ══════════════════════════════════════════
+   ACTIONS — CATEGORIES
+══════════════════════════════════════════ */
+function saveNewCategory(){
+  const key   = document.getElementById('newCatKey').value.trim().toLowerCase().replace(/\s+/g,'_');
+  const emoji = document.getElementById('newCatEmoji').value.trim() || '📦';
+  const ar    = document.getElementById('newCatAr').value.trim();
+  const fr    = document.getElementById('newCatFr').value.trim();
+  const en    = document.getElementById('newCatEn').value.trim();
+
+  if(!key || !en){ showToast('Key and English name are required', 'error'); return; }
+  if(allCategories[key]){ showToast('Category key already exists', 'error'); return; }
+
+  allCategories[key] = {emoji, ar:ar||en, fr:fr||en, en};
+  saveCustomCats();
+  renderCategories(); populateCatFilter(); updateNavBadges();
+  closeModal('addCatModal');
+  ['newCatKey','newCatEmoji','newCatAr','newCatFr','newCatEn'].forEach(id=>{
+    document.getElementById(id).value = '';
+  });
+  showToast('✅ '+t('toast_cat_added'), 'success');
+}
+
+function deleteCategory(key){
+  if(DEFAULT_CATS[key]){ showToast('Cannot delete default categories', 'warning'); return; }
+  openConfirm('🗑️', t('confirm_delete_cat_title'), t('confirm_delete_cat_desc'), 'btn-confirm-ok', ()=>{
+    delete allCategories[key];
+    saveCustomCats();
+    renderCategories(); populateCatFilter(); updateNavBadges();
+    showToast('🗑 '+t('toast_cat_deleted'), 'warning');
+  });
+}
+
+/* ══════════════════════════════════════════
+   ACTIONS — REPORTS
+══════════════════════════════════════════ */
+async function resolveReport(id) {
+  const { error } = await db
+    .from('reports')
+    .update({ status: 'resolved' })
+    .eq('id', id);
+
+  if (error) { showToast('Error: ' + error.message, 'error'); return; }
+  allReports = allReports.map(r => r.id === id ? { ...r, status: 'resolved' } : r);
+  renderReports(); updateNavBadges(); updateStats();
+  showToast('✅ ' + t('toast_report_resolved'), 'success');
+}
+
+function viewReportDetail(id){
+  const r = allReports.find(x=>x.id===id);
+  if(!r) return;
+  document.getElementById('reportDetailBody').innerHTML = `
+    <div style="display:grid;gap:.75rem">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;background:var(--surface);border-radius:var(--radius-sm);padding:1rem">
+        <div><div style="font-size:.7rem;color:var(--muted);font-weight:700;text-transform:uppercase;margin-bottom:3px">ID</div><div style="font-size:.8rem;font-family:monospace">${esc(r.id)}</div></div>
+        <div><div style="font-size:.7rem;color:var(--muted);font-weight:700;text-transform:uppercase;margin-bottom:3px">Status</div><span class="badge badge-${r.status==='resolved'?'resolved':'report'}">${r.status}</span></div>
+        <div><div style="font-size:.7rem;color:var(--muted);font-weight:700;text-transform:uppercase;margin-bottom:3px">${t('report_target')}</div><div style="font-size:.88rem">${esc(r.target_title)} <span class="badge badge-seeker">${r.target_type}</span></div></div>
+        <div><div style="font-size:.7rem;color:var(--muted);font-weight:700;text-transform:uppercase;margin-bottom:3px">${t('report_by')}</div><div style="font-size:.88rem">${esc(r.reported_by)}</div></div>
+        <div><div style="font-size:.7rem;color:var(--muted);font-weight:700;text-transform:uppercase;margin-bottom:3px">Date</div><div style="font-size:.88rem">${fmtDate(r.created_at)}</div></div>
+      </div>
+      <div>
+        <div style="font-size:.7rem;color:var(--muted);font-weight:700;text-transform:uppercase;margin-bottom:.4rem">${t('report_reason')}</div>
+        <div style="background:var(--red-light);border:1px solid rgba(239,68,68,.2);border-radius:8px;padding:.8rem;font-size:.875rem;color:var(--red-dark)">${esc(r.reason)}</div>
+      </div>
+    </div>
+  `;
+  const resolveBtn = document.getElementById('reportResolveBtn');
+  if(r.status === 'resolved'){
+    resolveBtn.disabled = true;
+    resolveBtn.textContent = '✅ Already Resolved';
+  } else {
+    resolveBtn.disabled = false;
+    resolveBtn.textContent = '✅ Mark Resolved';
+    resolveBtn.onclick = ()=>{ resolveReport(r.id); closeModal('reportDetailModal'); };
+  }
+  openModal('reportDetailModal');
+}
+
+function banFromReport(targetId, targetName) {
+  const r = allReports.find(x => x.reported_user_id === targetId || x.id === targetId);
+  const profileId = r?.target_profile_id;
+  if (!profileId) { showToast('User not found', 'warning'); return; }
+  banUser(profileId, targetName);
+}
+
+/* ══════════════════════════════════════════
+   LOAD OFFERS
+══════════════════════════════════════════ */
+async function loadOffers(){
+  const [r1, r2] = await Promise.all([
+    db.from('help_offers').select('id,helper_id,title,description,location,wilaya,category,offer_type,is_free,price,created_at').order('created_at',{ascending:false}),
+    db.from('help_request_offers').select('id,helper_id,post_id,message,is_free,price,status,created_at').order('created_at',{ascending:false})
+  ]);
+  const ho = (r1.data||[]).map(o=>({...o, _table:'help_offers', _title:o.title||'Help Offer', _status:o.status||'active'}));
+  const ro = (r2.data||[]).map(o=>({...o, _table:'help_request_offers', _title:(o.message||'').slice(0,60)||'Offer to Request', _status:o.status||'pending'}));
+  allOffers = [...ho, ...ro].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+  const hids = [...new Set(allOffers.map(o=>o.helper_id).filter(Boolean))];
+  if(hids.length){
+    const {data:helpers} = await db.from('profiles').select('auth_user_id,full_name,email').in('auth_user_id',hids);
+    const hm = {};
+    (helpers||[]).forEach(h=>{ hm[h.auth_user_id] = (h.full_name||h.email||'').trim(); });
+    allOffers = allOffers.map(o=>({...o, _helperName: hm[o.helper_id]||'—'}));
+  }
+  renderOffers(allOffers);
+  const n = allOffers.length;
+  document.getElementById('nbOffers').textContent = n;
+  document.getElementById('offersCount').textContent = n;
+  document.getElementById('bsOffers').textContent = n;
+  document.getElementById('st-offers').textContent = n;
+}
+
+/* ══════════════════════════════════════════
+   RENDER — OFFERS
+══════════════════════════════════════════ */
+function renderOffers(list){
+  const tb = document.getElementById('offersTbody');
+  if(!list.length){
+    tb.innerHTML = `<tr class="empty-state"><td colspan="7">${t('empty_offers')}</td></tr>`;
+    return;
+  }
+  tb.innerHTML = list.map(o=>{
+    const typeLabel = o._table==='help_offers'
+      ? `<span class="badge badge-helper">Helper Offer</span>`
+      : `<span class="badge badge-seeker">To Request</span>`;
+    const sc = o._status==='accepted'?'open': o._status==='rejected'?'closed':'pending';
+    return `<tr>
+      <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600" title="${esc(o._title)}">${esc(o._title)}</td>
+      <td class="muted" style="font-size:.78rem">${esc(o._helperName||'—')}</td>
+      <td>${typeLabel}</td>
+      <td class="muted">${esc(o.wilaya||'—')}</td>
+      <td class="muted">${fmtDate(o.created_at)}</td>
+      <td><span class="badge badge-${sc}">${esc(o._status||'—')}</span></td>
+      <td>
+        <div class="action-group">
+          <button class="btn-xs btn-info"   onclick="openEditOffer('${esc(o.id)}','${esc(o._table)}')">✏️ Edit</button>
+          <button class="btn-xs btn-danger" onclick="deleteOffer('${esc(o.id)}','${esc(o._table)}','${esc(o._title)}')">🗑 Delete</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+/* ══════════════════════════════════════════
+   FILTER — OFFERS
+══════════════════════════════════════════ */
+function filteredOffers(){
+  const tf  = document.getElementById('offerTypeFilter')?.value||'';
+  const sf  = document.getElementById('offerStatusFilter')?.value||'';
+  const q   = document.getElementById('globalSearch').value.toLowerCase().trim();
+  return allOffers.filter(o=>{
+    if(tf && o._table !== tf) return false;
+    if(sf && o._status !== sf) return false;
+    if(q){
+      const h = (o._title||'')+' '+(o._helperName||'')+' '+(o.wilaya||'');
+      if(!h.toLowerCase().includes(q)) return false;
+    }
+    return true;
+  });
+}
+function applyOfferFilter(){ renderOffers(filteredOffers()); }
+
+/* ══════════════════════════════════════════
+   ACTIONS — OFFERS
+══════════════════════════════════════════ */
+function openEditOffer(id, tableName){
+  const o = allOffers.find(x=>x.id===id && x._table===tableName);
+  if(!o) return;
+  document.getElementById('eoId').value    = o.id;
+  document.getElementById('eoTable').value = o._table;
+  document.getElementById('eoTitle').value = o.title||o.message||'';
+  document.getElementById('eoDesc').value  = o.description||'';
+  document.getElementById('eoWilaya').value = o.wilaya||'';
+  document.getElementById('eoStatus').value = o._status||'pending';
+  openModal('editOfferModal');
+}
+
+async function saveOfferEdit(){
+  const id        = document.getElementById('eoId').value;
+  const tableName = document.getElementById('eoTable').value;
+  const newStatus = document.getElementById('eoStatus').value;
+  const newTitle  = document.getElementById('eoTitle').value.trim();
+  const newDesc   = document.getElementById('eoDesc').value.trim();
+  const newWilaya = document.getElementById('eoWilaya').value.trim();
+  let updates = {};
+  if(tableName === 'help_offers'){
+    updates = { title: newTitle, description: newDesc, wilaya: newWilaya };
+  } else {
+    updates = { message: newTitle, status: newStatus };
+  }
+  const { error } = await db.from(tableName).update(updates).eq('id', id);
+  if(error){ showToast('Error: '+error.message, 'error'); return; }
+  allOffers = allOffers.map(o =>
+    o.id===id && o._table===tableName
+      ? { ...o, ...updates, _status: newStatus, _title: newTitle||o._title }
+      : o
+  );
+  renderOffers(filteredOffers());
+  closeModal('editOfferModal');
+  showToast('✅ '+t('toast_offer_updated'), 'success');
+}
+
+async function deleteOffer(id, tableName, title){
+  openConfirm('🗑️', t('confirm_delete_offer_title'), t('confirm_delete_offer_desc'), 'btn-confirm-ok', async()=>{
+    const { error } = await db.from(tableName).delete().eq('id', id);
+    if(error){ showToast('Error: '+error.message, 'error'); return; }
+    allOffers = allOffers.filter(o => !(o.id===id && o._table===tableName));
+    renderOffers(filteredOffers());
+    const n = allOffers.length;
+    document.getElementById('nbOffers').textContent  = n;
+    document.getElementById('offersCount').textContent = n;
+    document.getElementById('bsOffers').textContent  = n;
+    document.getElementById('st-offers').textContent = n;
+    showToast('🗑 '+t('toast_offer_deleted'), 'warning');
+  });
+}
+
+
+/* ══════════════════════════════════════════
+   BOOTSTRAP
+══════════════════════════════════════════ */
+init();
+</script>
+</body>
+</html>

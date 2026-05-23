@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - Sa3dni DZ</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-500:#4F46E5;--primary-600:#4338CA;--primary-700:#3730A3;
+            --primary-50:#EEF2FF;--primary-100:#E0E7FF;
+            --secondary-500:#06B6D4;--success-500:#10B981;--warning-500:#F59E0B;--alert-500:#EF4444;
+            --gray-50:#F8FAFC;--gray-100:#F1F5F9;--gray-200:#E2E8F0;--gray-300:#CBD5E1;
+            --gray-400:#94A3B8;--gray-500:#64748B;--gray-600:#475569;--gray-700:#334155;
+            --gray-800:#1E293B;--gray-900:#0F172A;
+            --space-1:.25rem;--space-2:.5rem;--space-3:.75rem;--space-4:1rem;--space-5:1.25rem;
+            --space-6:1.5rem;--space-8:2rem;--space-10:2.5rem;--space-12:3rem;
+            --text-xs:.75rem;--text-sm:.875rem;--text-base:1rem;--text-lg:1.125rem;
+            --text-xl:1.25rem;--text-2xl:1.5rem;--text-3xl:1.875rem;
+            --shadow-xl:0 20px 25px -5px rgba(0,0,0,.1),0 10px 10px -5px rgba(0,0,0,.04);
+            --transition-base:300ms cubic-bezier(.4,0,.2,1);
+        }
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'IBM Plex Sans Arabic',sans-serif;background:linear-gradient(135deg,var(--primary-50) 0%,var(--gray-50) 100%);color:var(--gray-700);line-height:1.7;min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased;}
+        body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;background:radial-gradient(circle at 20% 30%,rgba(79,70,229,.08) 0%,transparent 40%),radial-gradient(circle at 80% 70%,rgba(6,182,212,.08) 0%,transparent 40%);z-index:-1;pointer-events:none;}
+
+        header{background:rgba(255,255,255,.8);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--gray-200);padding:var(--space-5) 0;animation:headerSlide .6s cubic-bezier(.16,1,.3,1);}
+        @keyframes headerSlide{from{transform:translateY(-100%);opacity:0;}to{transform:translateY(0);opacity:1;}}
+        .header-inner{max-width:1280px;margin:0 auto;padding:0 var(--space-8);display:flex;justify-content:space-between;align-items:center;}
+        .logo{display:flex;align-items:center;gap:var(--space-3);text-decoration:none;color:var(--gray-900);}
+        .logo-mark{width:48px;height:48px;background:linear-gradient(135deg,var(--primary-500) 0%,var(--primary-600) 100%);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 4px 14px 0 rgba(79,70,229,.39);}
+        .logo-text h1{font-family:'Almarai',sans-serif;font-size:var(--text-xl);font-weight:800;letter-spacing:-.5px;}
+
+        .header-right{display:flex;align-items:center;gap:var(--space-3);}
+
+        .lang-switcher{position:relative;}
+        .lang-btn{display:flex;align-items:center;gap:.5rem;padding:.5rem .875rem;border-radius:8px;border:1.5px solid var(--gray-200);background:white;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:var(--text-sm);font-weight:600;color:var(--gray-700);cursor:pointer;transition:all var(--transition-base);user-select:none;}
+        .lang-btn:hover{border-color:var(--primary-500);color:var(--primary-500);background:#F5F3FF;}
+        .lang-btn .flag{font-size:16px;}
+        .lang-btn .chevron{font-size:10px;transition:transform .2s;display:inline-block;}
+        .lang-switcher.open .chevron{transform:rotate(180deg);}
+        .lang-dropdown{position:absolute;top:calc(100% + 6px);right:0;background:white;border:1.5px solid var(--gray-200);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.1);min-width:140px;overflow:hidden;display:none;z-index:200;}
+        html[dir="ltr"] .lang-dropdown{right:auto;left:0;}
+        .lang-switcher.open .lang-dropdown{display:block;}
+        .lang-option{display:flex;align-items:center;gap:.625rem;padding:.625rem 1rem;cursor:pointer;font-size:var(--text-sm);font-weight:500;color:var(--gray-700);transition:background .15s;}
+        .lang-option:hover{background:var(--gray-100);}
+        .lang-option.active{background:#F5F3FF;color:var(--primary-500);font-weight:700;}
+        .lang-option .flag{font-size:16px;}
+
+        .back-link{display:flex;align-items:center;gap:var(--space-2);color:var(--gray-600);text-decoration:none;font-weight:500;font-size:var(--text-sm);padding:var(--space-2) var(--space-4);border-radius:8px;transition:all var(--transition-base);}
+        .back-link:hover{background:var(--gray-100);color:var(--primary-600);}
+
+        .container{flex:1;display:flex;align-items:center;justify-content:center;padding:var(--space-12) var(--space-6);}
+        .login-card{width:100%;max-width:480px;background:white;border-radius:24px;padding:var(--space-12) var(--space-10);box-shadow:var(--shadow-xl);animation:cardReveal .8s cubic-bezier(.16,1,.3,1) .3s both;}
+        @keyframes cardReveal{from{opacity:0;transform:translateY(30px) scale(.95);}to{opacity:1;transform:translateY(0) scale(1);}}
+
+        .form-header{text-align:center;margin-bottom:var(--space-8);}
+        .welcome-icon{width:80px;height:80px;margin:0 auto var(--space-4);background:linear-gradient(135deg,var(--primary-50) 0%,var(--primary-100) 100%);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:40px;}
+        .form-header h2{font-family:'Almarai',sans-serif;font-size:var(--text-3xl);font-weight:800;color:var(--gray-900);margin-bottom:var(--space-2);letter-spacing:-.5px;}
+        .form-header p{color:var(--gray-600);font-size:var(--text-base);}
+
+        .form-group{margin-bottom:var(--space-6);}
+        label{display:block;font-weight:600;font-size:var(--text-sm);color:var(--gray-700);margin-bottom:var(--space-2);}
+        input{width:100%;padding:var(--space-4);border:1.5px solid var(--gray-200);border-radius:10px;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:var(--text-base);color:var(--gray-700);transition:all var(--transition-base);background:white;}
+        input:focus{outline:none;border-color:var(--primary-500);box-shadow:0 0 0 3px rgba(79,70,229,.1);}
+        input:hover{border-color:var(--gray-300);}
+
+        .form-options{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-6);}
+        .remember-me{display:flex;align-items:center;gap:var(--space-2);}
+        .remember-me input[type="checkbox"]{width:20px;height:20px;cursor:pointer;accent-color:var(--primary-500);}
+        .remember-me label{margin-bottom:0;cursor:pointer;font-weight:400;font-size:var(--text-sm);}
+        .forgot-password{color:var(--primary-600);text-decoration:none;font-size:var(--text-sm);font-weight:600;}
+        .forgot-password:hover{text-decoration:underline;}
+
+        .btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);padding:var(--space-4) var(--space-8);border-radius:10px;font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:600;font-size:var(--text-base);text-decoration:none;border:none;cursor:pointer;transition:all var(--transition-base);width:100%;}
+        .btn-primary{background:linear-gradient(135deg,var(--primary-500) 0%,var(--primary-600) 100%);color:white;box-shadow:0 4px 14px 0 rgba(79,70,229,.39);}
+        .btn-primary:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 20px 0 rgba(79,70,229,.5);}
+        .btn-primary:active:not(:disabled){transform:translateY(0);}
+        .btn-primary:disabled{opacity:.7;cursor:not-allowed;}
+
+        .btn-spinner{width:18px;height:18px;border:2px solid rgba(255,255,255,.4);border-top-color:white;border-radius:50%;animation:spin .7s linear infinite;display:none;}
+        .btn-primary.loading .btn-spinner{display:block;}
+        .btn-primary.loading .btn-label{opacity:.7;}
+        @keyframes spin{to{transform:rotate(360deg);}}
+
+        .divider{display:flex;align-items:center;gap:var(--space-4);margin:var(--space-6) 0;color:var(--gray-400);font-size:var(--text-sm);}
+        .divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--gray-200);}
+
+        .social-buttons{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3);}
+        .btn-social{padding:var(--space-3) var(--space-4);border:1.5px solid var(--gray-200);background:white;color:var(--gray-700);display:flex;align-items:center;justify-content:center;gap:var(--space-2);border-radius:10px;font-weight:500;font-size:var(--text-sm);cursor:pointer;transition:all var(--transition-base);font-family:'IBM Plex Sans Arabic',sans-serif;}
+        .btn-social:hover{background:var(--gray-50);border-color:var(--gray-300);}
+
+        .form-footer{margin-top:var(--space-6);text-align:center;font-size:var(--text-sm);color:var(--gray-600);}
+        .form-footer a{color:var(--primary-600);text-decoration:none;font-weight:600;}
+        .form-footer a:hover{text-decoration:underline;}
+
+        .error-message{background:rgba(239,68,68,.1);border:1px solid var(--alert-500);color:var(--alert-500);padding:var(--space-3) var(--space-4);border-radius:8px;font-size:var(--text-sm);margin-bottom:var(--space-4);display:none;}
+        .error-message.show{display:block;animation:shake .5s;}
+        @keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-10px);}75%{transform:translateX(10px);}}
+        .success-message{background:rgba(16,185,129,.1);border:1px solid var(--success-500);color:var(--success-500);padding:var(--space-3) var(--space-4);border-radius:8px;font-size:var(--text-sm);margin-bottom:var(--space-4);display:none;}
+        .success-message.show{display:block;}
+
+        html[dir="ltr"] body{font-family:system-ui,sans-serif;}
+        html[dir="ltr"] .logo-text h1,html[dir="ltr"] .form-header h2{font-family:system-ui,sans-serif;}
+        html[dir="ltr"] input,html[dir="ltr"] .btn,html[dir="ltr"] .btn-social{font-family:system-ui,sans-serif;}
+
+        @media(max-width:640px){
+            .login-card{padding:var(--space-8) var(--space-6);}
+            .social-buttons{grid-template-columns:1fr;}
+            .header-inner{padding:0 var(--space-4);}
+            .form-options{flex-direction:column;gap:var(--space-3);align-items:flex-start;}
+        }
+    </style>
+
+    <script>
+        (function() {
+            const l = localStorage.getItem('sa3dni_lang') || 'ar';
+            document.documentElement.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
+            document.documentElement.setAttribute('lang', l);
+        })();
+    </script>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <a href="index.html" class="logo">
+                <div class="logo-mark">🤝</div>
+                <div class="logo-text"><h1>Sa3dni DZ</h1></div>
+            </a>
+
+            <div class="header-right">
+                <div class="lang-switcher" id="langSwitcher">
+                    <button class="lang-btn" id="langBtn">
+                        <span class="flag" id="currentFlag">🇩🇿</span>
+                        <span id="currentLangLabel">عربي</span>
+                        <span class="chevron">▼</span>
+                    </button>
+                    <div class="lang-dropdown" id="langDropdown">
+                        <div class="lang-option active" id="opt-ar"><span class="flag">🇩🇿</span> عربي</div>
+                        <div class="lang-option" id="opt-fr"><span class="flag">🇫🇷</span> Français</div>
+                        <div class="lang-option" id="opt-en"><span class="flag">🇬🇧</span> English</div>
+                    </div>
+                </div>
+
+                <a href="index.html" class="back-link">
+                    <span id="backArrow">←</span>
+                    <span data-i18n="back">العودة للرئيسية</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="login-card">
+            <div class="form-header">
+                <div class="welcome-icon">👋</div>
+                <h2 data-i18n="welcome">مرحباً بعودتك</h2>
+                <p data-i18n="subtitle">سجل دخولك للوصول إلى حسابك</p>
+            </div>
+
+            <div id="errorMessage" class="error-message"></div>
+            <div id="successMessage" class="success-message"></div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email" data-i18n="emailLabel">البريد الإلكتروني</label>
+                    <input type="email" id="email" name="email" data-i18n-placeholder="emailPh" placeholder="ahmed@example.com" required autocomplete="email">
+                </div>
+
+                <div class="form-group">
+                    <label for="password" data-i18n="passwordLabel">كلمة المرور</label>
+                    <input type="password" id="password" name="password" placeholder="••••••••" required autocomplete="current-password">
+                </div>
+
+                <div class="form-options">
+                    <div class="remember-me">
+                        <input type="checkbox" id="remember" name="remember">
+                        <label for="remember" data-i18n="rememberMe">تذكرني</label>
+                    </div>
+                    <a href="#" class="forgot-password" data-i18n="forgotPassword">نسيت كلمة المرور؟</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="submitBtn">
+                    <div class="btn-spinner"></div>
+                    <span class="btn-label" data-i18n="loginBtn">تسجيل الدخول</span>
+                </button>
+
+                <div class="divider"><span data-i18n="or">أو</span></div>
+
+                <div class="social-buttons">
+                    <button type="button" class="btn-social" id="fbBtn">
+                        <span>📘</span><span>Facebook</span>
+                    </button>
+                    <button type="button" class="btn-social" id="googleBtn">
+                        <span>🔍</span><span>Google</span>
+                    </button>
+                </div>
+
+                <div class="form-footer">
+                    <span data-i18n="noAccount">ليس لديك حساب؟</span> <a href="signup.html" data-i18n="signupLink">سجل الآن</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+    /* ══════════════════════════════════════
+       SUPABASE INIT
+    ══════════════════════════════════════ */
+    const SUPABASE_URL = 'https://luxfkqjlslktxclbogrc.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_92DtTiyqFGWf4rH2I8Jpow_5fXNvv52';
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    /* ══════════════════════════════════════
+       TRANSLATIONS
+    ══════════════════════════════════════ */
+    const translations = {
+        ar: {
+            dir:'rtl', lang:'ar', flag:'🇩🇿', label:'عربي',
+            pageTitle:'تسجيل الدخول - Sa3dni DZ',
+            back:'العودة للرئيسية',
+            welcome:'مرحباً بعودتك',
+            subtitle:'سجل دخولك للوصول إلى حسابك',
+            emailLabel:'البريد الإلكتروني',
+            emailPh:'ahmed@example.com',
+            passwordLabel:'كلمة المرور',
+            rememberMe:'تذكرني',
+            forgotPassword:'نسيت كلمة المرور؟',
+            loginBtn:'تسجيل الدخول',
+            or:'أو',
+            noAccount:'ليس لديك حساب؟',
+            signupLink:'سجل الآن',
+            errorEmpty:'يرجى ملء جميع الحقول',
+            errorInvalid:'البريد الإلكتروني أو كلمة المرور غير صحيحة',
+            errorProfile:'تعذّر تحميل بيانات الحساب، يرجى المحاولة مجدداً',
+            errorNoProfile:'لم يتم العثور على ملف المستخدم. يرجى التواصل مع الدعم.',
+            successLogin:'تم تسجيل الدخول! جاري التحويل...',
+            socialLoading:'جاري تسجيل الدخول عبر',
+            unbannedNotice:'✅ تم رفع الحظر عن حسابك، يمكنك تسجيل الدخول الآن'
+        },
+        fr: {
+            dir:'ltr', lang:'fr', flag:'🇫🇷', label:'Français',
+            pageTitle:'Connexion - Sa3dni DZ',
+            back:'Retour à l\'accueil',
+            welcome:'Bon retour parmi nous',
+            subtitle:'Connectez-vous pour accéder à votre compte',
+            emailLabel:'Adresse e-mail',
+            emailPh:'ahmed@exemple.com',
+            passwordLabel:'Mot de passe',
+            rememberMe:'Se souvenir de moi',
+            forgotPassword:'Mot de passe oublié ?',
+            loginBtn:'Se connecter',
+            or:'ou',
+            noAccount:'Pas encore de compte ?',
+            signupLink:'Inscrivez-vous',
+            errorEmpty:'Veuillez remplir tous les champs',
+            errorInvalid:'Email ou mot de passe incorrect',
+            errorProfile:'Impossible de charger le profil, veuillez réessayer',
+            errorNoProfile:'Profil introuvable. Veuillez contacter le support.',
+            successLogin:'Connexion réussie ! Redirection en cours...',
+            socialLoading:'Connexion via',
+            unbannedNotice:'✅ Votre compte a été débanni, vous pouvez vous connecter'
+        },
+        en: {
+            dir:'ltr', lang:'en', flag:'🇬🇧', label:'English',
+            pageTitle:'Log In - Sa3dni DZ',
+            back:'Back to Home',
+            welcome:'Welcome back',
+            subtitle:'Log in to access your account',
+            emailLabel:'Email Address',
+            emailPh:'ahmed@example.com',
+            passwordLabel:'Password',
+            rememberMe:'Remember me',
+            forgotPassword:'Forgot password?',
+            loginBtn:'Log In',
+            or:'or',
+            noAccount:'Don\'t have an account?',
+            signupLink:'Sign up',
+            errorEmpty:'Please fill in all fields',
+            errorInvalid:'Invalid email or password',
+            errorProfile:'Could not load your profile, please try again',
+            errorNoProfile:'Profile not found. Please contact support.',
+            successLogin:'Logged in! Redirecting...',
+            socialLoading:'Logging in with',
+            unbannedNotice:'✅ Your ban has been lifted. You can now log in.'
+        }
+    };
+
+    /* ══════════════════════════════════════
+       HELPERS
+    ══════════════════════════════════════ */
+    function getCurrentLang() {
+        return localStorage.getItem('sa3dni_lang') || 'ar';
+    }
+
+    function t(key) {
+        return (translations[getCurrentLang()] || translations.ar)[key] || '';
+    }
+
+    function showError(msg) {
+        const el = document.getElementById('errorMessage');
+        el.textContent = msg;
+        el.classList.add('show');
+        document.getElementById('successMessage').classList.remove('show');
+    }
+
+    function showSuccess(msg) {
+        const el = document.getElementById('successMessage');
+        el.textContent = msg;
+        el.classList.add('show');
+        document.getElementById('errorMessage').classList.remove('show');
+    }
+
+    function setLoading(on) {
+        const btn = document.getElementById('submitBtn');
+        btn.classList.toggle('loading', on);
+        btn.disabled = on;
+    }
+
+    /* ══════════════════════════════════════
+       LANGUAGE ENGINE
+    ══════════════════════════════════════ */
+    function setLang(lang) {
+        localStorage.setItem('sa3dni_lang', lang);
+        const tr = translations[lang];
+
+        document.documentElement.setAttribute('dir', tr.dir);
+        document.documentElement.setAttribute('lang', tr.lang);
+        document.title = tr.pageTitle;
+
+        document.getElementById('currentFlag').textContent = tr.flag;
+        document.getElementById('currentLangLabel').textContent = tr.label;
+        document.getElementById('backArrow').textContent = tr.dir === 'rtl' ? '←' : '→';
+
+        ['ar','fr','en'].forEach(l => {
+            document.getElementById('opt-' + l).classList.toggle('active', l === lang);
+        });
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if (tr[key] !== undefined) el.textContent = tr[key];
+        });
+
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+            const key = el.getAttribute('data-i18n-placeholder');
+            if (tr[key] !== undefined) el.placeholder = tr[key];
+        });
+
+        document.getElementById('errorMessage').classList.remove('show');
+        document.getElementById('successMessage').classList.remove('show');
+        document.getElementById('langSwitcher').classList.remove('open');
+    }
+
+    function toggleLangMenu() {
+        document.getElementById('langSwitcher').classList.toggle('open');
+    }
+
+    /* ══════════════════════════════════════
+       ROLE REDIRECT
+    ══════════════════════════════════════ */
+    function redirectByRole(profile) {
+        // Admin always goes to admin panel
+        if (profile.role === 'admin') {
+            window.location.href = 'admin.html';
+            return;
+        }
+        // Otherwise use user_types array
+        const types    = Array.isArray(profile.user_types) ? profile.user_types : [];
+        const isHelper = types.includes('helper');
+        const isSeeker = types.includes('seeker');
+
+        if (isHelper && isSeeker) {
+            window.location.href = 'dashboard.html';
+        } else if (isHelper) {
+            window.location.href = 'helper-home.html';
+        } else if (isSeeker) {
+            window.location.href = 'seeker-home.html';
+        } else {
+            window.location.href = 'dashboard.html';
+        }
+    }
+
+    /* ══════════════════════════════════════
+       LOGIN HANDLER
+    ══════════════════════════════════════ */
+    async function handleLogin(e) {
+        e.preventDefault();
+
+        const email    = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+
+        if (!email || !password) {
+            showError(t('errorEmpty'));
+            return;
+        }
+
+        setLoading(true);
+        document.getElementById('errorMessage').classList.remove('show');
+
+        // 1. Sign in
+        const { data, error } = await db.auth.signInWithPassword({ email, password });
+        if (error) {
+            setLoading(false);
+            showError(t('errorInvalid'));
+            return;
+        }
+
+        // 2. Fetch profile
+        const { data: profile, error: pe } = await db
+            .from('profiles')
+            .select('id, role, is_banned, auth_user_id, user_types')
+            .eq('auth_user_id', data.user.id)
+            .maybeSingle();
+
+        if (pe || !profile) {
+            setLoading(false);
+            showError(t('errorNoProfile'));
+            return;
+        }
+
+        // 3. Banned check — sign out and redirect to banned page
+        if (profile.is_banned) {
+            localStorage.setItem('sa3dni_banned_id', profile.auth_user_id);
+            await db.auth.signOut();
+            window.location.href = 'banned.html';
+            return;
+        }
+
+        // 4. Not banned — clear any stale ban data
+        localStorage.removeItem('sa3dni_banned_id');
+
+        // 5. Show success then redirect
+        showSuccess(t('successLogin'));
+        setTimeout(() => redirectByRole(profile), 800);
+    }
+
+    function socialLogin(provider) {
+        showSuccess(`${t('socialLoading')} ${provider}...`);
+    }
+
+    /* ══════════════════════════════════════
+       INIT
+    ══════════════════════════════════════ */
+    document.addEventListener('DOMContentLoaded', function() {
+        setLang(getCurrentLang());
+
+        // Show unbanned notice if redirected from banned.html
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('unbanned') === '1') {
+            showSuccess(t('unbannedNotice'));
+            history.replaceState({}, '', window.location.pathname);
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', handleLogin);
+        document.getElementById('langBtn').addEventListener('click', toggleLangMenu);
+
+        document.getElementById('opt-ar').addEventListener('click', () => setLang('ar'));
+        document.getElementById('opt-fr').addEventListener('click', () => setLang('fr'));
+        document.getElementById('opt-en').addEventListener('click', () => setLang('en'));
+
+        document.getElementById('fbBtn').addEventListener('click', () => socialLogin('Facebook'));
+        document.getElementById('googleBtn').addEventListener('click', () => socialLogin('Google'));
+
+        document.addEventListener('click', function(e) {
+            if (!document.getElementById('langSwitcher').contains(e.target)) {
+                document.getElementById('langSwitcher').classList.remove('open');
+            }
+        });
+    });
+    </script>
+</body>
+</html>

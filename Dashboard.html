@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sa3dni DZ – Dashboard</title>
+<link href="https://fonts.bunny.net/css?family=almarai:300,400,700,800|ibm-plex-sans-arabic:300,400,500,600,700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --amber:#F59E0B;--amber-dark:#D97706;--amber-light:#FEF3C7;--amber-border:#FDE68A;
+  --green:#10B981;--green-dark:#059669;--green-darker:#047857;--green-light:#DCFCE7;--green-border:#BBF7D0;
+  --bg:#F0FDF4;--white:#fff;--text:#1E293B;--muted:#64748B;--text-light:#94A3B8;
+  --border:#E2E8F0;--red:#EF4444;--blue:#3B82F6;
+  --sidebar:250px;
+  --shadow-sm:0 1px 8px rgba(16,185,129,.08);
+  --shadow-md:0 4px 20px rgba(16,185,129,.12);
+  --radius:14px;--radius-sm:8px;--radius-full:9999px;
+}
+body{font-family:'IBM Plex Sans Arabic',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+
+/* ── LOADING ── */
+#auth-loading{position:fixed;inset:0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;gap:1rem}
+.spinner{width:38px;height:38px;border-radius:50%;border:3px solid var(--border);border-top-color:var(--green);animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#auth-loading p{color:var(--muted);font-size:.88rem}
+
+/* ── TOP NAVBAR ── */
+.topnav{
+  height:62px;background:var(--white);border-bottom:1px solid var(--green-border);
+  display:flex;align-items:center;padding:0 1.5rem;gap:1rem;
+  position:sticky;top:0;z-index:100;box-shadow:var(--shadow-sm);
+}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);flex-shrink:0}
+.logo-icon{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--amber),var(--amber-dark));display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 2px 8px rgba(245,158,11,.3)}
+.logo-text{font-family:'Almarai',sans-serif;font-weight:800;font-size:1.1rem}
+.topnav-spacer{flex:1}
+.topnav-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+.icon-btn{width:40px;height:40px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--white);color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;text-decoration:none;transition:all .2s;position:relative;flex-shrink:0}
+.icon-btn:hover{background:var(--green-light);border-color:var(--green-border);transform:translateY(-1px)}
+.badge-dot{position:absolute;top:-4px;right:-4px;background:var(--red);color:white;border-radius:50%;font-size:10px;padding:2px 5px;font-weight:700;min-width:18px;text-align:center;line-height:14px;border:2px solid var(--white);display:none}
+
+/* Role pill */
+.role-pill-wrap{position:relative}
+.role-pill{display:flex;align-items:center;gap:7px;padding:7px 14px;border:1.5px solid var(--green);border-radius:var(--radius-full);background:var(--white);color:var(--green-dark);cursor:pointer;font-size:13px;font-weight:600;font-family:inherit;transition:all .15s;white-space:nowrap}
+.role-pill:hover{background:var(--green-light)}
+.role-pill .role-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;background:var(--green);animation:pulse 2s infinite}
+.role-pill.seeker-mode{border-color:var(--amber);color:#D97706}
+.role-pill.seeker-mode .role-dot{background:var(--amber)}
+.role-pill.seeker-mode:hover{background:#FFFBEB}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(1.3)}}
+
+/* Dropdowns */
+.dropdown-wrapper{position:relative}
+.dropdown-btn{display:flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--white);color:var(--text);cursor:pointer;font-size:13px;font-weight:500;font-family:inherit;transition:all .15s;white-space:nowrap}
+.dropdown-btn:hover{border-color:var(--green-border);background:var(--green-light)}
+.chevron{width:14px;height:14px;color:var(--muted);transition:transform .2s;flex-shrink:0}
+.dropdown-btn.open .chevron,.role-pill.open .chevron{transform:rotate(180deg)}
+.dropdown-menu{display:none;position:absolute;top:calc(100% + 6px);background:var(--white);border:1px solid var(--border);border-radius:10px;overflow:hidden;min-width:160px;z-index:300;box-shadow:0 4px 20px rgba(0,0,0,.1)}
+[dir="rtl"] .dropdown-menu{right:0}[dir="ltr"] .dropdown-menu{left:0}
+.dropdown-menu.open{display:block;animation:dropIn .15s ease}
+@keyframes dropIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.dropdown-option{display:flex;align-items:center;gap:8px;padding:10px 14px;cursor:pointer;font-size:13px;color:var(--text);transition:background .12s}
+.dropdown-option:hover{background:#F1F5F9}
+.dropdown-option.active{color:var(--green-dark);font-weight:700;background:var(--green-light)}
+#roleDropdown .dropdown-option .role-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+#roleDropdown .dropdown-option:first-child .role-dot{background:var(--amber)}
+#roleDropdown .dropdown-option:last-child .role-dot{background:var(--green)}
+
+.user-avatar{width:40px;height:40px;border-radius:var(--radius-sm);background:linear-gradient(135deg,var(--green),var(--green-dark));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;overflow:hidden;border:2px solid var(--green-border);transition:all .2s;flex-shrink:0}
+.user-avatar:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(16,185,129,.3)}
+.user-avatar img{width:100%;height:100%;object-fit:cover}
+
+/* Notification dropdown */
+.notif-dropdown{display:none;position:absolute;top:calc(100% + 8px);background:var(--white);border:1px solid var(--border);border-radius:var(--radius);min-width:340px;max-height:400px;overflow-y:auto;z-index:300;box-shadow:0 4px 20px rgba(0,0,0,.1)}
+[dir="rtl"] .notif-dropdown{right:0}[dir="ltr"] .notif-dropdown{left:0}
+.notif-dropdown.open{display:block;animation:dropIn .15s ease}
+.notif-header{padding:12px 16px;border-bottom:1px solid #F1F5F9;font-size:13px;font-weight:700;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--white)}
+.notif-mark-all{font-size:11px;color:var(--green);cursor:pointer;font-weight:700;padding:3px 8px;border-radius:6px}
+.notif-mark-all:hover{background:var(--green-light)}
+.notif-item{padding:12px 16px;border-bottom:1px solid #F9FAFB;cursor:pointer;transition:background .15s;display:flex;gap:10px;align-items:flex-start}
+.notif-item.unread{background:#ECFDF5}
+[dir="rtl"] .notif-item.unread{border-right:3px solid var(--green)}[dir="ltr"] .notif-item.unread{border-left:3px solid var(--green)}
+.notif-item:hover{background:#F0FDF4}
+.notif-msg{font-size:12.5px;color:var(--text);font-weight:500;line-height:1.4}
+.notif-time{font-size:11px;color:var(--text-light);margin-top:2px}
+.notif-empty{padding:32px 16px;text-align:center;color:var(--muted);font-size:13px}
+
+/* ── LAYOUT ── */
+.body-area{display:flex;flex:1;min-height:0}
+
+/* ── SIDEBAR ── */
+.sidebar{width:var(--sidebar);flex-shrink:0;background:var(--white);border-inline-end:1px solid var(--green-border);padding:1.5rem 1rem 1rem;height:calc(100vh - 62px);position:sticky;top:62px;overflow-y:auto;box-shadow:var(--shadow-sm)}
+.nav-list{list-style:none;display:flex;flex-direction:column;gap:3px}
+.nav-link{display:flex;align-items:center;gap:12px;padding:.7rem 1rem;border-radius:var(--radius-sm);text-decoration:none;color:var(--muted);font-weight:500;font-size:.9rem;transition:all .15s}
+.nav-link:hover{background:var(--green-light);color:var(--text)}
+.nav-link.active{background:var(--green-light);color:#065F46;font-weight:700}
+.nav-link .nav-icon-wrap{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;background:#F1F5F9;transition:background .15s}
+.nav-link.active .nav-icon-wrap{background:var(--green-light)}
+.nav-link:hover .nav-icon-wrap{background:#E2E8F0}
+.nav-link.nav-link-danger{color:var(--red)}
+.nav-link.nav-link-danger .nav-icon-wrap{background:#FEF2F2}
+.nav-link.nav-link-danger:hover{background:#FEF2F2;color:var(--red)}
+.nav-divider{border-top:1px solid var(--green-border);margin:.75rem 0}
+
+/* ── MAIN ── */
+.main{flex:1;padding:1.75rem;display:flex;flex-direction:column;gap:1.25rem;min-width:0}
+
+/* Welcome banner */
+.welcome-banner{background:linear-gradient(130deg,var(--green-darker) 0%,var(--green-dark) 50%,var(--green) 100%);border-radius:var(--radius);padding:2rem 2.25rem;position:relative;overflow:hidden;box-shadow:0 4px 24px rgba(16,185,129,.25)}
+.welcome-banner::before{content:'';position:absolute;top:-40px;right:-40px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.08)}
+.welcome-banner::after{content:'';position:absolute;bottom:-30px;left:30%;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.06)}
+.role-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:var(--radius-full);font-size:.72rem;font-weight:700;letter-spacing:.4px;text-transform:uppercase;margin-bottom:.5rem}
+.role-badge.seeker{background:rgba(245,158,11,.25);color:#FDE68A}
+.role-badge.helper{background:rgba(255,255,255,.2);color:#fff}
+.banner-title{font-family:'Almarai',sans-serif;font-size:1.7rem;font-weight:800;color:#fff;margin-bottom:.4rem;position:relative}
+.banner-sub{font-size:.9rem;color:rgba(255,255,255,.85);position:relative}
+.banner-actions{display:flex;gap:.75rem;margin-top:1.25rem;flex-wrap:wrap}
+.banner-btn{padding:.55rem 1.35rem;border-radius:var(--radius-sm);font-size:.85rem;font-weight:600;cursor:pointer;font-family:inherit;border:none;transition:all .15s}
+.banner-btn.primary{background:#fff;color:var(--green-dark)}
+.banner-btn.primary:hover{background:#F0FDF4}
+.banner-btn.ghost{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.banner-btn.ghost:hover{background:rgba(255,255,255,.25)}
+
+/* Stats */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.stat-card{background:var(--white);border-radius:var(--radius);padding:1.2rem 1.3rem;border:1px solid var(--border);box-shadow:0 1px 3px rgba(0,0,0,.04);display:flex;align-items:center;gap:1rem;transition:transform .2s}
+.stat-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.stat-icon{width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.stat-icon.blue{background:#EFF6FF}.stat-icon.green{background:#F0FDF4}.stat-icon.amber{background:#FFFBEB}.stat-icon.purple{background:#F5F3FF}
+.stat-label{font-size:.75rem;color:var(--muted);font-weight:500;margin-bottom:3px}
+.stat-value{font-size:1.7rem;font-weight:800;color:#0F172A;line-height:1}
+.stat-trend{font-size:.7rem;color:var(--green);margin-top:4px}
+.stat-value.loading{animation:shimmer 1.5s infinite;background:linear-gradient(90deg,#F1F5F9 25%,#E2E8F0 50%,#F1F5F9 75%);background-size:200% 100%;color:transparent;border-radius:6px;width:50px;height:28px;display:block}
+
+/* Bottom row */
+.bottom-row{display:grid;grid-template-columns:1fr 280px 250px;gap:1rem}
+.card{background:var(--white);border-radius:var(--radius);padding:1.3rem;border:1px solid var(--border);box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.card-title{font-family:'Almarai',sans-serif;font-size:.95rem;font-weight:700;color:#0F172A;margin-bottom:1rem}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+
+.chart-filters{display:flex;gap:5px}
+.cf-btn{padding:4px 10px;border-radius:6px;border:1px solid var(--border);background:var(--bg);font-size:.7rem;font-weight:500;cursor:pointer;font-family:inherit;color:var(--muted);transition:all .12s}
+.cf-btn.active{background:var(--green);border-color:var(--green);color:#fff}
+.chart-wrap{height:160px}
+
+.cat-list{display:flex;flex-direction:column;gap:12px}
+.cat-item{display:flex;align-items:center;gap:9px}
+.cat-emoji{font-size:15px;width:18px;text-align:center;flex-shrink:0}
+.cat-name{font-size:.78rem;font-weight:500;flex:1;color:var(--text)}
+.cat-bar-bg{width:70px;height:5px;background:#F1F5F9;border-radius:var(--radius-full);overflow:hidden}
+.cat-bar{height:100%;border-radius:var(--radius-full);transition:width .6s ease}
+.cat-pct{font-size:.7rem;color:var(--muted);width:26px;text-align:end}
+
+.comm-icon{width:48px;height:48px;border-radius:11px;background:linear-gradient(135deg,var(--green),var(--green-dark));display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.comm-sub{font-size:.78rem;color:var(--muted);margin-top:5px;line-height:1.5}
+.comm-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:1rem}
+.cs{text-align:center}
+.cs-icon{font-size:18px;margin-bottom:3px}
+.cs-lbl{font-size:.64rem;color:var(--muted)}
+.cs-val{font-size:1.15rem;font-weight:800;color:#0F172A;margin:2px 0}
+.cs-trend{font-size:.64rem;color:var(--green)}
+
+/* Recent activity */
+.activity-list{display:flex;flex-direction:column;gap:0}
+.activity-item{display:flex;align-items:flex-start;gap:.75rem;padding:.8rem 0;border-bottom:1px solid #F9FAFB}
+.activity-item:last-child{border-bottom:none}
+.activity-dot{width:8px;height:8px;border-radius:50%;margin-top:5px;flex-shrink:0}
+.activity-dot.green{background:var(--green)}
+.activity-dot.amber{background:var(--amber)}
+.activity-dot.blue{background:var(--blue)}
+.activity-dot.red{background:var(--red)}
+.activity-text{font-size:.8rem;color:var(--text);flex:1;line-height:1.45}
+.activity-time{font-size:.7rem;color:var(--text-light);white-space:nowrap}
+.activity-empty{font-size:.82rem;color:var(--text-light);text-align:center;padding:1.5rem 0}
+
+/* Toast */
+.toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(80px);background:var(--text);color:white;padding:.75rem 1.5rem;border-radius:10px;font-size:.875rem;font-weight:600;z-index:9999;transition:transform .3s ease;pointer-events:none;white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast.success{background:var(--green-dark)}.toast.error{background:#DC2626}.toast.info{background:var(--blue)}
+
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+@media(max-width:1100px){.bottom-row{grid-template-columns:1fr 1fr}.stats-row{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.sidebar{display:none}.stats-row{grid-template-columns:repeat(2,1fr)}.bottom-row{grid-template-columns:1fr}}
+@media(max-width:600px){.stats-row{grid-template-columns:repeat(2,1fr)}.bottom-row{grid-template-columns:1fr}.banner-title{font-size:1.3rem}}
+</style>
+</head>
+<body>
+
+<div id="auth-loading">
+  <div class="spinner"></div>
+  <p id="auth-msg">Checking session…</p>
+</div>
+
+<!-- TOP NAVBAR -->
+<nav class="topnav">
+  <a href="dashboard.html" class="logo">
+    <div class="logo-icon">🤝</div>
+    <span class="logo-text">Sa3dni DZ</span>
+  </a>
+  <div class="topnav-spacer"></div>
+  <div class="topnav-right">
+
+    <!-- Notifications -->
+    <div class="dropdown-wrapper" id="notifWrapper">
+      <div class="icon-btn" id="notifBell" onclick="toggleNotifDropdown()" title="Notifications">
+        🔔
+        <span class="badge-dot" id="notifBadge">0</span>
+      </div>
+      <div class="notif-dropdown" id="notifDropdown">
+        <div class="notif-header">
+          <span>🔔 <span id="notifTitle">الإشعارات</span></span>
+          <span class="notif-mark-all" onclick="markAllRead()" id="markAllBtn">تعليم الكل</span>
+        </div>
+        <div id="notifList"><div class="notif-empty" id="noNotifsMsg">لا إشعارات</div></div>
+      </div>
+    </div>
+
+    <!-- Role pill -->
+    <div class="dropdown-wrapper role-pill-wrap">
+      <button class="role-pill" id="roleBtn" onclick="toggleDropdown('role')">
+        <span class="role-dot" id="roleDotBtn"></span>
+        <span id="roleLabel"></span>
+        <svg class="chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7l5 5 5-5"/></svg>
+      </button>
+      <div class="dropdown-menu" id="roleDropdown">
+        <div class="dropdown-option" id="roleOpt-seeker" onclick="setRole('seeker')"><span class="role-dot"></span><span id="roleLabel-seeker"></span></div>
+        <div class="dropdown-option" id="roleOpt-helper" onclick="setRole('helper')"><span class="role-dot"></span><span id="roleLabel-helper"></span></div>
+      </div>
+    </div>
+
+    <!-- Messages -->
+    <a href="messages.html" class="icon-btn" title="Messages" style="position:relative">
+      💬
+      <span class="badge-dot" id="messagesBadge">0</span>
+    </a>
+
+    <!-- Language -->
+    <div class="dropdown-wrapper">
+      <button class="dropdown-btn" id="langBtn" onclick="toggleDropdown('lang')">
+        <span id="langFlag">🇩🇿</span>
+        <span id="langLabel">العربية</span>
+        <svg class="chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7l5 5 5-5"/></svg>
+      </button>
+      <div class="dropdown-menu" id="langDropdown">
+        <div class="dropdown-option" id="langOpt-ar" onclick="setLang('ar')">🇩🇿 العربية</div>
+        <div class="dropdown-option" id="langOpt-fr" onclick="setLang('fr')">🇫🇷 Français</div>
+        <div class="dropdown-option" id="langOpt-en" onclick="setLang('en')">🇬🇧 English</div>
+      </div>
+    </div>
+
+    <a href="profile.html" class="user-avatar" id="userAvatarBtn" title="Profile">
+      <span id="userAvatarInitial">?</span>
+    </a>
+  </div>
+</nav>
+
+<div class="body-area">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <ul class="nav-list">
+      <li><a href="dashboard.html" class="nav-link active"><span class="nav-icon-wrap">🏠</span><span data-t="nav_home">الرئيسية</span></a></li>
+      <li><a href="#" class="nav-link" id="nav-create-link"><span class="nav-icon-wrap">➕</span><span data-t="nav_create">نشر</span></a></li>
+      <li><a href="#" class="nav-link" id="nav-my-link"><span class="nav-icon-wrap">📋</span><span data-t="nav_my">عروضي</span></a></li>
+      <li><a href="messages.html" class="nav-link"><span class="nav-icon-wrap">💬</span><span data-t="nav_messages">الرسائل</span></a></li>
+      <li><a href="profile.html" class="nav-link"><span class="nav-icon-wrap">👤</span><span data-t="nav_profile">ملفي الشخصي</span></a></li>
+      <li><a href="Settings.html" class="nav-link"><span class="nav-icon-wrap">⚙️</span><span data-t="nav_settings">الإعدادات</span></a></li>
+      <li><div class="nav-divider"></div></li>
+      <li><a href="#" class="nav-link nav-link-danger" id="logout-btn"><span class="nav-icon-wrap" style="background:#FEF2F2">🚪</span><span data-t="nav_logout">تسجيل الخروج</span></a></li>
+    </ul>
+  </aside>
+
+  <main class="main">
+
+    <!-- Welcome banner -->
+    <div class="welcome-banner">
+      <div id="role-badge-el" class="role-badge helper"></div>
+      <div class="banner-title" id="welcome-title">مرحباً! 👋</div>
+      <div class="banner-sub" id="banner-sub">هؤلاء الأشخاص يحتاجون مساعدتك</div>
+      <div class="banner-actions">
+        <button class="banner-btn primary" id="banner-cta1-btn"></button>
+        <button class="banner-btn ghost" id="banner-cta2-btn"></button>
+      </div>
+    </div>
+
+    <!-- Stats row -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-icon blue">📋</div>
+        <div class="stat-info">
+          <div class="stat-label" data-t="stat_total">إجمالي الطلبات</div>
+          <div class="stat-value" id="statTotal"><span class="loading"></span></div>
+          <div class="stat-trend" id="statTotalSub"></div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon green">✅</div>
+        <div class="stat-info">
+          <div class="stat-label" id="statOpenLabel" data-t="stat_open">طلبات مفتوحة</div>
+          <div class="stat-value" id="statOpen"><span class="loading"></span></div>
+          <div class="stat-trend" id="statOpenSub"></div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon amber">🤝</div>
+        <div class="stat-info">
+          <div class="stat-label" id="statOffersLabel" data-t="stat_offers">عروضي المُرسلة</div>
+          <div class="stat-value" id="statOffers"><span class="loading"></span></div>
+          <div class="stat-trend" id="statOffersSub"></div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon purple">👥</div>
+        <div class="stat-info">
+          <div class="stat-label" data-t="stat_members">أعضاء النظام</div>
+          <div class="stat-value" id="statMembers"><span class="loading"></span></div>
+          <div class="stat-trend" id="statMembersSub"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-row">
+
+      <!-- Chart + Recent Activity -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title" data-t="chart_title">نشاط الطلبات</span>
+          <div class="chart-filters">
+            <button class="cf-btn active" onclick="setChartFilter(this,'month')" data-t="filter_month">هذا الشهر</button>
+            <button class="cf-btn" onclick="setChartFilter(this,'week')" data-t="filter_week">هذا الأسبوع</button>
+          </div>
+        </div>
+        <div class="chart-wrap"><canvas id="requestsChart"></canvas></div>
+        <div style="margin-top:1rem;border-top:1px solid var(--border);padding-top:.75rem">
+          <div class="card-title" style="margin-bottom:.5rem" data-t="recent_title">آخر النشاطات</div>
+          <div class="activity-list" id="activityList">
+            <div class="activity-empty" id="activityEmpty">جارٍ التحميل…</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Categories -->
+      <div class="card">
+        <div class="card-title" data-t="categories_title">أبرز الفئات</div>
+        <div class="cat-list" id="catList">
+          <div class="activity-empty">جارٍ التحميل…</div>
+        </div>
+      </div>
+
+      <!-- Community impact -->
+      <div class="card">
+        <div class="card-header" style="align-items:flex-start">
+          <div>
+            <div class="card-title" data-t="community_title">أثر المجتمع</div>
+            <p class="comm-sub" data-t="community_sub">معاً نبني مجتمعاً أقوى</p>
+          </div>
+          <div class="comm-icon">👥</div>
+        </div>
+        <div class="comm-stats">
+          <div class="cs"><div class="cs-icon">🤲</div><div class="cs-lbl" data-t="comm_helped">مساعَدون</div><div class="cs-val" id="commHelped">—</div></div>
+          <div class="cs"><div class="cs-icon">✅</div><div class="cs-lbl" data-t="comm_completed">مكتملة</div><div class="cs-val" id="commCompleted">—</div></div>
+          <div class="cs"><div class="cs-icon">📋</div><div class="cs-lbl" data-t="comm_requests">الطلبات</div><div class="cs-val" id="commRequests">—</div></div>
+        </div>
+        <!-- My recent requests (seeker) / My offers (helper) -->
+        <div style="margin-top:1rem;border-top:1px solid var(--border);padding-top:.75rem">
+          <div class="card-title" style="margin-bottom:.5rem;font-size:.82rem" id="myActivityLabel">نشاطي الأخير</div>
+          <div id="myActivityList" class="activity-list">
+            <div class="activity-empty">جارٍ التحميل…</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL='https://luxfkqjlslktxclbogrc.supabase.co';
+const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx1eGZrcWpsc2xrdHhjbGJvZ3JjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY2MzAwNjAsImV4cCI6MjA5MjIwNjA2MH0._DIPhex_2XFBzfy_5m63Ql-F9zumZCVoGwwgXjtmAGU';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+let currentLang=localStorage.getItem('sa3dni_lang')||'ar';
+let currentRole=localStorage.getItem('sa3dni_role')||'helper';
+let currentUserId=null,currentProfileId=null,currentUserName='';
+let allNotifs=[],notifChannel=null;
+
+const CATEGORY_ICONS={repair:'🔧',transport:'🚗',tutoring:'📚',health:'💊',food:'🍽️',tech:'💻',manual:'💪',other:'📦',construction:'🏗️',farming:'🌾',animals:'🐾',sports:'⚽',cleaning:'🧹',mechanical:'⚙️',electrical:'⚡',safety:'🦺',outdoor:'🏕️',camping:'⛺',tools:'🛠️',eco:'♻️'};
+const CAT_COLORS=['#4F46E5','#10B981','#F59E0B','#3B82F6','#8B5CF6','#EC4899','#06B6D4','#EF4444'];
+
+const TR={
+  ar:{dir:'rtl',lang:'ar',flag:'🇩🇿',label:'العربية',
+    nav_home:'الرئيسية',nav_create_h:'تقديم عرض',nav_create_s:'طلب مساعدة',
+    nav_my_h:'عروضي',nav_my_s:'طلباتي',
+    nav_messages:'الرسائل',nav_profile:'ملفي الشخصي',nav_settings:'الإعدادات',nav_logout:'تسجيل الخروج',
+    logout_confirm:'هل تريد تسجيل الخروج؟',
+    welcome_h:'مرحباً {name}! 💪',welcome_s:'مرحباً {name}! 🙋',
+    banner_sub_h:'هؤلاء يحتاجون مساعدتك — استعرض الطلبات الآن.',
+    banner_sub_s:'ابدأ باستكشاف المنصة أو أنشئ طلب مساعدة.',
+    cta1_h:'استعراض الطلبات',cta2_h:'عروضي',
+    cta1_s:'إنشاء طلب',cta2_s:'تصفح العروض',
+    role_helper:'أقدم مساعدة',role_seeker:'أطلب مساعدة',
+    stat_total:'إجمالي الطلبات',stat_open:'طلبات مفتوحة',
+    stat_offers_h:'عروضي المُرسلة',stat_offers_s:'عروضي المستلمة',
+    stat_members:'أعضاء المنصة',
+    chart_title:'نشاط الطلبات',filter_month:'هذا الشهر',filter_week:'هذا الأسبوع',
+    categories_title:'أبرز الفئات',
+    community_title:'أثر المجتمع',community_sub:'معاً نبني مجتمعاً أقوى',
+    comm_helped:'مساعَدون',comm_completed:'مكتملة',comm_requests:'الطلبات',
+    recent_title:'آخر النشاطات',
+    my_act_h:'عروضي الأخيرة',my_act_s:'طلباتي الأخيرة',
+    notif_title:'الإشعارات',mark_all:'تعليم الكل',no_notifs:'لا إشعارات',
+    ago_now:'الآن',ago_min:'د',ago_hr:'س',ago_day:'ي',
+    cat_repair:'صيانة',cat_transport:'نقل',cat_tutoring:'تعليم',cat_health:'صحة',
+    cat_food:'طعام',cat_tech:'تقنية',cat_manual:'أعمال يدوية',cat_construction:'معدات بناء',
+    cat_farming:'فلاحة',cat_animals:'حيوانات',cat_sports:'رياضة',cat_cleaning:'تنظيف',
+    cat_mechanical:'ميكانيك',cat_electrical:'كهرباء',cat_safety:'سلامة',
+    cat_outdoor:'خارجية',cat_camping:'تخييم',cat_tools:'أدوات',cat_eco:'صديقة للبيئة',cat_other:'أخرى',
+    no_activity:'لا يوجد نشاط بعد',
+  },
+  fr:{dir:'ltr',lang:'fr',flag:'🇫🇷',label:'Français',
+    nav_home:'Accueil',nav_create_h:'Proposer',nav_create_s:'Demander',
+    nav_my_h:'Mes offres',nav_my_s:'Mes demandes',
+    nav_messages:'Messages',nav_profile:'Mon profil',nav_settings:'Paramètres',nav_logout:'Déconnexion',
+    logout_confirm:'Voulez-vous vous déconnecter ?',
+    welcome_h:'Bonjour {name} ! 💪',welcome_s:'Bonjour {name} ! 🙋',
+    banner_sub_h:'Ces personnes ont besoin de vous.',banner_sub_s:"Explorez ou créez une demande d'aide.",
+    cta1_h:'Voir les demandes',cta2_h:'Mes offres',cta1_s:'Créer une demande',cta2_s:'Voir les offres',
+    role_helper:"J'aide",role_seeker:"Je cherche de l'aide",
+    stat_total:'Total demandes',stat_open:'Demandes actives',
+    stat_offers_h:'Mes offres envoyées',stat_offers_s:'Offres reçues',stat_members:'Membres',
+    chart_title:'Activité',filter_month:'Ce mois',filter_week:'Cette semaine',
+    categories_title:'Top catégories',community_title:'Impact',community_sub:'Ensemble, plus forts.',
+    comm_helped:'Aidées',comm_completed:'Complétées',comm_requests:'Demandes',
+    recent_title:'Activité récente',my_act_h:'Mes offres récentes',my_act_s:'Mes demandes récentes',
+    notif_title:'Notifications',mark_all:'Tout marquer lu',no_notifs:'Aucune notification',
+    ago_now:'maintenant',ago_min:'m',ago_hr:'h',ago_day:'j',
+    cat_repair:'Réparation',cat_transport:'Transport',cat_tutoring:'Éducation',cat_health:'Santé',
+    cat_food:'Nourriture',cat_tech:'Technologie',cat_manual:'Manuel',cat_construction:'Construction',
+    cat_farming:'Agriculture',cat_animals:'Animaux',cat_sports:'Sport',cat_cleaning:'Nettoyage',
+    cat_mechanical:'Mécanique',cat_electrical:'Électrique',cat_safety:'Sécurité',
+    cat_outdoor:'Extérieur',cat_camping:'Camping',cat_tools:'Outils',cat_eco:'Écologique',cat_other:'Autre',
+    no_activity:'Aucune activité',
+  },
+  en:{dir:'ltr',lang:'en',flag:'🇬🇧',label:'English',
+    nav_home:'Home',nav_create_h:'Post Offer',nav_create_s:'Request Help',
+    nav_my_h:'My Offers',nav_my_s:'My Requests',
+    nav_messages:'Messages',nav_profile:'My Profile',nav_settings:'Settings',nav_logout:'Log out',
+    logout_confirm:'Do you want to log out?',
+    welcome_h:'Welcome {name}! 💪',welcome_s:'Welcome {name}! 🙋',
+    banner_sub_h:'These people need your help — browse requests now.',
+    banner_sub_s:'Start exploring or post a help request.',
+    cta1_h:'Browse Requests',cta2_h:'My Offers',cta1_s:'Post a Request',cta2_s:'Browse Offers',
+    role_helper:'Offering Help',role_seeker:'Seeking Help',
+    stat_total:'Total Requests',stat_open:'Open Requests',
+    stat_offers_h:'My Sent Offers',stat_offers_s:'Offers Received',stat_members:'Platform Members',
+    chart_title:'Request Activity',filter_month:'This month',filter_week:'This week',
+    categories_title:'Top Categories',community_title:'Community Impact',community_sub:"Together, we're stronger.",
+    comm_helped:'Helped',comm_completed:'Completed',comm_requests:'Requests',
+    recent_title:'Recent Activity',my_act_h:'My Recent Offers',my_act_s:'My Recent Requests',
+    notif_title:'Notifications',mark_all:'Mark all read',no_notifs:'No notifications',
+    ago_now:'just now',ago_min:'m',ago_hr:'h',ago_day:'d',
+    cat_repair:'Repair',cat_transport:'Transport',cat_tutoring:'Tutoring',cat_health:'Health',
+    cat_food:'Food',cat_tech:'Tech',cat_manual:'Manual Work',cat_construction:'Construction',
+    cat_farming:'Farming',cat_animals:'Animals',cat_sports:'Sports',cat_cleaning:'Cleaning',
+    cat_mechanical:'Mechanical',cat_electrical:'Electrical',cat_safety:'Safety',
+    cat_outdoor:'Outdoor',cat_camping:'Camping',cat_tools:'Tools',cat_eco:'Eco',cat_other:'Other',
+    no_activity:'No activity yet',
+  }
+};
+
+function T(k){return TR[currentLang]?.[k]||k;}
+function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));}
+function timeAgo(d){const m=Math.floor((Date.now()-new Date(d))/60000);if(m<1)return T('ago_now');if(m<60)return m+T('ago_min');if(m<1440)return Math.floor(m/60)+T('ago_hr');return Math.floor(m/1440)+T('ago_day');}
+
+let _toastTimer;
+function showToast(msg,type=''){const el=document.getElementById('toast');el.textContent=msg;el.className='toast show'+(type?' '+type:'');clearTimeout(_toastTimer);_toastTimer=setTimeout(()=>{el.className='toast';},3000);}
+
+/* ══ LANG ══ */
+function applyLang(lang){
+  const tr=TR[lang]||TR.ar;
+  currentLang=lang;localStorage.setItem('sa3dni_lang',lang);
+  document.documentElement.setAttribute('dir',tr.dir);
+  document.documentElement.setAttribute('lang',tr.lang);
+  document.getElementById('langFlag').textContent=tr.flag;
+  document.getElementById('langLabel').textContent=tr.label;
+  ['ar','fr','en'].forEach(l=>document.getElementById('langOpt-'+l).classList.toggle('active',l===lang));
+  document.getElementById('roleLabel-seeker').textContent=tr.role_seeker||'Seeking Help';
+  document.getElementById('roleLabel-helper').textContent=tr.role_helper||'Offering Help';
+  document.querySelectorAll('[data-t]').forEach(el=>{const k=el.getAttribute('data-t');if(tr[k]!==undefined)el.textContent=tr[k];});
+  document.getElementById('notifTitle').textContent=tr.notif_title||'Notifications';
+  document.getElementById('markAllBtn').textContent=tr.mark_all||'Mark all';
+  document.getElementById('noNotifsMsg').textContent=tr.no_notifs||'No notifications';
+  document.getElementById('langDropdown').classList.remove('open');
+  document.getElementById('langBtn').classList.remove('open');
+  applyRole(currentRole);
+}
+function setLang(lang){applyLang(lang);}
+
+/* ══ ROLE ══ */
+function applyRole(role){
+  currentRole=role;localStorage.setItem('sa3dni_role',role);
+  const tr=TR[currentLang]||TR.ar;
+  const dotBtn=document.getElementById('roleDotBtn');
+  const roleBtn=document.getElementById('roleBtn');
+  dotBtn.style.background=role==='helper'?'var(--green)':'var(--amber)';
+  roleBtn.className='role-pill'+(role==='seeker'?' seeker-mode':'');
+  document.getElementById('roleLabel').textContent=tr['role_'+role]||role;
+  ['seeker','helper'].forEach(r=>document.getElementById('roleOpt-'+r).classList.toggle('active',r===role));
+  const badge=document.getElementById('role-badge-el');
+  badge.className='role-badge '+role;
+  badge.textContent=(role==='seeker'?'🙋 ':'🤝 ')+(tr['role_'+role]||role);
+  // Banner
+  const wk=role==='helper'?'welcome_h':'welcome_s';
+  document.getElementById('welcome-title').textContent=(tr[wk]||'').replace('{name}',currentUserName);
+  document.getElementById('banner-sub').textContent=tr['banner_sub_'+role]||'';
+  document.getElementById('banner-cta1-btn').textContent=tr['cta1_'+role]||'';
+  document.getElementById('banner-cta2-btn').textContent=tr['cta2_'+role]||'';
+  document.getElementById('banner-cta1-btn').onclick=()=>location.href=role==='seeker'?'seeker.html':'helper-home.html';
+  document.getElementById('banner-cta2-btn').onclick=()=>location.href=role==='seeker'?'my-posts.html?role=seeker':'my-posts.html?role=helper';
+  // Sidebar dynamic links
+  document.querySelector('[data-t="nav_create"]').textContent=tr[role==='helper'?'nav_create_h':'nav_create_s']||'';
+  document.querySelector('[data-t="nav_my"]').textContent=tr[role==='helper'?'nav_my_h':'nav_my_s']||'';
+  document.getElementById('nav-create-link').href=role==='helper'?'helper.html':'seeker.html';
+  document.getElementById('nav-my-link').href=role==='helper'?'my-posts.html?role=helper':'my-posts.html?role=seeker';
+  // Stat labels
+  document.getElementById('statOffersLabel').textContent=tr[role==='helper'?'stat_offers_h':'stat_offers_s']||'';
+  document.getElementById('myActivityLabel').textContent=tr[role==='helper'?'my_act_h':'my_act_s']||'';
+  document.getElementById('roleDropdown').classList.remove('open');
+  document.getElementById('roleBtn').classList.remove('open');
+}
+function setRole(role){
+  applyRole(role);
+  location.href=role==='seeker'?'seeker-home.html':'helper-home.html';
+}
+
+/* ══ DROPDOWNS ══ */
+function toggleDropdown(which){
+  const dd=document.getElementById(which+'Dropdown');
+  const btn=document.getElementById(which+'Btn');
+  const open=dd.classList.toggle('open');
+  btn.classList.toggle('open',open);
+  const other=which==='lang'?'role':'lang';
+  document.getElementById(other+'Dropdown')?.classList.remove('open');
+  document.getElementById(other+'Btn')?.classList.remove('open');
+}
+document.addEventListener('click',function(e){
+  ['lang','role'].forEach(k=>{
+    const btn=document.getElementById(k+'Btn');
+    const dd=document.getElementById(k+'Dropdown');
+    if(btn&&!btn.contains(e.target)&&dd&&!dd.contains(e.target)){dd.classList.remove('open');btn.classList.remove('open');}
+  });
+  const nw=document.getElementById('notifWrapper');
+  if(nw&&!nw.contains(e.target))document.getElementById('notifDropdown').classList.remove('open');
+});
+
+/* ══ NOTIFICATIONS ══ */
+function toggleNotifDropdown(){document.getElementById('notifDropdown').classList.toggle('open');}
+function renderNotifications(){
+  const badge=document.getElementById('notifBadge'),listEl=document.getElementById('notifList');
+  const unread=allNotifs.filter(n=>!n.is_read).length;
+  badge.style.display=unread>0?'inline':'none';badge.textContent=unread>9?'9+':unread;
+  if(!allNotifs.length){listEl.innerHTML=`<div class="notif-empty">${T('no_notifs')}</div>`;return;}
+  const icons={offer:'✋',message:'💬',accepted:'✅',rejected:'❌',system:'📢'};
+  listEl.innerHTML=allNotifs.map(n=>`<div class="notif-item ${n.is_read?'':'unread'}" onclick="openNotif('${escapeHTML(n.id)}','${escapeHTML(n.post_id||'')}','${escapeHTML(n.type||'')}')">\
+    <span style="font-size:16px;flex-shrink:0">${icons[n.type||'system']||'🔔'}</span>\
+    <div><div class="notif-msg">${escapeHTML((n.message||'').slice(0,80))}</div><div class="notif-time">${timeAgo(n.created_at)}</div></div>\
+  </div>`).join('');
+}
+async function openNotif(id,postId,type){
+  await db.from('notifications').update({is_read:true}).eq('id',id);
+  allNotifs=allNotifs.map(n=>n.id===id?{...n,is_read:true}:n);renderNotifications();
+  document.getElementById('notifDropdown').classList.remove('open');
+  if(type==='message')location.href='messages.html';
+  else if(postId&&postId!=='null')location.href=(currentRole==='helper'?'helper-home.html?focus=':'offers.html?request=')+encodeURIComponent(postId);
+}
+async function markAllRead(){
+  if(!currentUserId)return;
+  await db.from('notifications').update({is_read:true}).eq('recipient_id',currentUserId).eq('is_read',false);
+  allNotifs=allNotifs.map(n=>({...n,is_read:true}));renderNotifications();
+}
+async function loadNotifications(uid){
+  const{data}=await db.from('notifications').select('id,type,message,is_read,post_id,created_at').eq('recipient_id',uid).order('created_at',{ascending:false}).limit(25);
+  allNotifs=data||[];renderNotifications();
+  if(notifChannel)db.removeChannel(notifChannel);
+  notifChannel=db.channel('dash-notif-'+uid)
+    .on('postgres_changes',{event:'INSERT',schema:'public',table:'notifications',filter:`recipient_id=eq.${uid}`},p=>{
+      allNotifs=[p.new,...allNotifs];renderNotifications();showToast((p.new.message||'').slice(0,60),'info');
+    }).subscribe();
+}
+
+/* ══ MESSAGES BADGE ══ */
+async function loadMessagesBadge(){
+  if(!currentProfileId)return;
+  const{data:convs}=await db.from('conversations').select('id').or(`participant_a.eq.${currentProfileId},participant_b.eq.${currentProfileId}`);
+  if(!(convs||[]).length){renderMsgBadge(0);return;}
+  const{count}=await db.from('messages').select('id',{count:'exact',head:true}).in('conversation_id',convs.map(c=>c.id)).neq('sender_id',currentProfileId).is('read_at',null);
+  renderMsgBadge(count||0);
+}
+function renderMsgBadge(n){const b=document.getElementById('messagesBadge');b.style.display=n>0?'inline':'none';b.textContent=n>9?'9+':String(n);}
+
+/* ══ CHART ══ */
+let chart,chartDataMonth={labels:[],data:[]},chartDataWeek={labels:[],data:[]};
+function buildChart(labels,data){
+  const ctx=document.getElementById('requestsChart').getContext('2d');
+  if(chart)chart.destroy();
+  chart=new Chart(ctx,{type:'line',
+    data:{labels,datasets:[{data,borderColor:'#10B981',backgroundColor:'rgba(16,185,129,.1)',borderWidth:2.5,pointRadius:4,pointBackgroundColor:'#10B981',tension:.4,fill:true}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false}},
+      scales:{x:{grid:{display:false},ticks:{font:{size:10},color:'#94A3B8'}},y:{grid:{color:'#F1F5F9'},ticks:{font:{size:10},color:'#94A3B8'},beginAtZero:true}}
+    }
+  });
+}
+function setChartFilter(btn,period){
+  document.querySelectorAll('.cf-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  if(period==='week')buildChart(chartDataWeek.labels,chartDataWeek.data);
+  else buildChart(chartDataMonth.labels,chartDataMonth.data);
+}
+
+async function loadChartData(){
+  // Monthly: last 6 weeks buckets
+  const now=new Date();
+  const weekBuckets=[],monthBuckets=[];
+  // This week: last 7 days
+  const weekLabels=[],weekData=[];
+  for(let i=6;i>=0;i--){
+    const d=new Date(now);d.setDate(d.getDate()-i);
+    weekLabels.push(d.toLocaleDateString(currentLang==='ar'?'ar-DZ':currentLang==='fr'?'fr-FR':'en-GB',{weekday:'short'}));
+    weekData.push(0);
+  }
+  // This month: last 5 weeks
+  const monthLabels=[],monthData2=[];
+  for(let i=4;i>=0;i--){
+    const d=new Date(now);d.setDate(d.getDate()-i*7);
+    monthLabels.push(d.toLocaleDateString(currentLang==='ar'?'ar-DZ':currentLang==='fr'?'fr-FR':'en-GB',{month:'short',day:'numeric'}));
+    monthData2.push(0);
+  }
+  // Fetch last 35 days of requests
+  const since35=new Date(now);since35.setDate(since35.getDate()-35);
+  const{data:reqs}=await db.from('help_requests').select('created_at').gte('created_at',since35.toISOString());
+  (reqs||[]).forEach(r=>{
+    const d=new Date(r.created_at);
+    const daysAgo=Math.floor((now-d)/86400000);
+    if(daysAgo<=6){const idx=6-daysAgo;weekData[idx]=(weekData[idx]||0)+1;}
+    const weekIdx=Math.min(4,Math.floor(daysAgo/7));monthData2[4-weekIdx]=(monthData2[4-weekIdx]||0)+1;
+  });
+  chartDataWeek={labels:weekLabels,data:weekData};
+  chartDataMonth={labels:monthLabels,data:monthData2};
+  buildChart(chartDataMonth.labels,chartDataMonth.data);
+}
+
+/* ══ STATS ══ */
+async function loadStats(){
+  // Total open requests
+  const{count:totalReqs}=await db.from('help_requests').select('id',{count:'exact',head:true});
+  const{count:openReqs}=await db.from('help_requests').select('id',{count:'exact',head:true}).eq('status','open');
+  document.getElementById('statTotal').textContent=totalReqs||0;
+  document.getElementById('statOpen').textContent=openReqs||0;
+  // Members
+  const{count:members}=await db.from('profiles').select('id',{count:'exact',head:true});
+  document.getElementById('statMembers').textContent=members||0;
+  // My offers / offers received
+  if(currentUserId){
+    if(currentRole==='helper'){
+      const{count:myOffers}=await db.from('help_offers').select('id',{count:'exact',head:true}).eq('helper_id',currentUserId);
+      document.getElementById('statOffers').textContent=myOffers||0;
+    }else{
+      // Seeker: count offers received on my requests
+      const{data:myReqs}=await db.from('help_requests').select('id').eq('seeker_id',currentUserId);
+      if(myReqs?.length){
+        const{count:offersReceived}=await db.from('help_offers').select('id',{count:'exact',head:true}).in('post_id',myReqs.map(r=>r.id));
+        document.getElementById('statOffers').textContent=offersReceived||0;
+      }else{document.getElementById('statOffers').textContent=0;}
+    }
+  }
+  // Community impact
+  const{count:helpedCount}=await db.from('help_offers').select('id',{count:'exact',head:true}).eq('status','accepted');
+  const{count:completedCount}=await db.from('help_requests').select('id',{count:'exact',head:true}).eq('status','completed');
+  document.getElementById('commHelped').textContent=helpedCount||0;
+  document.getElementById('commCompleted').textContent=completedCount||0;
+  document.getElementById('commRequests').textContent=totalReqs||0;
+}
+
+/* ══ CATEGORIES ══ */
+async function loadCategories(){
+  const{data}=await db.from('help_requests').select('category').eq('status','open');
+  if(!data||!data.length){document.getElementById('catList').innerHTML=`<div class="activity-empty">${T('no_activity')}</div>`;return;}
+  const counts={};data.forEach(r=>{if(r.category)counts[r.category]=(counts[r.category]||0)+1;});
+  const sorted=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const max=sorted[0]?.[1]||1;
+  document.getElementById('catList').innerHTML=sorted.map(([cat,cnt],i)=>{
+    const pct=Math.round(cnt/max*100);
+    const icon=CATEGORY_ICONS[cat]||'📦';
+    const label=T('cat_'+cat)||cat;
+    const color=CAT_COLORS[i%CAT_COLORS.length];
+    return `<div class="cat-item">
+      <span class="cat-emoji">${icon}</span>
+      <span class="cat-name">${escapeHTML(label)}</span>
+      <div class="cat-bar-bg"><div class="cat-bar" style="width:${pct}%;background:${color}"></div></div>
+      <span class="cat-pct">${cnt}</span>
+    </div>`;
+  }).join('');
+}
+
+/* ══ RECENT ACTIVITY ══ */
+async function loadRecentActivity(){
+  const{data:reqs}=await db.from('help_requests').select('id,title,category,created_at,seeker_id').order('created_at',{ascending:false}).limit(8);
+  const listEl=document.getElementById('activityList');
+  const dotColors={repair:'green',transport:'amber',tutoring:'blue',health:'red',tech:'blue',food:'amber',other:'green'};
+  if(!reqs||!reqs.length){listEl.innerHTML=`<div class="activity-empty">${T('no_activity')}</div>`;return;}
+  listEl.innerHTML=reqs.map(r=>{
+    const icon=CATEGORY_ICONS[r.category]||'📦';
+    const dotC=dotColors[r.category]||'green';
+    const cat=T('cat_'+(r.category||'other'));
+    return `<div class="activity-item">
+      <div class="activity-dot ${dotC}"></div>
+      <div class="activity-text">${icon} ${escapeHTML(r.title||'—')} <span style="color:var(--text-light);font-size:.72rem">(${escapeHTML(cat)})</span></div>
+      <div class="activity-time">${timeAgo(r.created_at)}</div>
+    </div>`;
+  }).join('');
+}
+
+/* ══ MY ACTIVITY ══ */
+async function loadMyActivity(){
+  const listEl=document.getElementById('myActivityList');
+  if(!currentUserId){listEl.innerHTML=`<div class="activity-empty">${T('no_activity')}</div>`;return;}
+  if(currentRole==='helper'){
+    const{data}=await db.from('help_offers').select('id,message,status,created_at,post_id').eq('helper_id',currentUserId).order('created_at',{ascending:false}).limit(5);
+    if(!data||!data.length){listEl.innerHTML=`<div class="activity-empty">${T('no_activity')}</div>`;return;}
+    // Get request titles
+    const ids=data.map(o=>o.post_id).filter(Boolean);
+    let titleMap={};
+    if(ids.length){const{data:posts}=await db.from('help_requests').select('id,title').in('id',ids);(posts||[]).forEach(p=>titleMap[p.id]=p.title);}
+    const statusColors={pending:'amber',accepted:'green',rejected:'red'};
+    listEl.innerHTML=data.map(o=>{
+      const dot=statusColors[o.status||'pending']||'amber';
+      const title=titleMap[o.post_id]||'—';
+      const statusIcon={pending:'⏳',accepted:'✅',rejected:'❌'}[o.status||'pending']||'⏳';
+      return `<div class="activity-item">
+        <div class="activity-dot ${dot}"></div>
+        <div class="activity-text">${statusIcon} ${escapeHTML(title.slice(0,40))}</div>
+        <div class="activity-time">${timeAgo(o.created_at)}</div>
+      </div>`;
+    }).join('');
+  }else{
+    const{data}=await db.from('help_requests').select('id,title,category,status,created_at').eq('seeker_id',currentUserId).order('created_at',{ascending:false}).limit(5);
+    if(!data||!data.length){listEl.innerHTML=`<div class="activity-empty">${T('no_activity')}</div>`;return;}
+    const statusColors={open:'green',closed:'red',completed:'blue'};
+    listEl.innerHTML=data.map(r=>{
+      const dot=statusColors[r.status||'open']||'green';
+      const icon=CATEGORY_ICONS[r.category]||'📦';
+      return `<div class="activity-item">
+        <div class="activity-dot ${dot}"></div>
+        <div class="activity-text">${icon} ${escapeHTML(r.title||'—')}</div>
+        <div class="activity-time">${timeAgo(r.created_at)}</div>
+      </div>`;
+    }).join('');
+  }
+}
+
+/* ══ LOGOUT ══ */
+document.getElementById('logout-btn').addEventListener('click',async e=>{
+  e.preventDefault();
+  if(!confirm(T('logout_confirm')))return;
+  await db.auth.signOut();location.href='index.html';
+});
+
+/* ══ INIT ══ */
+(async()=>{
+  try{
+    const{data:{session}}=await db.auth.getSession();
+    if(!session){location.href='index.html';return;}
+    const user=session.user;
+    const{data:profile}=await db.from('profiles').select('id,full_name,avatar_url').eq('auth_user_id',user.id).maybeSingle();
+    currentUserId=user.id;
+    currentProfileId=profile?.id||null;
+    const meta=user.user_metadata||{};
+    const fullName=(profile?.full_name||meta.full_name||meta.name||'').trim();
+    const emailPfx=user.email?user.email.split('@')[0]:'';
+    currentUserName=fullName||emailPfx||'';
+    // Avatar
+    const avatarBtn=document.getElementById('userAvatarBtn');
+    if(profile?.avatar_url){avatarBtn.innerHTML=`<img src="${escapeHTML(profile.avatar_url)}" alt="">`;}
+    else{document.getElementById('userAvatarInitial').textContent=(currentUserName||'?').charAt(0).toUpperCase();}
+    document.getElementById('auth-loading').style.display='none';
+    applyLang(currentLang);
+    await Promise.all([
+      loadNotifications(user.id),
+      loadMessagesBadge(),
+      loadStats(),
+      loadChartData(),
+      loadCategories(),
+      loadRecentActivity(),
+      loadMyActivity(),
+    ]);
+  }catch(err){
+    console.error(err);location.href='index.html';
+  }
+})();
+</script>
+</body>
+</html>

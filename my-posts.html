@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sa3dni DZ - منشوراتي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --helper-primary: #10B981;
+            --helper-light: #DCFCE7;
+            --helper-border: #BBF7D0;
+            --helper-bg: #F0FDF4;
+            --helper-dark: #065F46;
+            --seeker-primary: #F59E0B;
+            --seeker-light: #FEF3C7;
+            --seeker-border: #FDE68A;
+            --seeker-bg: #FFF9F0;
+            --seeker-dark: #92400E;
+            --primary: #10B981;
+            --primary-light: #DCFCE7;
+            --primary-border: #BBF7D0;
+            --bg: #F0FDF4;
+            --dark: #065F46;
+            --text: #334155;
+            --text-muted: #94A3B8;
+            --text-heading: #0F172A;
+            --radius: 12px;
+            --shadow: 0 1px 8px rgba(16,185,129,.08);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* ── HEADER ── */
+        header {
+            background: white;
+            border-bottom: 1px solid var(--primary-border);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: var(--shadow);
+        }
+        .header-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+        .logo { display: flex; align-items: center; gap: .75rem; text-decoration: none; color: var(--text-heading); }
+        .logo-mark {
+            width: 40px; height: 40px;
+            background: linear-gradient(135deg, var(--primary), #059669);
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px;
+        }
+        .logo h1 { font-family: 'Almarai', sans-serif; font-size: 1.25rem; font-weight: 800; }
+        .header-right { display: flex; align-items: center; gap: .75rem; }
+        .role-badge {
+            display: flex; align-items: center; gap: 6px;
+            padding: 7px 13px;
+            background: var(--primary-light);
+            border: 1px solid var(--primary-border);
+            border-radius: 8px;
+            font-size: 13px; font-weight: 500;
+            color: var(--dark);
+        }
+        .role-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); }
+        .user-avatar {
+            width: 38px; height: 38px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--primary), #059669);
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: 700; font-size: 15px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* ── HEADER ICONS ── */
+        .icon-btn {
+            width: 38px; height: 38px;
+            border-radius: 8px;
+            border: 1px solid #E2E8F0;
+            background: white;
+            color: #64748B;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; font-size: 18px;
+            text-decoration: none;
+            transition: all .2s; position: relative;
+        }
+        .icon-btn:hover { background: var(--primary-light); border-color: var(--primary-border); color: var(--dark); }
+        .badge-dot {
+            position: absolute; top: -4px; right: -4px;
+            background: #EF4444; color: white; border-radius: 50%;
+            font-size: 10px; padding: 2px 5px; font-weight: 700;
+            min-width: 18px; text-align: center; line-height: 14px;
+            border: 2px solid white; display: none;
+        }
+
+        /* ── LANG DROPDOWN ── */
+        .lang-wrapper { position: relative; }
+        .lang-btn {
+            display: flex; align-items: center; gap: 6px;
+            padding: 7px 12px;
+            border: 1px solid #E2E8F0; border-radius: 8px;
+            background: white; color: #334155;
+            font-size: 13px; font-weight: 600;
+            font-family: inherit; cursor: pointer;
+            transition: all .2s; white-space: nowrap;
+        }
+        .lang-btn:hover { border-color: var(--primary-border); background: var(--primary-light); }
+        .lang-btn .chevron { font-size: 9px; transition: transform .2s; }
+        .lang-wrapper.open .lang-btn .chevron { transform: rotate(180deg); }
+        .lang-menu {
+            display: none; position: absolute;
+            top: calc(100% + 6px); right: 0;
+            background: white; border: 1px solid #E2E8F0;
+            border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.10);
+            min-width: 155px; overflow: hidden; z-index: 200;
+        }
+        [dir="ltr"] .lang-menu { right: auto; left: 0; }
+        .lang-wrapper.open .lang-menu { display: block; animation: dropIn .15s ease; }
+        @keyframes dropIn { from{opacity:0;transform:translateY(-5px)} to{opacity:1;transform:none} }
+        .lang-option {
+            display: flex; align-items: center; gap: 8px;
+            padding: 9px 13px; font-size: 13px; font-weight: 500;
+            color: #334155; cursor: pointer;
+            background: none; border: none; width: 100%;
+            font-family: inherit; text-align: start;
+            transition: background .15s;
+        }
+        .lang-option:hover { background: var(--primary-light); }
+        .lang-option.active { background: var(--primary-light); color: var(--dark); font-weight: 700; }
+
+        /* ── NOTIF DROPDOWN ── */
+        .notif-dropdown {
+            display: none; position: absolute;
+            top: calc(100% + 8px); right: 0;
+            background: white; border: 1px solid #E2E8F0;
+            border-radius: 12px; min-width: 340px;
+            max-height: 420px; overflow-y: auto;
+            z-index: 300; box-shadow: 0 10px 30px rgba(0,0,0,.12);
+        }
+        [dir="ltr"] .notif-dropdown { right: auto; left: 0; }
+        .notif-wrapper.open .notif-dropdown { display: block; animation: dropIn .15s ease; }
+        .notif-hd {
+            padding: 12px 16px; border-bottom: 1px solid #F1F5F9;
+            font-size: 13px; font-weight: 700; color: #0F172A;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .notif-mark { font-size: 11px; color: var(--primary); cursor: pointer; font-weight: 600; }
+        .notif-item {
+            padding: 11px 16px; border-bottom: 1px solid #F9FAFB;
+            cursor: pointer; transition: background .15s;
+            font-size: 13px; color: #1E293B; line-height: 1.4;
+        }
+        .notif-item.unread { background: var(--primary-light); border-inline-start: 3px solid var(--primary); }
+        .notif-item:hover { background: var(--primary-light); }
+        .notif-time { font-size: 11px; color: #94A3B8; margin-top: 2px; }
+        .notif-empty { padding: 28px 16px; text-align: center; color: #94A3B8; font-size: 13px; }
+
+        /* ── LAYOUT ── */
+        .page { max-width: 1200px; margin: 0 auto; padding: 2rem; display: grid; grid-template-columns: 220px 1fr; gap: 2rem; }
+
+        /* ── SIDEBAR ── */
+        .sidebar {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            height: fit-content;
+            position: sticky;
+            top: 80px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--primary-border);
+        }
+        .nav-list { list-style: none; }
+        .nav-item { margin-bottom: .3rem; }
+        .nav-link {
+            display: flex; align-items: center; gap: .75rem;
+            padding: .65rem 1rem; border-radius: 8px;
+            text-decoration: none; color: #64748B;
+            font-weight: 500; transition: all .2s;
+            font-size: .9rem;
+        }
+        .nav-link:hover { background: var(--primary-light); color: var(--text-heading); }
+        .nav-link.active { background: var(--primary-light); color: var(--dark); font-weight: 700; }
+        .nav-icon { font-size: 18px; flex-shrink: 0; }
+        .nav-divider { border-top: 1px solid var(--primary-border); margin: .6rem 0; }
+
+        /* ── MAIN ── */
+        .main { display: flex; flex-direction: column; gap: 1.5rem; }
+
+        /* ── HERO ── */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            border-radius: 16px;
+            padding: 2rem 2.5rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::after {
+            content: '';
+            position: absolute; inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+            pointer-events: none;
+        }
+        .hero-emoji {
+            position: absolute; inset-inline-end: 2rem; top: 50%;
+            transform: translateY(-50%);
+            font-size: 72px; opacity: .2; pointer-events: none;
+        }
+        .hero h2 { font-family: 'Almarai', sans-serif; font-size: 1.75rem; font-weight: 800; margin-bottom: .35rem; position: relative; z-index: 1; }
+        .hero p { opacity: .88; font-size: .95rem; position: relative; z-index: 1; }
+        .hero-stats { display: flex; gap: 1.5rem; margin-top: 1rem; position: relative; z-index: 1; flex-wrap: wrap; }
+        .hero-stat { text-align: center; }
+        .hero-stat-num { font-family: 'Almarai', sans-serif; font-size: 1.5rem; font-weight: 800; }
+        .hero-stat-label { font-size: .75rem; opacity: .8; }
+
+        /* ── TOOLBAR ── */
+        .toolbar {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1rem 1.25rem;
+            display: flex; gap: .75rem; align-items: center; flex-wrap: wrap;
+            border: 1px solid var(--primary-border);
+            box-shadow: var(--shadow);
+        }
+        .search-input {
+            flex: 1; min-width: 180px;
+            padding: 8px 14px;
+            border: 1px solid #E2E8F0; border-radius: 8px;
+            font-family: inherit; font-size: 14px; color: var(--text);
+            outline: none; transition: border-color .2s;
+        }
+        .search-input:focus { border-color: var(--primary); }
+        .filter-select {
+            padding: 8px 12px;
+            border: 1px solid #E2E8F0; border-radius: 8px;
+            font-family: inherit; font-size: 13px; color: var(--text);
+            background: white; cursor: pointer; outline: none;
+        }
+        .filter-select:focus { border-color: var(--primary); }
+
+        /* ── POSTS GRID ── */
+        .posts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; }
+
+        /* ── POST CARD ── */
+        .post-card {
+            background: white;
+            border-radius: var(--radius);
+            border: 1px solid var(--primary-border);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            display: flex; flex-direction: column;
+            transition: transform .22s, box-shadow .22s, border-color .22s;
+            animation: fadeUp .35s ease both;
+        }
+        .post-card:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(16,185,129,.14); border-color: var(--primary); }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+        .card-top { padding: 1.25rem 1.25rem .75rem; flex: 1; }
+        .card-tags { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: .75rem; }
+        .tag {
+            display: inline-flex; align-items: center; gap: 4px;
+            padding: 3px 10px; border-radius: 20px;
+            font-size: 11px; font-weight: 600;
+            background: var(--primary-light); color: var(--dark);
+        }
+        .tag.urgency-high { background: #FEE2E2; color: #991B1B; }
+        .tag.urgency-mid  { background: #FEF3C7; color: #92400E; }
+        .tag.urgency-low  { background: #DCFCE7; color: #065F46; }
+        .tag.status-open   { background: #DCFCE7; color: #065F46; }
+        .tag.status-closed { background: #F1F5F9; color: #64748B; }
+        .tag.status-pending { background: #FEF3C7; color: #92400E; }
+
+        .card-title { font-family: 'Almarai', sans-serif; font-size: 1rem; font-weight: 700; color: var(--text-heading); margin-bottom: .4rem; line-height: 1.4; }
+        .card-desc  { font-size: .85rem; color: #64748B; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .card-meta  { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+        .meta-item  { font-size: .78rem; color: var(--text-muted); display: flex; align-items: center; gap: 3px; }
+
+        .card-bottom {
+            padding: .75rem 1.25rem;
+            border-top: 1px solid #F1F5F9;
+            background: #FAFAFA;
+            display: flex; justify-content: flex-end; gap: .5rem; flex-wrap: wrap;
+        }
+
+        /* ── BUTTONS ── */
+        .btn {
+            padding: 6px 14px; border-radius: 8px;
+            font-family: inherit; font-size: 12px; font-weight: 700;
+            cursor: pointer; border: none; transition: all .18s;
+            display: inline-flex; align-items: center; gap: 4px;
+        }
+        .btn-edit { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
+        .btn-edit:hover { background: #DBEAFE; transform: translateY(-1px); }
+        .btn-delete { background: #FEF2F2; color: #DC2626; border: 1px solid #FECACA; }
+        .btn-delete:hover { background: #FEE2E2; transform: translateY(-1px); }
+        .btn-primary {
+            background: var(--primary); color: white;
+            padding: 8px 20px; font-size: 13px; border-radius: 8px;
+        }
+        .btn-primary:hover { background: #059669; box-shadow: 0 4px 12px rgba(16,185,129,.35); transform: translateY(-1px); }
+        .btn-secondary { background: white; color: #64748B; border: 1px solid #E2E8F0; padding: 8px 16px; font-size: 13px; }
+        .btn-secondary:hover { background: #F8FAFC; }
+        .btn-danger { background: #DC2626; color: white; padding: 8px 16px; font-size: 13px; }
+        .btn-danger:hover { background: #B91C1C; }
+
+        /* ── EMPTY STATE ── */
+        .empty-state {
+            background: white;
+            border-radius: 16px;
+            padding: 5rem 2rem;
+            text-align: center;
+            border: 2px dashed var(--primary-border);
+        }
+        .empty-icon { font-size: 64px; opacity: .3; margin-bottom: 1rem; }
+        .empty-title { font-family: 'Almarai', sans-serif; font-size: 1.4rem; font-weight: 700; color: var(--text-heading); margin-bottom: .5rem; }
+        .empty-desc { font-size: .9rem; color: #64748B; margin-bottom: 1.5rem; }
+
+        /* ── MODAL ── */
+        .modal-overlay {
+            display: none; position: fixed; inset: 0;
+            background: rgba(0,0,0,.4); z-index: 200;
+            align-items: center; justify-content: center;
+            padding: 1rem;
+        }
+        .modal-overlay.open { display: flex; }
+        .modal {
+            background: white; border-radius: 16px;
+            width: 100%; max-width: 520px;
+            box-shadow: 0 20px 60px rgba(0,0,0,.18);
+            animation: modalIn .25s ease;
+            overflow: hidden;
+        }
+        @keyframes modalIn { from { opacity: 0; transform: scale(.95) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+        .modal-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid #F1F5F9;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .modal-title { font-family: 'Almarai', sans-serif; font-size: 1rem; font-weight: 700; color: var(--text-heading); }
+        .modal-close {
+            width: 32px; height: 32px; border-radius: 6px;
+            border: none; background: #F1F5F9; cursor: pointer;
+            font-size: 18px; display: flex; align-items: center; justify-content: center;
+            color: #64748B; transition: background .18s;
+        }
+        .modal-close:hover { background: #E2E8F0; }
+        .modal-body { padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+        .modal-footer {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid #F1F5F9;
+            display: flex; justify-content: flex-end; gap: .6rem;
+        }
+
+        /* Form fields */
+        .field { display: flex; flex-direction: column; gap: .4rem; }
+        .field label { font-size: .8rem; font-weight: 700; color: var(--dark); }
+        .field input, .field textarea, .field select {
+            padding: .65rem .9rem;
+            border: 1.5px solid #E2E8F0; border-radius: 8px;
+            font-family: inherit; font-size: .875rem; color: var(--text-heading);
+            background: white; outline: none; transition: border-color .2s;
+            width: 100%;
+        }
+        .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--primary); }
+        .field textarea { resize: vertical; min-height: 80px; }
+        .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+
+        /* ── CONFIRM MODAL ── */
+        .confirm-icon { font-size: 40px; text-align: center; margin-bottom: .5rem; }
+        .confirm-text { text-align: center; font-size: .9rem; color: #64748B; }
+        .confirm-text strong { display: block; font-size: 1rem; color: var(--text-heading); margin-bottom: .35rem; font-family: 'Almarai', sans-serif; }
+
+        /* ── TOAST ── */
+        .toast {
+            position: fixed; bottom: 1.5rem; left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: #0F172A; color: white;
+            padding: .7rem 1.5rem; border-radius: 10px;
+            font-size: .875rem; font-weight: 500;
+            z-index: 9999; transition: transform .3s ease;
+            pointer-events: none; white-space: nowrap;
+        }
+        .toast.show { transform: translateX(-50%) translateY(0); }
+        .toast.success { background: #059669; }
+        .toast.error   { background: #DC2626; }
+
+        /* ── SKELETON ── */
+        .skeleton-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; }
+        .skeleton-card { background: white; border-radius: var(--radius); padding: 1.5rem; border: 1px solid var(--primary-border); display: flex; flex-direction: column; gap: .75rem; }
+        .skeleton-line { height: 14px; border-radius: 6px; background: linear-gradient(90deg, #F1F5F9 25%, #E2E8F0 50%, #F1F5F9 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; }
+        .skeleton-line.short { width: 40%; } .skeleton-line.medium { width: 70%; } .skeleton-line.tall { height: 40px; }
+        @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+        /* ── RESPONSIVE ── */
+        @media(max-width:900px) { .page { grid-template-columns: 1fr; } .sidebar { position: static; } }
+        @media(max-width:640px) { .page { padding: 1rem; } .hero { padding: 1.5rem; } .hero h2 { font-size: 1.35rem; } .field-row { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<!-- ═══════════ HEADER ═══════════ -->
+<header>
+    <div class="header-inner">
+        <a href="dashboard.html" class="logo">
+            <div class="logo-mark">🤝</div>
+            <h1>Sa3dni DZ</h1>
+        </a>
+        <div class="header-right">
+            <!-- Notifications -->
+            <div class="notif-wrapper" id="notifWrapper" style="position:relative;">
+                <button class="icon-btn" id="notifBell" onclick="toggleNotif()" aria-label="Notifications">
+                    🔔
+                    <span class="badge-dot" id="notifBadge">0</span>
+                </button>
+                <div class="notif-dropdown" id="notifDropdown">
+                    <div class="notif-hd">
+                        <span>🔔 <span id="notifTitle">الإشعارات</span></span>
+                        <span class="notif-mark" onclick="markAllRead()" id="markAllBtn">تعليم الكل كمقروء</span>
+                    </div>
+                    <div id="notifList"><div class="notif-empty" id="notifEmpty">لا إشعارات</div></div>
+                </div>
+            </div>
+            <!-- Messages -->
+            <a href="messages.html" class="icon-btn" aria-label="Messages" style="position:relative;">
+                💬
+                <span class="badge-dot" id="msgBadge">0</span>
+            </a>
+            <!-- Role badge -->
+            <div class="role-badge"><span class="role-dot"></span><span id="roleBadgeLabel">...</span></div>
+            <!-- Avatar -->
+            <a href="profile.html" class="user-avatar" id="userAvatar">؟</a>
+            <!-- Language -->
+            <div class="lang-wrapper" id="langWrapper">
+                <button class="lang-btn" id="langBtn" onclick="toggleLang()">
+                    <span id="langFlag">🇩🇿</span>
+                    <span id="langLabel">العربية</span>
+                    <span class="chevron">▾</span>
+                </button>
+                <div class="lang-menu" id="langMenu">
+                    <button class="lang-option" id="langOpt-ar" onclick="setLang('ar')">🇩🇿 العربية</button>
+                    <button class="lang-option" id="langOpt-fr" onclick="setLang('fr')">🇫🇷 Français</button>
+                    <button class="lang-option" id="langOpt-en" onclick="setLang('en')">🇬🇧 English</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- ═══════════ PAGE ═══════════ -->
+<div class="page">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <nav><ul class="nav-list" id="sidebarNav">
+            <!-- populated by JS based on role -->
+        </ul></nav>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <!-- Hero -->
+        <div class="hero" id="heroSection">
+            <div class="hero-emoji" id="heroEmoji">📋</div>
+            <h2 id="pageTitle">منشوراتي</h2>
+            <p id="pageSub">إدارة منشوراتك وتعديلها أو حذفها</p>
+            <div class="hero-stats">
+                <div class="hero-stat"><div class="hero-stat-num" id="statTotal">0</div><div class="hero-stat-label" id="statTotalLabel">إجمالي</div></div>
+                <div class="hero-stat"><div class="hero-stat-num" id="statActive">0</div><div class="hero-stat-label" id="statActiveLabel">نشط</div></div>
+            </div>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="toolbar">
+            <input type="text" class="search-input" id="searchInput" placeholder="ابحث..." oninput="applyFilters()">
+            <select class="filter-select" id="statusFilter" onchange="applyFilters()">
+                <option value="">كل الحالات</option>
+                <option value="open">نشط</option>
+                <option value="closed">مغلق</option>
+                <option value="pending">قيد الانتظار</option>
+            </select>
+            <select class="filter-select" id="sortFilter" onchange="applyFilters()">
+                <option value="newest">الأحدث أولاً</option>
+                <option value="oldest">الأقدم أولاً</option>
+            </select>
+        </div>
+
+        <!-- Skeleton -->
+        <div class="skeleton-grid" id="skeletonGrid">
+            <div class="skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line medium"></div><div class="skeleton-line tall"></div><div class="skeleton-line short"></div></div>
+            <div class="skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line medium"></div><div class="skeleton-line tall"></div><div class="skeleton-line short"></div></div>
+            <div class="skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line medium"></div><div class="skeleton-line tall"></div><div class="skeleton-line short"></div></div>
+        </div>
+
+        <!-- Posts Grid -->
+        <div class="posts-grid" id="postsGrid" style="display:none"></div>
+
+        <!-- Empty -->
+        <div class="empty-state" id="emptyState" style="display:none">
+            <div class="empty-icon" id="emptyIcon">📭</div>
+            <h3 class="empty-title" id="emptyTitle">لا توجد منشورات بعد</h3>
+            <p class="empty-desc" id="emptyDesc">لم تنشر أي شيء حتى الآن.</p>
+            <a href="#" id="createLink" class="btn btn-primary">+ إنشاء منشور جديد</a>
+        </div>
+
+    </main>
+</div>
+
+<!-- ═══════════ EDIT MODAL ═══════════ -->
+<div class="modal-overlay" id="editModal">
+    <div class="modal">
+        <div class="modal-header">
+            <span class="modal-title">✏️ <span id="editModalTitle">تعديل المنشور</span></span>
+            <button class="modal-close" onclick="closeEditModal()">×</button>
+        </div>
+        <div class="modal-body">
+            <input type="hidden" id="editId">
+            <div class="field">
+                <label id="editTitleLabel">العنوان</label>
+                <input type="text" id="editTitle" placeholder="عنوان المنشور">
+            </div>
+            <div class="field">
+                <label id="editDescLabel">الوصف</label>
+                <textarea id="editDesc" rows="3" placeholder="وصف تفصيلي..."></textarea>
+            </div>
+            <div class="field-row">
+                <div class="field">
+                    <label id="editCategoryLabel">التصنيف</label>
+                    <select id="editCategory">
+                        <option value="repair">🔧 صيانة</option>
+                        <option value="transport">🚗 نقل</option>
+                        <option value="tutoring">📚 تعليم</option>
+                        <option value="health">💊 صحة</option>
+                        <option value="food">🍽️ طعام</option>
+                        <option value="tech">💻 تقنية</option>
+                        <option value="manual">💪 أعمال يدوية</option>
+                        <option value="construction">🏗️ بناء</option>
+                        <option value="farming">🌾 فلاحة</option>
+                        <option value="other">📦 أخرى</option>
+                    </select>
+                </div>
+                <div class="field" id="urgencyFieldWrapper">
+                    <label id="editUrgencyLabel">الأولوية</label>
+                    <select id="editUrgency">
+                        <option value="1">🟢 عادي</option>
+                        <option value="3">🟡 متوسط</option>
+                        <option value="5">🔴 عاجل</option>
+                    </select>
+                </div>
+            </div>
+            <div class="field-row" id="wilayaCommumeRow">
+                <div class="field">
+                    <label>الولاية</label>
+                    <input type="text" id="editWilaya" placeholder="مثال: تلمسان">
+                </div>
+                <div class="field">
+                    <label>البلدية</label>
+                    <input type="text" id="editCommune" placeholder="مثال: رمشي">
+                </div>
+            </div>
+            <div class="field-row" id="helperPriceRow" style="display:none">
+                <div class="field">
+                    <label id="editPriceLabel">السعر (دج)</label>
+                    <input type="number" id="editPrice" min="0" step="1" placeholder="500">
+                </div>
+                <div class="field" style="justify-content:flex-end">
+                    <label style="display:flex;align-items:center;gap:.5rem;margin-top:1.5rem;cursor:pointer;">
+                        <input type="checkbox" id="editFree" onchange="document.getElementById('editPrice').disabled=this.checked;if(this.checked)document.getElementById('editPrice').value='';">
+                        <span id="editFreeLabel">مجاني</span>
+                    </label>
+                </div>
+            </div>
+            <div class="field">
+                <label id="editStatusLabel">الحالة</label>
+                <select id="editStatus">
+                    <option value="open">نشط</option>
+                    <option value="pending">قيد الانتظار</option>
+                    <option value="closed">مغلق</option>
+                </select>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="closeEditModal()">إلغاء</button>
+            <button class="btn btn-primary" onclick="saveEdit()">💾 حفظ التغييرات</button>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════ CONFIRM DELETE MODAL ═══════════ -->
+<div class="modal-overlay" id="deleteModal">
+    <div class="modal">
+        <div class="modal-header">
+            <span class="modal-title">🗑️ حذف المنشور</span>
+            <button class="modal-close" onclick="closeDeleteModal()">×</button>
+        </div>
+        <div class="modal-body">
+            <div class="confirm-icon">⚠️</div>
+            <div class="confirm-text">
+                <strong id="deletePostTitle">—</strong>
+                هل أنت متأكد من حذف هذا المنشور؟ لا يمكن التراجع عن هذه العملية.
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="closeDeleteModal()">إلغاء</button>
+            <button class="btn btn-danger" onclick="confirmDelete()">🗑️ حذف نهائياً</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.3/dist/umd/supabase.min.js"></script>
+<script>
+/* ═══════════════════════════════════════════════════
+   SUPABASE
+═══════════════════════════════════════════════════ */
+const SUPABASE_URL = 'https://luxfkqjlslktxclbogrc.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx1eGZrcWpsc2xrdHhjbGJvZ3JjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY2MzAwNjAsImV4cCI6MjA5MjIwNjA2MH0._DIPhex_2XFBzfy_5m63Ql-F9zumZCVoGwwgXjtmAGU';
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+/* ═══════════════════════════════════════════════════
+   CONSTANTS & STATE
+═══════════════════════════════════════════════════ */
+const LANG_KEY    = 'sa3dni_lang';
+const ROLE_HELPER = 'helper';
+const ROLE_SEEKER = 'seeker';
+
+const CATEGORY_ICONS = {
+    repair:'🔧', transport:'🚗', tutoring:'📚', health:'💊', food:'🍽️',
+    tech:'💻', manual:'💪', other:'📦', construction:'🏗️', farming:'🌾',
+    animals:'🐾', sports:'⚽', cleaning:'🧹', mechanical:'⚙️', electrical:'⚡',
+    safety:'🦺', outdoor:'🏕️', camping:'⛺', tools:'🛠️', eco:'♻️',
+};
+
+const TRANSLATIONS = {
+    ar: {
+        dir: 'rtl',
+        role_helper: 'أقدم مساعدة', role_seeker: 'أطلب مساعدة',
+        title_helper: 'عروضي 🤝', title_seeker: 'طلباتي 📋',
+        sub_helper: 'إدارة عروض المساعدة الخاصة بك وتعديلها',
+        sub_seeker: 'إدارة طلبات المساعدة الخاصة بك وتعديلها',
+        emoji_helper: '🤝', emoji_seeker: '📋',
+        stat_total: 'إجمالي', stat_active: 'نشط',
+        btn_edit: '✏️ تعديل', btn_delete: '🗑️ حذف',
+        btn_create_helper: '+ نشر عرض جديد', btn_create_seeker: '+ طلب مساعدة جديد',
+        empty_title_helper: 'لا توجد عروض بعد', empty_title_seeker: 'لا توجد طلبات بعد',
+        empty_desc_helper: 'لم تنشر أي عروض مساعدة بعد.',
+        empty_desc_seeker: 'لم تقدم أي طلبات مساعدة بعد.',
+        search_ph: 'ابحث في منشوراتك...',
+        all_status: 'كل الحالات', status_open: 'نشط', status_closed: 'مغلق', status_pending: 'قيد الانتظار',
+        sort_newest: 'الأحدث أولاً', sort_oldest: 'الأقدم أولاً',
+        edit_modal_title_helper: 'تعديل العرض', edit_modal_title_seeker: 'تعديل الطلب',
+        label_title: 'العنوان', label_desc: 'الوصف', label_category: 'التصنيف',
+        label_urgency: 'الأولوية', label_status: 'الحالة',
+        saved: '✅ تم حفظ التغييرات', deleted: '🗑️ تم حذف المنشور',
+        no_title_err: 'يرجى إدخال عنوان',
+        err_db: 'خطأ، حاول مرة أخرى',
+        save_btn: 'حفظ التغييرات',
+        ago_min:'د', ago_hr:'س', ago_day:'ي', now:'الآن',
+        nav_home_helper: 'الرئيسية', nav_create_helper: 'تقديم عرض',
+        nav_home_seeker: 'الرئيسية', nav_create_seeker: 'طلب مساعدة',
+        nav_offers_seeker: 'عروضي المستلمة',
+        nav_messages: 'الرسائل', nav_profile: 'ملفي الشخصي', nav_logout: 'تسجيل الخروج',
+        nav_settings: 'الإعدادات',
+        my_posts: 'منشوراتي',
+        logout_confirm: 'هل تريد تسجيل الخروج؟',
+        cat_repair:'صيانة', cat_transport:'نقل', cat_tutoring:'تعليم', cat_health:'صحة',
+        cat_food:'طعام', cat_tech:'تقنية', cat_manual:'يدوي', cat_construction:'بناء',
+        cat_farming:'فلاحة', cat_animals:'حيوانات', cat_sports:'رياضة', cat_cleaning:'تنظيف',
+        cat_mechanical:'ميكانيك', cat_electrical:'كهرباء', cat_safety:'سلامة',
+        cat_outdoor:'خارجي', cat_camping:'تخييم', cat_tools:'أدوات', cat_eco:'بيئي', cat_other:'أخرى',
+        urgency_1:'🟢 عادي', urgency_3:'🟡 متوسط', urgency_5:'🔴 عاجل',
+        free_label:'مجاني 🎁', paid_label:'بمقابل',
+    },
+    fr: {
+        dir: 'ltr',
+        role_helper: "Offre d'aide", role_seeker: "Demande d'aide",
+        title_helper: 'Mes offres 🤝', title_seeker: 'Mes demandes 📋',
+        sub_helper: "Gérez et modifiez vos offres d'aide",
+        sub_seeker: "Gérez et modifiez vos demandes d'aide",
+        emoji_helper: '🤝', emoji_seeker: '📋',
+        stat_total: 'total', stat_active: 'actif',
+        btn_edit: '✏️ Modifier', btn_delete: '🗑️ Supprimer',
+        btn_create_helper: '+ Nouvelle offre', btn_create_seeker: '+ Nouvelle demande',
+        empty_title_helper: 'Aucune offre publiée', empty_title_seeker: 'Aucune demande publiée',
+        empty_desc_helper: "Vous n'avez publié aucune offre pour l'instant.",
+        empty_desc_seeker: "Vous n'avez posté aucune demande pour l'instant.",
+        search_ph: 'Rechercher vos publications...',
+        all_status: 'Tous les statuts', status_open: 'Actif', status_closed: 'Fermé', status_pending: 'En attente',
+        sort_newest: 'Plus récent', sort_oldest: 'Plus ancien',
+        edit_modal_title_helper: "Modifier l'offre", edit_modal_title_seeker: 'Modifier la demande',
+        label_title: 'Titre', label_desc: 'Description', label_category: 'Catégorie',
+        label_urgency: 'Priorité', label_status: 'Statut',
+        saved: '✅ Modifications sauvegardées', deleted: '🗑️ Publication supprimée',
+        no_title_err: 'Veuillez entrer un titre',
+        err_db: 'Erreur, veuillez réessayer',
+        save_btn: 'Enregistrer',
+        ago_min:'m', ago_hr:'h', ago_day:'j', now:'maintenant',
+        nav_home_helper: 'Accueil', nav_create_helper: "Proposer de l'aide",
+        nav_home_seeker: 'Accueil', nav_create_seeker: 'Demander',
+        nav_offers_seeker: 'Offres reçues',
+        nav_messages: 'Messages', nav_profile: 'Mon profil', nav_logout: 'Déconnexion',
+        nav_settings: 'Paramètres',
+        my_posts: 'Mes publications',
+        logout_confirm: 'Voulez-vous vous déconnecter ?',
+        cat_repair:'Réparation', cat_transport:'Transport', cat_tutoring:'Éducation', cat_health:'Santé',
+        cat_food:'Nourriture', cat_tech:'Technologie', cat_manual:'Manuel', cat_construction:'Construction',
+        cat_farming:'Agriculture', cat_animals:'Animaux', cat_sports:'Sport', cat_cleaning:'Nettoyage',
+        cat_mechanical:'Mécanique', cat_electrical:'Électricité', cat_safety:'Sécurité',
+        cat_outdoor:'Extérieur', cat_camping:'Camping', cat_tools:'Outils', cat_eco:'Écologie', cat_other:'Autre',
+        urgency_1:'🟢 Normal', urgency_3:'🟡 Moyen', urgency_5:'🔴 Urgent',
+        free_label:'Gratuit 🎁', paid_label:'Payant',
+    },
+    en: {
+        dir: 'ltr',
+        role_helper: 'Offering Help', role_seeker: 'Seeking Help',
+        title_helper: 'My Offers 🤝', title_seeker: 'My Requests 📋',
+        sub_helper: 'Manage and edit your help offers',
+        sub_seeker: 'Manage and edit your help requests',
+        emoji_helper: '🤝', emoji_seeker: '📋',
+        stat_total: 'total', stat_active: 'active',
+        btn_edit: '✏️ Edit', btn_delete: '🗑️ Delete',
+        btn_create_helper: '+ New Offer', btn_create_seeker: '+ New Request',
+        empty_title_helper: 'No offers yet', empty_title_seeker: 'No requests yet',
+        empty_desc_helper: "You haven't posted any offers yet.",
+        empty_desc_seeker: "You haven't submitted any requests yet.",
+        search_ph: 'Search your posts...',
+        all_status: 'All statuses', status_open: 'Active', status_closed: 'Closed', status_pending: 'Pending',
+        sort_newest: 'Newest first', sort_oldest: 'Oldest first',
+        edit_modal_title_helper: 'Edit Offer', edit_modal_title_seeker: 'Edit Request',
+        label_title: 'Title', label_desc: 'Description', label_category: 'Category',
+        label_urgency: 'Priority', label_status: 'Status',
+        saved: '✅ Changes saved', deleted: '🗑️ Post deleted',
+        no_title_err: 'Please enter a title',
+        err_db: 'Error, please try again',
+        save_btn: 'Save changes',
+        ago_min:'m', ago_hr:'h', ago_day:'d', now:'just now',
+        nav_home_helper: 'Home', nav_create_helper: 'Post an Offer',
+        nav_home_seeker: 'Home', nav_create_seeker: 'Request Help',
+        nav_offers_seeker: 'Received Offers',
+        nav_messages: 'Messages', nav_profile: 'My Profile', nav_logout: 'Log out',
+        nav_settings: 'Settings',
+        my_posts: 'My Posts',
+        logout_confirm: 'Do you want to log out?',
+        cat_repair:'Repair', cat_transport:'Transport', cat_tutoring:'Tutoring', cat_health:'Health',
+        cat_food:'Food', cat_tech:'Tech', cat_manual:'Manual', cat_construction:'Construction',
+        cat_farming:'Farming', cat_animals:'Animals', cat_sports:'Sports', cat_cleaning:'Cleaning',
+        cat_mechanical:'Mechanical', cat_electrical:'Electrical', cat_safety:'Safety',
+        cat_outdoor:'Outdoor', cat_camping:'Camping', cat_tools:'Tools', cat_eco:'Eco', cat_other:'Other',
+        urgency_1:'🟢 Normal', urgency_3:'🟡 Medium', urgency_5:'🔴 Urgent',
+        free_label:'Free 🎁', paid_label:'Paid',
+    }
+};
+
+let currentLang   = localStorage.getItem(LANG_KEY) || 'ar';
+let currentUser   = null;
+let userRole      = null;
+let allMyPosts    = [];
+let pendingDelete = null;
+
+/* ═══════════════════════════════════════════════════
+   TRANSLATION HELPER & LANG EARLY SETUP
+═══════════════════════════════════════════════════ */
+function T(k) { 
+    return TRANSLATIONS[currentLang]?.[k] || k; 
+}
+
+function applyLangEarly() {
+    const tr = TRANSLATIONS[currentLang] || TRANSLATIONS.ar;
+    document.documentElement.setAttribute('dir', tr.dir);
+    document.documentElement.setAttribute('lang', currentLang);
+}
+
+applyLangEarly();
+
+/* ═══════════════════════════════════════════════════
+   INIT USER — read from Supabase auth + profiles
+═══════════════════════════════════════════════════ */
+async function initUser() {
+    const { data: { session } } = await db.auth.getSession();
+    const user = session?.user ?? null;
+
+    if (!user) {
+        await new Promise(resolve => {
+            const { data: { subscription } } = db.auth.onAuthStateChange((_event, s) => {
+                subscription.unsubscribe();
+                resolve(s?.user ?? null);
+            });
+            setTimeout(() => resolve(null), 3000);
+        }).then(async (u) => {
+            if (!u) { window.location.href = 'index.html'; return; }
+            await setupUser(u);
+        });
+        return;
+    }
+
+    await setupUser(user);
+}
+
+async function setupUser(user) {
+    const { data: profile } = await db
+        .from('profiles')
+        .select('id, auth_user_id, full_name, avatar_url, user_types')
+        .eq('auth_user_id', user.id)
+        .maybeSingle();
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const urlRole = urlParams.get('role');
+    
+    let profileRole = null;
+    if (profile?.user_types && Array.isArray(profile.user_types)) {
+        if (profile.user_types.includes('helper')) profileRole = ROLE_HELPER;
+        else if (profile.user_types.includes('seeker')) profileRole = ROLE_SEEKER;
+    }
+    const role = urlRole
+        || profileRole
+        || localStorage.getItem('sa3dni_role')
+        || localStorage.getItem('role')
+        || ROLE_HELPER;
+    localStorage.setItem('sa3dni_role', role);   
+    
+    const name = (profile?.full_name || '').trim() || user.email.split('@')[0] || '؟';
+
+    currentUser = {
+        authId:    user.id,
+        profileId: profile?.id,
+        name,
+        role,
+    };
+    userRole = role;
+
+    const ava = document.getElementById('userAvatar');
+    if (profile?.avatar_url) {
+        ava.innerHTML = `<img src="${escHtml(profile.avatar_url)}" style="width:38px;height:38px;object-fit:cover;border-radius:8px;">`;
+    } else {
+        ava.textContent = name.charAt(0).toUpperCase();
+    }
+
+    applyTheme(role);
+    applyLang(currentLang);
+    initLangUI();
+    buildSidebar(role);
+    await loadPosts();
+    loadNotifs(user.id);
+    loadMsgBadge();
+}
+
+/* ═══════════════════════════════════════════════════
+   THEME — switch green / amber
+═══════════════════════════════════════════════════ */
+function applyTheme(role) {
+    const root = document.documentElement;
+    const isH  = role === ROLE_HELPER;
+    root.style.setProperty('--primary',        isH ? '#10B981' : '#F59E0B');
+    root.style.setProperty('--primary-light',  isH ? '#DCFCE7' : '#FEF3C7');
+    root.style.setProperty('--primary-border', isH ? '#BBF7D0' : '#FDE68A');
+    root.style.setProperty('--bg',             isH ? '#F0FDF4' : '#FFF9F0');
+    root.style.setProperty('--dark',           isH ? '#059669' : '#D97706');
+    document.body.style.background = isH ? '#F0FDF4' : '#FFF9F0';
+    const lm = document.querySelector('.logo-mark');
+    if (lm) lm.style.background = isH
+        ? 'linear-gradient(135deg,#10B981,#059669)'
+        : 'linear-gradient(135deg,#F59E0B,#D97706)';
+    const av = document.getElementById('userAvatar');
+    if (av) av.style.background = isH
+        ? 'linear-gradient(135deg,#10B981,#059669)'
+        : 'linear-gradient(135deg,#F59E0B,#D97706)';
+}
+
+/* ═══════════════════════════════════════════════════
+   LANG
+═══════════════════════════════════════════════════ */
+function applyLang(lang) {
+    currentLang = lang;
+    localStorage.setItem(LANG_KEY, lang);
+    const tr = TRANSLATIONS[lang] || TRANSLATIONS.ar;
+    document.documentElement.setAttribute('dir', tr.dir);
+    document.documentElement.setAttribute('lang', lang);
+
+    const isH = userRole === ROLE_HELPER;
+    document.getElementById('roleBadgeLabel').textContent = T(isH ? 'role_helper' : 'role_seeker');
+    document.getElementById('pageTitle').textContent     = T(isH ? 'title_helper' : 'title_seeker');
+    document.getElementById('pageSub').textContent       = T(isH ? 'sub_helper'   : 'sub_seeker');
+    document.getElementById('heroEmoji').textContent     = T(isH ? 'emoji_helper' : 'emoji_seeker');
+    document.getElementById('statTotalLabel').textContent  = T('stat_total');
+    document.getElementById('statActiveLabel').textContent = T('stat_active');
+    document.getElementById('searchInput').placeholder   = T('search_ph');
+    document.getElementById('editModalTitle').textContent = T(isH ? 'edit_modal_title_helper' : 'edit_modal_title_seeker');
+    document.getElementById('editTitleLabel').textContent = T('label_title');
+    document.getElementById('editDescLabel').textContent  = T('label_desc');
+    document.getElementById('editCategoryLabel').textContent = T('label_category');
+    document.getElementById('editUrgencyLabel').textContent  = T('label_urgency');
+    document.getElementById('editStatusLabel').textContent   = T('label_status');
+
+    document.getElementById('statusFilter').innerHTML = `
+        <option value="">${T('all_status')}</option>
+        <option value="open">${T('status_open')}</option>
+        <option value="pending">${T('status_pending')}</option>
+        <option value="closed">${T('status_closed')}</option>`;
+    document.getElementById('sortFilter').innerHTML = `
+        <option value="newest">${T('sort_newest')}</option>
+        <option value="oldest">${T('sort_oldest')}</option>`;
+
+    document.getElementById('emptyTitle').textContent    = T(isH ? 'empty_title_helper' : 'empty_title_seeker');
+    document.getElementById('emptyDesc').textContent     = T(isH ? 'empty_desc_helper'  : 'empty_desc_seeker');
+    document.getElementById('createLink').textContent    = T(isH ? 'btn_create_helper'  : 'btn_create_seeker');
+    document.getElementById('createLink').href           = isH ? 'helper.html' : 'seeker.html';
+
+    document.getElementById('urgencyFieldWrapper').style.display = isH ? 'none' : 'flex';
+
+    if (allMyPosts.length) applyFilters();
+}
+
+/* ═══════════════════════════════════════════════════
+   SIDEBAR
+═══════════════════════════════════════════════════ */
+function buildSidebar(role) {
+    const isH = role === ROLE_HELPER;
+    const links = isH ? [
+        { href:'helper-home.html', icon:'🏠', label:T('nav_home_helper') },
+        { href:'helper.html',      icon:'➕', label:T('nav_create_helper') },
+        { href:'my-posts.html',    icon:'📋', label:T('my_posts'), active:true },
+        { href:'messages.html',    icon:'💬', label:T('nav_messages') },
+        { href:'profile.html',     icon:'👤', label:T('nav_profile') },
+        { href:'Settings.html',    icon:'⚙️', label:T('nav_settings') },
+        null,
+        { href:'index.html',       icon:'🚪', label:T('nav_logout'), logout:true },
+    ] : [
+        { href:'seeker-home.html', icon:'🏠', label:T('nav_home_seeker') },
+        { href:'seeker.html',      icon:'➕', label:T('nav_create_seeker') },
+        { href:'my-posts.html',    icon:'📋', label:T('my_posts'), active:true },
+        { href:'offers.html',      icon:'📩', label:T('nav_offers_seeker') },
+        { href:'messages.html',    icon:'💬', label:T('nav_messages') },
+        { href:'profile.html',     icon:'👤', label:T('nav_profile') },
+        { href:'Settings.html',    icon:'⚙️', label:T('nav_settings') },
+        null,
+        { href:'index.html',       icon:'🚪', label:T('nav_logout'), logout:true },
+    ];
+    document.getElementById('sidebarNav').innerHTML = links.map(l => {
+        if (!l) return `<li class="nav-item"><div class="nav-divider"></div></li>`;
+        const logoutAttr = l.logout ? ` onclick="return confirm('${T('logout_confirm')}')"` : '';
+        return `<li class="nav-item"><a href="${l.href}" class="nav-link${l.active?' active':''}"${logoutAttr}>
+            <span class="nav-icon">${l.icon}</span><span>${l.label}</span></a></li>`;
+    }).join('');
+}
+
+/* ═══════════════════════════════════════════════════
+   LOAD & FILTER
+═══════════════════════════════════════════════════ */
+async function loadPosts() {
+    document.getElementById('skeletonGrid').style.display = 'grid';
+    document.getElementById('postsGrid').style.display    = 'none';
+    document.getElementById('emptyState').style.display   = 'none';
+
+    if (userRole === ROLE_HELPER) {
+        /*
+         * FIX: helper.html stores helper_id as either auth UUID or profile UUID
+         * depending on how the insert is written. We try both in parallel and
+         * merge the results to guarantee we show all the helper's offers.
+         */
+        /*
+         * Select all direct columns from help_offers (title, description, category,
+         * wilaya, commune are stored directly when a helper posts from helper.html).
+         * Also join help_requests in case the offer was made against a seeker request
+         * — whichever has data wins via the fallback chain below.
+         */
+        const selectCols = `
+            id, helper_id, title, description, category, wilaya, commune,
+            message, status, price, price_unit, is_free, created_at,
+            help_requests (id, title, description, category, urgency, wilaya, commune, status)
+        `;
+
+        const queries = [
+            db.from('help_offers')
+              .select(selectCols)
+              .eq('helper_id', currentUser.authId)
+              .order('created_at', { ascending: false }),
+        ];
+
+        // Also query by profile ID if it differs from authId
+        if (currentUser.profileId && currentUser.profileId !== currentUser.authId) {
+            queries.push(
+                db.from('help_offers')
+                  .select(selectCols)
+                  .eq('helper_id', currentUser.profileId)
+                  .order('created_at', { ascending: false })
+            );
+        }
+
+        const results = await Promise.all(queries);
+        const seen = new Set();
+        const raw = [];
+        for (const { data, error } of results) {
+            if (error) { console.error('loadPosts helper error:', error.message); continue; }
+            for (const o of (data || [])) {
+                if (!seen.has(o.id)) { seen.add(o.id); raw.push(o); }
+            }
+        }
+
+        // Sort merged results by created_at desc
+        raw.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+
+        allMyPosts = raw.map(o => {
+            const req = o.help_requests;
+            // Prefer direct columns on help_offers, fall back to joined request fields
+            return {
+                id:          o.id,
+                _table:      'help_offers',
+                title:       o.title       || req?.title       || o.message?.slice(0,60) || '—',
+                description: o.description || o.message        || req?.description       || '',
+                category:    o.category    || req?.category    || 'other',
+                urgency:     req?.urgency  || 1,
+                wilaya:      o.wilaya      || req?.wilaya      || '',
+                commune:     o.commune     || req?.commune     || '',
+                status:      o.status      || 'open',
+                is_free:     o.is_free,
+                price:       o.price,
+                price_unit:  o.price_unit,
+                created_at:  o.created_at,
+                _request_id:     req?.id,
+                _request_status: req?.status,
+            };
+        });
+
+    } else {
+        // seeker → their rows in help_requests
+        const { data, error } = await db
+            .from('help_requests')
+            .select('id, seeker_id, title, description, category, urgency, wilaya, commune, quantity, duration_value, duration_unit, price_unit, status, created_at')
+            .eq('seeker_id', currentUser.profileId)
+            .order('created_at', { ascending: false });
+
+        if (error) { console.error('loadPosts seeker error:', error.message); }
+
+        allMyPosts = (data || []).map(r => ({
+            id:          r.id,
+            _table:      'help_requests',
+            title:       r.title || '',
+            description: r.description || '',
+            category:    r.category || 'other',
+            urgency:     r.urgency  || 1,
+            wilaya:      r.wilaya   || '',
+            commune:     r.commune  || '',
+            status:      r.status   || 'open',
+            quantity:    r.quantity,
+            duration_value: r.duration_value,
+            duration_unit:  r.duration_unit,
+            price_unit:     r.price_unit,
+            created_at:  r.created_at,
+        }));
+    }
+
+    document.getElementById('skeletonGrid').style.display = 'none';
+    applyFilters();
+}
+
+function applyFilters() {
+    const q      = document.getElementById('searchInput').value.toLowerCase();
+    const status = document.getElementById('statusFilter').value;
+    const sort   = document.getElementById('sortFilter').value;
+
+    let list = [...allMyPosts];
+    if (status) list = list.filter(p => p.status === status);
+    if (q)      list = list.filter(p => (p.title+' '+(p.description||'')).toLowerCase().includes(q));
+    list.sort((a,b) => {
+        const da = new Date(a.created_at), db2 = new Date(b.created_at);
+        return sort === 'oldest' ? da - db2 : db2 - da;
+    });
+    render(list);
+}
+
+/* ═══════════════════════════════════════════════════
+   RENDER
+═══════════════════════════════════════════════════ */
+function render(list) {
+    const grid  = document.getElementById('postsGrid');
+    const empty = document.getElementById('emptyState');
+
+    document.getElementById('statTotal').textContent  = allMyPosts.length;
+    document.getElementById('statActive').textContent = allMyPosts.filter(p=>p.status==='open').length;
+
+    if (!list.length) {
+        grid.style.display  = 'none';
+        empty.style.display = 'block';
+        return;
+    }
+    grid.style.display  = 'grid';
+    empty.style.display = 'none';
+
+    grid.innerHTML = list.map((p, i) => {
+        const icon       = CATEGORY_ICONS[p.category] || '📦';
+        const catLabel   = T('cat_' + (p.category||'other'));
+        const urgLabel   = [1,2].includes(Number(p.urgency)) ? T('urgency_1') : Number(p.urgency)===3 ? T('urgency_3') : T('urgency_5');
+        const urgClass   = Number(p.urgency)>=4 ? 'urgency-high' : Number(p.urgency)===3 ? 'urgency-mid' : 'urgency-low';
+        const statusLabel= T('status_' + (p.status||'open'));
+        const statusClass= 'status-' + (p.status||'open');
+        const location   = [p.commune, p.wilaya].filter(Boolean).join(', ');
+        const priceInfo  = (userRole===ROLE_HELPER && p.price) ? (p.is_free ? T('free_label') : `${p.price} دج / ${p.price_unit||''}`) : '';
+        const delay      = (i % 6) * 0.06;
+
+        return `<div class="post-card" style="animation-delay:${delay}s">
+            <div class="card-top">
+                <div class="card-tags">
+                    <span class="tag">${icon} ${escHtml(catLabel)}</span>
+                    ${userRole===ROLE_SEEKER ? `<span class="tag ${urgClass}">${urgLabel}</span>` : ''}
+                    <span class="tag ${statusClass}">${statusLabel}</span>
+                    ${priceInfo ? `<span class="tag">${escHtml(priceInfo)}</span>` : ''}
+                </div>
+                <div class="card-title">${escHtml(p.title || '—')}</div>
+                <div class="card-desc">${escHtml(p.description || '')}</div>
+                <div class="card-meta">
+                    ${location ? `<span class="meta-item">📍 ${escHtml(location)}</span>` : ''}
+                    <span class="meta-item">🕐 ${timeAgo(p.created_at)}</span>
+                </div>
+            </div>
+            <div class="card-bottom">
+                <button class="btn btn-edit"   onclick="openEdit('${p.id}')">${T('btn_edit')}</button>
+                <button class="btn btn-delete" onclick="openDelete('${p.id}')">${T('btn_delete')}</button>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+/* ═══════════════════════════════════════════════════
+   EDIT MODAL
+═══════════════════════════════════════════════════ */
+function openEdit(id) {
+    const post = allMyPosts.find(p => p.id === id);
+    if (!post) return;
+
+    document.getElementById('editId').value    = post.id;
+    document.getElementById('editStatus').value = post.status || 'open';
+
+    if (post._table === 'help_offers') {
+        document.getElementById('editTitle').value    = post.title;
+        document.getElementById('editTitle').readOnly = true;
+        document.getElementById('editDesc').value     = post.description;
+        document.getElementById('editCategory').closest('.field').style.display = 'none';
+        document.getElementById('urgencyFieldWrapper').style.display            = 'none';
+        document.getElementById('wilayaCommumeRow').style.display               = 'none';
+        document.getElementById('helperPriceRow').style.display                 = 'grid';
+        document.getElementById('editPrice').value    = post.price || '';
+        document.getElementById('editFree').checked   = !!post.is_free;
+        document.getElementById('editPrice').disabled = !!post.is_free;
+    } else {
+        document.getElementById('editTitle').value    = post.title;
+        document.getElementById('editTitle').readOnly = false;
+        document.getElementById('editDesc').value     = post.description;
+        document.getElementById('editCategory').value = post.category || 'other';
+        document.getElementById('editCategory').closest('.field').style.display = 'flex';
+        document.getElementById('urgencyFieldWrapper').style.display            = 'flex';
+        document.getElementById('wilayaCommumeRow').style.display               = 'grid';
+        document.getElementById('helperPriceRow').style.display                 = 'none';
+        const urgVal = Number(post.urgency||1);
+        document.getElementById('editUrgency').value  = urgVal >= 4 ? '5' : urgVal === 3 ? '3' : '1';
+        document.getElementById('editWilaya').value   = post.wilaya  || '';
+        document.getElementById('editCommune').value  = post.commune || '';
+    }
+
+    document.getElementById('editModal').classList.add('open');
+}
+function closeEditModal() { document.getElementById('editModal').classList.remove('open'); }
+
+async function saveEdit() {
+    const id    = document.getElementById('editId').value;
+    const title = document.getElementById('editTitle').value.trim();
+    if (!title) { showToast(T('no_title_err'), 'error'); return; }
+
+    const post   = allMyPosts.find(p => p.id === id);
+    if (!post) return;
+
+    const saveBtn = document.querySelector('#editModal .btn-primary');
+    saveBtn.disabled = true;
+    saveBtn.textContent = '...';
+
+    if (post._table === 'help_offers') {
+        const { error } = await db
+            .from('help_offers')
+            .update({
+                message:    document.getElementById('editDesc').value.trim(),
+                status:     document.getElementById('editStatus').value,
+                price:      Number(document.getElementById('editPrice').value) || null,
+                is_free:    document.getElementById('editFree').checked,
+            })
+            .eq('id', id);
+
+        if (error) { showToast(T('err_db'), 'error'); saveBtn.disabled = false; saveBtn.textContent = T('save_btn'); return; }
+
+    } else {
+        const { error } = await db
+            .from('help_requests')
+            .update({
+                title,
+                description: document.getElementById('editDesc').value.trim(),
+                category:    document.getElementById('editCategory').value,
+                urgency:     Number(document.getElementById('editUrgency').value),
+                wilaya:      document.getElementById('editWilaya').value.trim(),
+                commune:     document.getElementById('editCommune').value.trim(),
+                status:      document.getElementById('editStatus').value,
+            })
+            .eq('id', id)
+            .eq('seeker_id', currentUser.profileId);
+
+        if (error) { showToast(T('err_db'), 'error'); saveBtn.disabled = false; saveBtn.textContent = T('save_btn'); return; }
+    }
+
+    closeEditModal();
+    showToast(T('saved'), 'success');
+    await loadPosts();
+}
+
+/* ═══════════════════════════════════════════════════
+   DELETE MODAL
+═══════════════════════════════════════════════════ */
+function openDelete(id) {
+    const post = allMyPosts.find(p => p.id === id);
+    if (!post) return;
+    pendingDelete = id;
+    document.getElementById('deletePostTitle').textContent = post.title || '—';
+    document.getElementById('deleteModal').classList.add('open');
+}
+function closeDeleteModal() { document.getElementById('deleteModal').classList.remove('open'); pendingDelete = null; }
+
+async function confirmDelete() {
+    if (!pendingDelete) return;
+    const post = allMyPosts.find(p => p.id === pendingDelete);
+    if (!post) return;
+
+    const delBtn = document.querySelector('#deleteModal .btn-danger');
+    delBtn.disabled = true;
+    delBtn.textContent = '...';
+
+    if (post._table === 'help_offers') {
+        const { error } = await db
+            .from('help_offers')
+            .delete()
+            .eq('id', pendingDelete);
+        if (error) { showToast(T('err_db'), 'error'); delBtn.disabled = false; delBtn.textContent = '🗑️ ' + T('btn_delete'); closeDeleteModal(); return; }
+    } else {
+        const { error } = await db
+            .from('help_requests')
+            .delete()
+            .eq('id', pendingDelete)
+            .eq('seeker_id', currentUser.profileId);
+        if (error) { showToast(T('err_db'), 'error'); delBtn.disabled = false; delBtn.textContent = '🗑️ ' + T('btn_delete'); closeDeleteModal(); return; }
+    }
+
+    closeDeleteModal();
+    showToast(T('deleted'), 'success');
+    await loadPosts();
+}
+
+/* ═══════════════════════════════════════════════════
+   UTILS
+═══════════════════════════════════════════════════ */
+function timeAgo(dateStr) {
+    if (!dateStr) return '—';
+    // Supabase returns ISO strings; ensure they're parsed as UTC
+    const normalized = dateStr.endsWith('Z') || dateStr.includes('+') ? dateStr : dateStr + 'Z';
+    const diffMs = Date.now() - new Date(normalized).getTime();
+    if (diffMs < 0) return T('now');  // clock skew guard
+    const mins = Math.floor(diffMs / 60000);
+    if (mins < 1)    return T('now');
+    if (mins < 60)   return mins + T('ago_min');
+    if (mins < 1440) return Math.floor(mins/60) + T('ago_hr');
+    return Math.floor(mins/1440) + T('ago_day');
+}
+function escHtml(v) {
+    return String(v||'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+let _tt;
+function showToast(msg, type='') {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.className = 'toast show' + (type?' '+type:'');
+    clearTimeout(_tt);
+    _tt = setTimeout(() => { el.className = 'toast'; }, 3200);
+}
+
+document.querySelectorAll('.modal-overlay').forEach(ov => {
+    ov.addEventListener('click', e => { if (e.target === ov) { closeEditModal(); closeDeleteModal(); } });
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeEditModal(); closeDeleteModal(); } });
+
+/* ═══════════════════════════════════════════════════
+   LANGUAGE SWITCHER
+═══════════════════════════════════════════════════ */
+const LANG_FLAGS  = { ar: '🇩🇿', fr: '🇫🇷', en: '🇬🇧' };
+const LANG_LABELS = { ar: 'العربية', fr: 'Français', en: 'English' };
+
+function toggleLang() {
+    document.getElementById('langWrapper').classList.toggle('open');
+}
+function setLang(l) {
+    currentLang = l;
+    localStorage.setItem(LANG_KEY, l);
+    document.getElementById('langWrapper').classList.remove('open');
+    document.getElementById('langFlag').textContent  = LANG_FLAGS[l]  || '🇩🇿';
+    document.getElementById('langLabel').textContent = LANG_LABELS[l] || 'العربية';
+    ['ar','fr','en'].forEach(o => {
+        const el = document.getElementById('langOpt-'+o);
+        if(el) el.classList.toggle('active', o === l);
+    });
+    applyLang(l);
+    if (userRole) applyTheme(userRole);
+}
+function initLangUI() {
+    const l = currentLang;
+    document.getElementById('langFlag').textContent  = LANG_FLAGS[l]  || '🇩🇿';
+    document.getElementById('langLabel').textContent = LANG_LABELS[l] || 'العربية';
+    ['ar','fr','en'].forEach(o => {
+        const el = document.getElementById('langOpt-'+o);
+        if(el) el.classList.toggle('active', o === l);
+    });
+}
+
+/* ═══════════════════════════════════════════════════
+   NOTIFICATIONS
+═══════════════════════════════════════════════════ */
+let allNotifs = [];
+
+function toggleNotif() {
+    document.getElementById('notifWrapper').classList.toggle('open');
+}
+function renderNotifs() {
+    const badge  = document.getElementById('notifBadge');
+    const listEl = document.getElementById('notifList');
+    const unread = allNotifs.filter(n => !n.is_read).length;
+    badge.style.display = unread > 0 ? 'inline' : 'none';
+    badge.textContent   = unread > 9 ? '9+' : String(unread);
+    if (!allNotifs.length) {
+        listEl.innerHTML = `<div class="notif-empty" id="notifEmpty">${T('no_notifs') || 'لا إشعارات'}</div>`;
+        return;
+    }
+    listEl.innerHTML = allNotifs.map(n => `
+        <div class="notif-item ${n.is_read ? '' : 'unread'}" onclick="openNotif('${n.id}','${n.post_id||''}')">
+            <div>${escHtml(n.message || '')}</div>
+            <div class="notif-time">${timeAgo(n.created_at)}</div>
+        </div>`).join('');
+}
+async function loadNotifs(userId) {
+    const { data } = await db.from('notifications')
+        .select('id,recipient_id,sender_id,post_id,type,message,is_read,created_at')
+        .eq('recipient_id', userId)
+        .order('created_at', { ascending: false })
+        .limit(30);
+    allNotifs = data || [];
+    renderNotifs();
+    db.channel('notif-myposts-'+userId)
+        .on('postgres_changes',{event:'INSERT',schema:'public',table:'notifications',filter:`recipient_id=eq.${userId}`},
+            payload => { allNotifs = [payload.new, ...allNotifs]; renderNotifs(); })
+        .subscribe();
+}
+async function openNotif(id, postId) {
+    await db.from('notifications').update({is_read:true}).eq('id',id);
+    allNotifs = allNotifs.map(n => n.id===id ? {...n,is_read:true} : n);
+    renderNotifs();
+    document.getElementById('notifWrapper').classList.remove('open');
+    if (postId && postId !== 'null') window.location.href = `offers.html?request=${postId}`;
+}
+async function markAllRead() {
+    if (!currentUser) return;
+    await db.from('notifications').update({is_read:true}).eq('recipient_id', currentUser.authId).eq('is_read',false);
+    allNotifs = allNotifs.map(n => ({...n, is_read:true}));
+    renderNotifs();
+}
+
+/* ═══════════════════════════════════════════════════
+   MESSAGES BADGE
+═══════════════════════════════════════════════════ */
+async function loadMsgBadge() {
+    if (!currentUser?.profileId) return;
+    const { data: convs } = await db.from('conversations')
+        .select('id')
+        .or(`participant_a.eq.${currentUser.profileId},participant_b.eq.${currentUser.profileId}`);
+    if (!(convs||[]).length) return;
+    const { count } = await db.from('messages')
+        .select('id', {count:'exact',head:true})
+        .in('conversation_id', convs.map(c=>c.id))
+        .neq('sender_id', currentUser.profileId)
+        .is('read_at', null);
+    const b = document.getElementById('msgBadge');
+    if (!b) return;
+    b.style.display = count > 0 ? 'inline' : 'none';
+    b.textContent   = count > 9 ? '9+' : String(count||0);
+}
+
+/* ── close dropdowns on outside click ── */
+document.addEventListener('click', function(e) {
+    const lw = document.getElementById('langWrapper');
+    if (lw && !lw.contains(e.target)) lw.classList.remove('open');
+    const nw = document.getElementById('notifWrapper');
+    if (nw && !nw.contains(e.target)) nw.classList.remove('open');
+});
+
+/* ═══════════════════════════════════════════════════
+   BOOT
+═══════════════════════════════════════════════════ */
+initUser();
+</script>
+</body>
+</html>

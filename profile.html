@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ملفي الشخصي - Sa3dni DZ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        :root {
+            --green-50:  #F0FDF4;
+            --green-100: #DCFCE7;
+            --green-200: #BBF7D0;
+            --green-400: #4ADE80;
+            --green-500: #22C55E;
+            --green-600: #16A34A;
+            --green-700: #15803D;
+            --amber-100: #FEF3C7;
+            --amber-400: #FBBF24;
+            --amber-500: #F59E0B;
+            --blue-50:   #EFF6FF;
+            --blue-100:  #DBEAFE;
+            --blue-500:  #3B82F6;
+            --blue-600:  #2563EB;
+            --blue-700:  #1D4ED8;
+            --red-500:   #EF4444;
+            --slate-50:  #F8FAFC;
+            --slate-100: #F1F5F9;
+            --slate-200: #E2E8F0;
+            --slate-300: #CBD5E1;
+            --slate-400: #94A3B8;
+            --slate-500: #64748B;
+            --slate-600: #475569;
+            --slate-700: #334155;
+            --slate-800: #1E293B;
+            --slate-900: #0F172A;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,.06);
+            --shadow-md: 0 4px 12px rgba(0,0,0,.08);
+            --shadow-lg: 0 10px 30px rgba(0,0,0,.10);
+            --radius: 16px;
+            --transition: 220ms cubic-bezier(.4,0,.2,1);
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:'IBM Plex Sans Arabic',sans-serif; background:var(--green-50); color:var(--slate-700); min-height:100vh; line-height:1.6; -webkit-font-smoothing:antialiased; }
+
+        header { background:white; border-bottom:1px solid var(--green-200); padding:.75rem 1.5rem; position:sticky; top:0; z-index:50; box-shadow:0 1px 8px rgba(16,185,129,.08); }
+        .header-inner { max-width:1100px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+        .logo { display:flex; align-items:center; gap:.6rem; text-decoration:none; color:var(--slate-900); flex-shrink:0; }
+        .logo-mark { width:38px; height:38px; background:linear-gradient(135deg,#10B981,#059669); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:20px; }
+        .logo h1 { font-family:'Almarai',sans-serif; font-size:1.15rem; font-weight:800; }
+        .header-left { display:flex; align-items:center; gap:.6rem; }
+
+        .back-btn { display:flex; align-items:center; gap:5px; padding:7px 14px; border:1px solid var(--slate-200); border-radius:8px; background:white; color:var(--slate-600); font-size:13px; font-weight:500; font-family:inherit; cursor:pointer; text-decoration:none; transition:all var(--transition); white-space:nowrap; }
+        .back-btn:hover { background:var(--slate-50); border-color:var(--slate-300); }
+
+        .lang-switcher { position:relative; }
+        .lang-btn { display:flex; align-items:center; gap:5px; padding:7px 12px; border:1px solid var(--slate-200); border-radius:8px; background:white; color:var(--slate-700); font-size:13px; font-weight:600; font-family:inherit; cursor:pointer; white-space:nowrap; transition:all var(--transition); }
+        .lang-btn:hover { background:var(--slate-50); }
+        .lang-btn .chevron { font-size:9px; transition:transform var(--transition); }
+        .lang-switcher.open .lang-btn .chevron { transform:rotate(180deg); }
+        .lang-dropdown { display:none; position:absolute; top:calc(100% + 6px); right:0; background:white; border:1px solid var(--slate-200); border-radius:10px; box-shadow:var(--shadow-lg); min-width:155px; overflow:hidden; z-index:200; }
+        [dir="ltr"] .lang-dropdown { right:auto; left:0; }
+        .lang-switcher.open .lang-dropdown { display:block; animation:dropIn .15s ease; }
+        @keyframes dropIn { from{opacity:0;transform:translateY(-5px)} to{opacity:1;transform:none} }
+        .lang-option { display:flex; align-items:center; gap:8px; padding:9px 13px; font-size:13px; font-weight:500; color:var(--slate-700); cursor:pointer; background:none; border:none; width:100%; font-family:inherit; text-align:start; transition:background var(--transition); }
+        .lang-option:hover { background:var(--green-50); }
+        .lang-option.active { background:var(--green-100); color:#065F46; font-weight:700; }
+
+        .page { max-width:1100px; margin:0 auto; padding:2rem 1.5rem; display:flex; flex-direction:column; gap:1.25rem; }
+
+        .profile-cover { background:linear-gradient(135deg,#10B981 0%,#059669 55%,#047857 100%); border-radius:var(--radius); height:150px; position:relative; overflow:hidden; }
+        .profile-cover::before { content:''; position:absolute; inset:0; background:radial-gradient(circle at 20% 50%, rgba(255,255,255,.06) 0%, transparent 60%); }
+        .profile-cover::after { content:'🤝'; position:absolute; inset-inline-end:2rem; top:50%; transform:translateY(-50%); font-size:88px; opacity:.13; }
+
+        .profile-card { background:white; border-radius:var(--radius); border:1px solid var(--slate-200); box-shadow:var(--shadow-sm); }
+        .profile-card-top { padding:1.25rem 1.75rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+
+        .avatar-name-row { display:flex; align-items:center; gap:1.1rem; }
+        .avatar-circle { width:80px; height:80px; border-radius:50%; background:linear-gradient(135deg,#10B981,#059669); border:3px solid white; box-shadow:0 4px 16px rgba(16,185,129,.3); display:flex; align-items:center; justify-content:center; color:white; font-family:'Almarai',sans-serif; font-size:2rem; font-weight:800; cursor:pointer; position:relative; overflow:hidden; transition:transform var(--transition); flex-shrink:0; }
+        .avatar-circle:hover { transform:scale(1.04); }
+        .avatar-circle img { width:100%; height:100%; object-fit:cover; border-radius:50%; }
+        .avatar-edit-overlay { position:absolute; inset:0; border-radius:50%; background:rgba(0,0,0,.45); display:flex; align-items:center; justify-content:center; opacity:0; transition:opacity var(--transition); color:white; font-size:18px; }
+        .avatar-circle:hover .avatar-edit-overlay { opacity:1; }
+        #avatarInput { display:none; }
+
+        .profile-info { display:flex; flex-direction:column; gap:.2rem; }
+        .profile-name { font-family:'Almarai',sans-serif; font-size:1.4rem; font-weight:800; color:var(--slate-900); line-height:1.2; }
+        .profile-meta { display:flex; align-items:center; gap:.75rem; flex-wrap:wrap; font-size:.82rem; color:var(--slate-500); margin-top:.3rem; }
+        .profile-meta span { display:flex; align-items:center; gap:4px; }
+        .stars { display:inline-flex; gap:2px; }
+        .star { font-size:15px; color:#D1D5DB; }
+        .star.filled { color:var(--amber-400); }
+        .star.half { position:relative; color:#D1D5DB; }
+        .star.half::after { content:'★'; position:absolute; left:0; top:0; width:50%; overflow:hidden; color:var(--amber-400); }
+        .rating-score { font-weight:700; color:var(--slate-700); font-size:.85rem; }
+        .rating-count { color:var(--slate-400); font-size:.78rem; }
+
+        .profile-actions { display:flex; gap:.6rem; align-items:center; flex-wrap:wrap; }
+        .btn { display:inline-flex; align-items:center; gap:6px; padding:9px 18px; border-radius:10px; font-family:inherit; font-size:.875rem; font-weight:600; cursor:pointer; border:none; transition:all var(--transition); white-space:nowrap; text-decoration:none; }
+        .btn-primary { background:linear-gradient(135deg,#10B981,#059669); color:white; box-shadow:0 4px 14px rgba(16,185,129,.28); }
+        .btn-primary:hover { transform:translateY(-1px); box-shadow:0 6px 20px rgba(16,185,129,.38); }
+        .btn-primary:disabled { opacity:.6; cursor:not-allowed; transform:none; }
+        .btn-outline { background:white; border:1.5px solid var(--slate-200); color:var(--slate-700); }
+        .btn-outline:hover { background:var(--slate-50); border-color:var(--slate-300); }
+        .btn-message { background:white; border:1.5px solid var(--slate-200); color:var(--slate-700); }
+        .btn-message:hover { background:var(--slate-50); border-color:var(--slate-300); }
+        .btn-danger { background:white; border:1.5px solid #FCA5A5; color:var(--red-500); }
+        .btn-danger:hover { background:#FEF2F2; }
+        .btn-rate { background:linear-gradient(135deg,#F59E0B,#D97706); color:white; box-shadow:0 4px 14px rgba(245,158,11,.28); }
+        .btn-rate:hover { transform:translateY(-1px); box-shadow:0 6px 20px rgba(245,158,11,.4); }
+        .btn-rate.rated { background:white; border:1.5px solid var(--amber-400); color:#92400E; box-shadow:none; }
+        .btn-rate.rated:hover { background:var(--amber-100); transform:none; }
+
+        .role-tags { display:flex; gap:.4rem; flex-wrap:wrap; padding:.7rem 1.75rem; border-top:1px solid var(--slate-100); }
+        .role-tag { display:inline-flex; align-items:center; gap:4px; padding:4px 11px; border-radius:20px; font-size:12px; font-weight:700; }
+        .role-helper { background:var(--green-100); color:#065F46; }
+        .role-seeker  { background:var(--amber-100); color:#92400E; }
+        .role-verified{ background:#EDE9FE; color:#5B21B6; }
+
+        .stats-card { background:white; border-radius:var(--radius); border:1px solid var(--slate-200); box-shadow:var(--shadow-sm); padding:1.25rem 1.75rem; }
+        .stats-card-head { display:flex; align-items:center; gap:8px; font-family:'Almarai',sans-serif; font-size:1rem; font-weight:800; color:var(--slate-800); margin-bottom:1rem; }
+        .stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:.875rem; }
+        @media(max-width:600px){ .stats-grid { grid-template-columns:repeat(2,1fr); } }
+        .stat-box { display:flex; align-items:center; justify-content:space-between; padding:.875rem 1rem; border-radius:12px; border:1px solid var(--slate-100); background:var(--slate-50); gap:.5rem; }
+        .stat-box-left { display:flex; flex-direction:column; gap:2px; }
+        .stat-box-label { font-size:.78rem; color:var(--slate-500); }
+        .stat-box-val { font-family:'Almarai',sans-serif; font-size:1.5rem; font-weight:800; color:var(--slate-900); }
+        .stat-box-val.green { color:#10B981; }
+        .stat-icon { width:42px; height:42px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; }
+        .stat-icon.green-bg  { background:var(--green-100); }
+        .stat-icon.amber-bg  { background:var(--amber-100); }
+        .stat-icon.blue-bg   { background:var(--blue-100); }
+        .stat-icon.purple-bg { background:#EDE9FE; }
+
+        .sections { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; }
+        @media(max-width:700px){ .sections { grid-template-columns:1fr; } }
+        .section-card { background:white; border-radius:var(--radius); border:1px solid var(--slate-200); box-shadow:var(--shadow-sm); overflow:hidden; }
+        .section-card.full { grid-column:1/-1; }
+        .section-head { display:flex; justify-content:space-between; align-items:center; padding:1rem 1.5rem; border-bottom:1px solid var(--slate-100); }
+        .section-title { font-family:'Almarai',sans-serif; font-size:.95rem; font-weight:800; color:var(--slate-800); display:flex; align-items:center; gap:7px; }
+        .edit-link { font-size:.8rem; color:#10B981; font-weight:600; cursor:pointer; background:none; border:none; font-family:inherit; padding:4px 8px; border-radius:6px; transition:background var(--transition); }
+        .edit-link:hover { background:var(--green-100); }
+        .section-body { padding:1.25rem 1.5rem; display:flex; flex-direction:column; gap:.875rem; }
+        .info-row { display:flex; align-items:flex-start; gap:.875rem; }
+        .info-icon { width:34px; height:34px; border-radius:8px; background:var(--green-100); display:flex; align-items:center; justify-content:center; font-size:15px; flex-shrink:0; }
+        .info-content { flex:1; }
+        .info-label { font-size:.73rem; color:var(--slate-400); font-weight:500; margin-bottom:2px; }
+        .info-value { font-size:.875rem; color:var(--slate-800); font-weight:500; word-break:break-word; }
+        .info-value.placeholder { color:var(--slate-300); font-style:italic; }
+        .bio-text { font-size:.875rem; color:var(--slate-600); line-height:1.7; }
+        .bio-placeholder { font-size:.85rem; color:var(--slate-300); font-style:italic; }
+        .wilaya-badge { display:inline-flex; align-items:center; gap:5px; padding:5px 11px; background:var(--green-100); border:1px solid var(--green-200); border-radius:20px; font-size:.82rem; font-weight:600; color:#065F46; }
+
+        .danger-zone { border-color:#FCA5A5 !important; }
+        .danger-zone .section-head { border-bottom-color:#FEE2E2; }
+        .danger-zone .section-title { color:var(--red-500); }
+
+        #loadingScreen { position:fixed; inset:0; background:var(--green-50); display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:999; gap:1rem; }
+        .loading-logo { width:56px; height:56px; background:linear-gradient(135deg,#10B981,#059669); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:28px; animation:pulse 1.5s ease-in-out infinite; }
+        @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.05)} }
+        .loading-spinner { width:32px; height:32px; border:3px solid var(--green-200); border-top-color:#10B981; border-radius:50%; animation:spin .8s linear infinite; }
+        @keyframes spin { to{transform:rotate(360deg)} }
+        .loading-text { font-family:'Almarai',sans-serif; font-size:.95rem; color:var(--slate-500); }
+        .skel { background:linear-gradient(90deg,#F1F5F9 25%,#E2E8F0 50%,#F1F5F9 75%); background-size:200% 100%; animation:shimmer 1.5s infinite; border-radius:8px; }
+        @keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
+        .modal-overlay { display:none; position:fixed; inset:0; background:rgba(15,23,42,.5); backdrop-filter:blur(6px); z-index:200; align-items:center; justify-content:center; padding:1rem; }
+        .modal-overlay.open { display:flex; }
+        .modal { background:white; border-radius:20px; width:100%; max-width:600px; box-shadow:0 25px 60px rgba(0,0,0,.2); animation:modalIn .28s cubic-bezier(.16,1,.3,1); max-height:92vh; overflow-y:auto; }
+        @keyframes modalIn { from{opacity:0;transform:scale(.93) translateY(18px)} to{opacity:1;transform:none} }
+        .modal-head { display:flex; justify-content:space-between; align-items:center; padding:1.4rem 1.5rem 1rem; border-bottom:1px solid var(--slate-100); position:sticky; top:0; background:white; z-index:1; border-radius:20px 20px 0 0; }
+        .modal-title { font-family:'Almarai',sans-serif; font-size:1.1rem; font-weight:800; color:var(--slate-900); }
+        .modal-close { width:30px; height:30px; border-radius:8px; border:none; background:var(--slate-100); color:var(--slate-500); font-size:16px; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background var(--transition); flex-shrink:0; }
+        .modal-close:hover { background:var(--slate-200); }
+        .modal-body { padding:1.5rem; display:flex; flex-direction:column; gap:1.1rem; }
+        .modal-footer { padding:.875rem 1.5rem 1.5rem; display:flex; gap:.6rem; justify-content:flex-end; border-top:1px solid var(--slate-100); }
+        .modal-section-divider { display:flex; align-items:center; gap:.75rem; margin:.25rem 0; }
+        .modal-section-divider span { font-family:'Almarai',sans-serif; font-size:.82rem; font-weight:700; color:var(--slate-400); white-space:nowrap; }
+        .modal-section-divider::before,.modal-section-divider::after { content:''; flex:1; height:1px; background:var(--slate-200); }
+
+        .form-field { display:flex; flex-direction:column; gap:.4rem; }
+        .form-label { font-size:.79rem; font-weight:600; color:var(--slate-600); }
+        .form-input,.form-select,.form-textarea { padding:9px 13px; border:1.5px solid var(--slate-200); border-radius:10px; font-family:inherit; font-size:.875rem; color:var(--slate-700); transition:border-color var(--transition),box-shadow var(--transition); background:white; width:100%; }
+        .form-input:focus,.form-select:focus,.form-textarea:focus { outline:none; border-color:#10B981; box-shadow:0 0 0 3px rgba(16,185,129,.1); }
+        .form-textarea { resize:vertical; min-height:90px; }
+        .form-row { display:grid; grid-template-columns:1fr 1fr; gap:.875rem; }
+        @media(max-width:500px){ .form-row { grid-template-columns:1fr; } }
+
+        .role-selector { display:flex; gap:.875rem; flex-wrap:wrap; }
+        .role-card { flex:1; min-width:140px; border:2px solid var(--slate-200); border-radius:12px; padding:1rem; cursor:pointer; transition:all var(--transition); background:white; display:flex; flex-direction:column; align-items:center; gap:.4rem; text-align:center; position:relative; }
+        .role-card:hover { border-color:#10B981; background:var(--green-50); transform:translateY(-1px); }
+        .role-card.selected { border-color:#10B981; background:var(--green-50); box-shadow:0 0 0 3px rgba(16,185,129,.12); }
+        .role-card.selected::after { content:'✓'; position:absolute; top:8px; inset-inline-end:8px; width:20px; height:20px; background:#10B981; border-radius:50%; color:white; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+        .role-card-icon { font-size:2rem; }
+        .role-card-title { font-family:'Almarai',sans-serif; font-weight:700; font-size:.875rem; color:var(--slate-800); }
+        .role-card-desc { font-size:.75rem; color:var(--slate-500); line-height:1.4; }
+        .role-card input[type=checkbox] { display:none; }
+
+        .star-picker { display:flex; gap:6px; align-items:center; justify-content:center; padding:.6rem 0; }
+        .star-pick { font-size:2.4rem; cursor:pointer; color:#D1D5DB; transition:color .13s,transform .13s; line-height:1; user-select:none; }
+        .star-pick:hover,.star-pick.hover,.star-pick.active { color:var(--amber-400); transform:scale(1.18); }
+        .star-pick.active { transform:scale(1.1); }
+        .star-pick-label { text-align:center; font-size:.83rem; font-weight:600; color:var(--slate-500); min-height:1.3rem; }
+        .star-pick-label.filled { color:#D97706; }
+        .rating-summary-banner { display:flex; align-items:center; gap:.75rem; background:var(--amber-100); border:1px solid #FDE68A; border-radius:12px; padding:.875rem 1.1rem; }
+        .rating-summary-banner .big-score { font-family:'Almarai',sans-serif; font-size:2rem; font-weight:800; color:#92400E; }
+        .summary-detail { display:flex; flex-direction:column; gap:2px; }
+        .review-count { font-size:.76rem; color:#92400E; opacity:.7; }
+        .rating-card { display:flex; flex-direction:column; gap:.35rem; padding:.875rem; background:var(--green-50); border-radius:10px; border:1px solid var(--green-100); }
+        .rating-card-header { display:flex; align-items:center; justify-content:space-between; }
+        .rating-card-rater { display:flex; align-items:center; gap:.5rem; font-size:.8rem; font-weight:600; color:var(--slate-700); }
+        .rating-card-avatar { width:26px; height:26px; border-radius:50%; background:linear-gradient(135deg,#10B981,#059669); display:flex; align-items:center; justify-content:center; color:white; font-size:.72rem; font-weight:700; }
+        .rating-card-date { font-size:.72rem; color:var(--slate-400); }
+        .rating-card-comment { font-size:.85rem; color:var(--slate-600); line-height:1.5; }
+
+        .toast { position:fixed; bottom:1.5rem; inset-inline-end:1.5rem; z-index:9999; background:var(--slate-900); color:white; padding:.875rem 1.4rem; border-radius:12px; font-size:.855rem; font-weight:500; box-shadow:0 8px 24px rgba(0,0,0,.2); transform:translateY(20px); opacity:0; transition:all .3s cubic-bezier(.16,1,.3,1); display:flex; align-items:center; gap:.5rem; max-width:310px; }
+        .toast.show { transform:translateY(0); opacity:1; }
+        .toast.success { background:linear-gradient(135deg,#059669,#047857); }
+        .toast.error { background:linear-gradient(135deg,#DC2626,#B91C1C); }
+        .toast.info { background:linear-gradient(135deg,#2563EB,#1D4ED8); }
+
+        ::-webkit-scrollbar { width:5px; } ::-webkit-scrollbar-track { background:transparent; } ::-webkit-scrollbar-thumb { background:var(--slate-300); border-radius:3px; }
+        @media(max-width:640px){
+            .page { padding:1rem; }
+            .profile-card-top { flex-direction:column; align-items:flex-start; }
+            .sections { grid-template-columns:1fr; }
+            .stats-grid { grid-template-columns:repeat(2,1fr); }
+        }
+    </style>
+</head>
+<body>
+
+<div id="loadingScreen">
+    <div class="loading-logo">🤝</div>
+    <div class="loading-spinner"></div>
+    <div class="loading-text" id="loadingText">جاري التحميل...</div>
+</div>
+
+<header>
+    <div class="header-inner">
+        <div class="header-left">
+            <a href="dashboard.html" class="back-btn">
+                <span id="backArrow">←</span>
+                <span data-t="back">العودة</span>
+            </a>
+            <div class="lang-switcher" id="langSwitcher">
+                <button class="lang-btn" onclick="toggleLangDropdown()">
+                    <span id="langFlag">🇩🇿</span>
+                    <span id="langLabel">عربي</span>
+                    <span class="chevron">▾</span>
+                </button>
+                <div class="lang-dropdown" id="langDropdown">
+                    <button class="lang-option" onclick="setLang('ar')">🇩🇿 العربية</button>
+                    <button class="lang-option" onclick="setLang('fr')">🇫🇷 Français</button>
+                    <button class="lang-option" onclick="setLang('en')">🇬🇧 English</button>
+                </div>
+            </div>
+        </div>
+        <a href="dashboard.html" class="logo">
+            <div class="logo-mark">🤝</div>
+            <h1>Sa3dni DZ</h1>
+        </a>
+    </div>
+</header>
+
+<div class="page">
+    <div class="profile-cover"></div>
+
+    <div class="profile-card">
+        <div class="profile-card-top">
+            <div class="avatar-name-row">
+                <div class="avatar-circle" id="avatarCircle" onclick="handleAvatarClick()">
+                    <span id="avatarInitial">؟</span>
+                    <img id="avatarImg" src="" alt="" style="display:none">
+                    <div class="avatar-edit-overlay" id="avatarEditOverlay">✏️</div>
+                </div>
+                <input type="file" id="avatarInput" accept="image/*" onchange="handleAvatarChange(event)">
+                <div class="profile-info">
+                    <div class="profile-name" id="displayName">
+                        <div class="skel" style="width:160px;height:24px;"></div>
+                    </div>
+                    <div class="profile-meta">
+                        <span>
+                            <div class="stars" id="starsDisplay"></div>
+                            <span class="rating-score" id="ratingScore">0.0</span>
+                            <span class="rating-count" id="ratingCount">(0)</span>
+                        </span>
+                        <span id="wilayaDisplay" style="display:none">📍 <span id="wilayaText"></span></span>
+                        <span id="memberSince">📅 <span data-t="member_since">عضو منذ</span> <span id="joinDate">...</span></span>
+                    </div>
+                </div>
+            </div>
+            <!-- Own profile actions -->
+            <div class="profile-actions" id="ownActions">
+                <button class="btn btn-primary" onclick="openModal('editProfileModal')">
+                    ✏️ <span data-t="edit_profile">تعديل الملف الشخصي</span>
+                </button>
+                <a class="btn btn-message" id="ownMsgBtn" href="messages.html" style="display:none;">
+                    💬 <span data-t="messages">الرسائل</span>
+                </a>
+            </div>
+            <!-- Visitor actions -->
+            <div class="profile-actions" id="visitorActions" style="display:none;">
+                <a class="btn btn-message" id="sendMsgBtn" href="messages.html">
+                    💬 <span data-t="send_message">إرسال رسالة</span>
+                </a>
+                <button class="btn btn-rate" id="rateBtn" onclick="openRateModal()">
+                    <span id="rateBtnIcon">⭐</span>
+                    <span id="rateBtnLabel" data-t="rate_this_user">قيّم هذا الشخص</span>
+                </button>
+            </div>
+        </div>
+        <div class="role-tags" id="roleTags">
+            <div class="skel" style="width:90px;height:24px;border-radius:20px;"></div>
+        </div>
+    </div>
+
+    <div class="stats-card">
+        <div class="stats-card-head">📊 <span data-t="my_stats">إحصائياتي</span></div>
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-box-left">
+                    <div class="stat-box-label" data-t="stat_helps">المساعدات</div>
+                    <div class="stat-box-val green" id="statHelped">0</div>
+                </div>
+                <div class="stat-icon green-bg">🤝</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-box-left">
+                    <div class="stat-box-label" data-t="stat_helped_people">الأشخاص الذين ساعدتهم</div>
+                    <div class="stat-box-val green" id="statHelpedPeople">0</div>
+                </div>
+                <div class="stat-icon purple-bg">👥</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-box-left">
+                    <div class="stat-box-label" data-t="stat_rating">التقييمات</div>
+                    <div class="stat-box-val green" id="statRating">0</div>
+                </div>
+                <div class="stat-icon amber-bg">⭐</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-box-left">
+                    <div class="stat-box-label" data-t="stat_member_since">عضو منذ</div>
+                    <div class="stat-box-val green" id="statJoinYear" style="font-size:1.1rem;">—</div>
+                </div>
+                <div class="stat-icon green-bg">📅</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="sections">
+        <div class="section-card">
+            <div class="section-head">
+                <div class="section-title">📋 <span data-t="contact_info">معلومات التواصل</span></div>
+                <button class="edit-link own-only" onclick="openModal('editProfileModal')" data-t="edit">تعديل</button>
+            </div>
+            <div class="section-body">
+                <div class="info-row"><div class="info-icon">📧</div><div class="info-content"><div class="info-label" data-t="email">البريد الإلكتروني</div><div class="info-value" id="infoEmail"><div class="skel" style="width:160px;height:14px;"></div></div></div></div>
+                <div class="info-row"><div class="info-icon">📞</div><div class="info-content"><div class="info-label" data-t="phone">رقم الهاتف</div><div class="info-value" id="infoPhone"><div class="skel" style="width:120px;height:14px;"></div></div></div></div>
+                <div class="info-row"><div class="info-icon">📍</div><div class="info-content"><div class="info-label" data-t="location">الموقع</div><div class="info-value" id="infoLocation"><div class="skel" style="width:140px;height:14px;"></div></div></div></div>
+                <div class="info-row"><div class="info-icon">🌐</div><div class="info-content"><div class="info-label" data-t="preferred_lang">اللغة المفضلة</div><div class="info-value" id="infoLang">—</div></div></div>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <div class="section-head">
+                <div class="section-title">💬 <span data-t="about_me">نبذة عني</span></div>
+                <button class="edit-link own-only" onclick="openModal('editBioModal')" data-t="edit">تعديل</button>
+            </div>
+            <div class="section-body">
+                <div id="bioDisplay" class="bio-placeholder" data-t="bio_placeholder">أضف نبذة تعريفية عنك...</div>
+                <div class="info-row" style="margin-top:.25rem"><div class="info-icon">✅</div><div class="info-content"><div class="info-label" data-t="account_status">حالة الحساب</div><div class="info-value" id="accountStatus">—</div></div></div>
+                <div class="info-row"><div class="info-icon">🔒</div><div class="info-content"><div class="info-label" data-t="verification">التحقق</div><div class="info-value" id="verifyStatus">—</div></div></div>
+            </div>
+        </div>
+
+        <div class="section-card full">
+            <div class="section-head">
+                <div class="section-title">⭐ <span data-t="ratings_section">التقييمات المستلمة</span></div>
+            </div>
+            <div class="section-body" id="ratingsBody">
+                <div style="text-align:center;padding:1.5rem;color:var(--slate-300);font-size:2.2rem;">⭐</div>
+                <div style="text-align:center;color:var(--slate-400);font-size:.875rem;" data-t="no_ratings">لا توجد تقييمات بعد</div>
+            </div>
+        </div>
+
+        <div class="section-card full danger-zone own-only" id="dangerZone">
+            <div class="section-head"><div class="section-title">⚠️ <span data-t="danger_zone">منطقة الخطر</span></div></div>
+            <div class="section-body" style="flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+                <div>
+                    <div style="font-weight:600;color:var(--slate-800);margin-bottom:3px;" data-t="delete_account_title">حذف الحساب</div>
+                    <div style="font-size:.83rem;color:var(--slate-500);" data-t="delete_account_desc">سيتم حذف جميع بياناتك نهائياً ولا يمكن التراجع عن هذا الإجراء.</div>
+                </div>
+                <button class="btn btn-danger" onclick="confirmDeleteAccount()">🗑️ <span data-t="delete_account_btn">حذف الحساب</span></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Profile Modal -->
+<div class="modal-overlay" id="editProfileModal">
+    <div class="modal" style="max-width:640px;">
+        <div class="modal-head">
+            <div class="modal-title" data-t="edit_profile">تعديل الملف الشخصي</div>
+            <button class="modal-close" onclick="closeModal('editProfileModal')">✕</button>
+        </div>
+        <div class="modal-body">
+            <div class="form-row">
+                <div class="form-field"><label class="form-label" data-t="first_name">الاسم الأول</label><input class="form-input" id="editFirstName" type="text"></div>
+                <div class="form-field"><label class="form-label" data-t="last_name">اسم العائلة</label><input class="form-input" id="editLastName" type="text"></div>
+            </div>
+            <div class="form-field"><label class="form-label" data-t="phone">رقم الهاتف</label><input class="form-input" id="editPhone" type="tel" placeholder="0555 123 456"></div>
+            <div class="form-row">
+                <div class="form-field">
+                    <label class="form-label" data-t="wilaya">الولاية</label>
+                    <select class="form-select" id="editWilaya" onchange="populateCommunes()">
+                        <option value="">— اختر الولاية —</option>
+                    </select>
+                </div>
+                <div class="form-field">
+                    <label class="form-label" data-t="commune">البلدية</label>
+                    <select class="form-select" id="editCommune">
+                        <option value="">— اختر البلدية —</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-field">
+                <label class="form-label" data-t="role_label">دوري في المنصة</label>
+                <div class="role-selector">
+                    <div class="role-card" id="roleCardHelper" onclick="selectRole('helper')">
+                        <input type="checkbox" id="roleHelper" value="helper">
+                        <div class="role-card-icon">🤝</div>
+                        <div class="role-card-title" data-t="role_helper_label">مساعد</div>
+                        <div class="role-card-desc" data-t="role_helper_desc">أقدّم مساعدتي للآخرين</div>
+                    </div>
+                    <div class="role-card" id="roleCardSeeker" onclick="selectRole('seeker')">
+                        <input type="checkbox" id="roleSeeker" value="seeker">
+                        <div class="role-card-icon">🙋</div>
+                        <div class="role-card-title" data-t="role_seeker_label">باحث عن مساعدة</div>
+                        <div class="role-card-desc" data-t="role_seeker_desc">أنشر طلبات للحصول على مساعدة</div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-field">
+                <label class="form-label" data-t="preferred_lang">اللغة المفضلة</label>
+                <select class="form-select" id="editLang">
+                    <option value="ar">🇩🇿 العربية</option>
+                    <option value="fr">🇫🇷 Français</option>
+                    <option value="en">🇬🇧 English</option>
+                </select>
+            </div>
+            <div class="modal-section-divider"><span data-t="change_password_section">تغيير كلمة المرور</span></div>
+            <div style="background:var(--slate-50);border:1px solid var(--slate-100);border-radius:12px;padding:1rem;display:flex;flex-direction:column;gap:.875rem;">
+                <div style="font-size:.8rem;color:var(--slate-400);" data-t="change_password_hint">اتركها فارغة إذا لم ترد تغيير كلمة المرور</div>
+                <div class="form-row">
+                    <div class="form-field"><label class="form-label" data-t="new_password">كلمة المرور الجديدة</label><input class="form-input" id="newPassword" type="password" placeholder="••••••••" minlength="8"></div>
+                    <div class="form-field"><label class="form-label" data-t="confirm_password">تأكيد كلمة المرور</label><input class="form-input" id="confirmNewPassword" type="password" placeholder="••••••••" minlength="8"></div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-outline" onclick="closeModal('editProfileModal')" data-t="cancel">إلغاء</button>
+            <button class="btn btn-primary" onclick="saveProfile()" id="saveProfileBtn">💾 <span data-t="save">حفظ</span></button>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Bio Modal -->
+<div class="modal-overlay" id="editBioModal">
+    <div class="modal" style="max-width:500px;">
+        <div class="modal-head">
+            <div class="modal-title" data-t="edit_bio">تعديل النبذة التعريفية</div>
+            <button class="modal-close" onclick="closeModal('editBioModal')">✕</button>
+        </div>
+        <div class="modal-body">
+            <div class="form-field"><label class="form-label" data-t="bio">نبذة عنك</label><textarea class="form-textarea" id="editBio" placeholder="أخبر الآخرين قليلاً عن نفسك..." style="min-height:130px;"></textarea></div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-outline" onclick="closeModal('editBioModal')" data-t="cancel">إلغاء</button>
+            <button class="btn btn-primary" onclick="saveBio()">💾 <span data-t="save">حفظ</span></button>
+        </div>
+    </div>
+</div>
+
+<!-- Rate User Modal -->
+<div class="modal-overlay" id="rateUserModal">
+    <div class="modal" style="max-width:440px;">
+        <div class="modal-head">
+            <div class="modal-title" data-t="rate_modal_title">تقييم المستخدم</div>
+            <button class="modal-close" onclick="closeModal('rateUserModal')">✕</button>
+        </div>
+        <div class="modal-body">
+            <div id="existingRatingBanner" style="display:none;" class="rating-summary-banner">
+                <div class="big-score" id="myPrevScore">5</div>
+                <div class="summary-detail"><div id="myPrevStars"></div><div class="review-count" data-t="your_prev_rating">تقييمك السابق</div></div>
+            </div>
+            <div class="form-field" style="align-items:center;">
+                <div class="form-label" data-t="choose_stars">اختر عدد النجوم</div>
+                <div class="star-picker" id="starPicker">
+                    <span class="star-pick" data-val="1" onclick="pickStar(1)" onmouseover="hoverStar(1)" onmouseout="unhoverStar()">★</span>
+                    <span class="star-pick" data-val="2" onclick="pickStar(2)" onmouseover="hoverStar(2)" onmouseout="unhoverStar()">★</span>
+                    <span class="star-pick" data-val="3" onclick="pickStar(3)" onmouseover="hoverStar(3)" onmouseout="unhoverStar()">★</span>
+                    <span class="star-pick" data-val="4" onclick="pickStar(4)" onmouseover="hoverStar(4)" onmouseout="unhoverStar()">★</span>
+                    <span class="star-pick" data-val="5" onclick="pickStar(5)" onmouseover="hoverStar(5)" onmouseout="unhoverStar()">★</span>
+                </div>
+                <div class="star-pick-label" id="starPickLabel">—</div>
+            </div>
+            <div class="form-field">
+                <label class="form-label" data-t="rating_comment_label">تعليق (اختياري)</label>
+                <textarea class="form-textarea" id="ratingComment" style="min-height:80px;" placeholder="اكتب تعليقك هنا..."></textarea>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-outline" onclick="closeModal('rateUserModal')" data-t="cancel">إلغاء</button>
+            <button class="btn btn-rate" onclick="submitRating()" id="submitRatingBtn" disabled>⭐ <span data-t="submit_rating">إرسال التقييم</span></button>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"><span id="toastMsg"></span></div>
+
+<script>
+// ════════════ WILAYAS DATA ════════════
+const WILAYAS_DATA = [
+  {code:"01",name:"أدرار",communes:["أدرار","أولف","رقان","تيميمون","أوقروت","تامنطيط","فنوغيل","تسابيت","بودة","بورج باجي مختار","تالمين","قصر قدور","متارفة"]},
+  {code:"02",name:"الشلف",communes:["الشلف","تنس","أم الدروع","بني حواء","الهرندة","عين مران","أبو الحسن","الكريمية","بريرة","سيدي عكاشة","واد قويح","مزغران","حرازلية","عين الدهب","واد فضة"]},
+  {code:"03",name:"الأغواط",communes:["الأغواط","قلتة سيدي سعد","عين ماضي","تاجموت","قصر الحيران","السبعي","سيدي بوزيد","حاسي الرمل","أفلو","سبقاق","الغيشة","بريدة","قصيبة","سيدي مخلوف"]},
+  {code:"04",name:"أم البواقي",communes:["أم البواقي","عين البيضاء","عين مليلة","عين الفكرون","رأس العيون","مسكيانة","سوق نعمان","فكيرينة","عين قشرة","الزرق","كيمل","عين السنونر","طولة","الحارة","حمام الصالحين"]},
+  {code:"05",name:"باتنة",communes:["باتنة","عرس","مروانة","سريانة","فسديس","رأس العيون","إشمول","آريس","تكوت","نقاوس","منعة","عين جاسر","تيغرغار","بلوهيلات","عين ياقوت","بوزينة","قصبة","تازولت","بريكة","أبار"]},
+  {code:"06",name:"بجاية",communes:["بجاية","أقبو","سدوك","تيشي","تاقربوست","إغيل علي","سوق الإثنين","أميزور","بني مليكش","أوزلاقن","تمريجت","واد الجمعة","إغرام","خراطة"]},
+  {code:"07",name:"بسكرة",communes:["بسكرة","سيدي عقبة","طولقة","أولاد جلال","أورلال","الحاجب","عين الناقة","البسباس","زريبة الوادي","الدوسن","جمورة","مشونش","القنطرة","العامرية","برانيس","أوماش","ليشانة","لوطاية"]},
+  {code:"08",name:"بشار",communes:["بشار","كرزاز","المريجة","أبادلة","طبلبالة","إقلي","بني عباس","الوطية","العسلة","لحمر","بوكايس","القنادسة"]},
+  {code:"09",name:"البليدة",communes:["البليدة","واد الأليق","بني تامو","الأربعاء","أولاد يعيش","موزاية","الشريعة","مفتاح","سيدي موسى","الحمام الملواني","بوعيش","بوفاريك","العفرون","دواودة"]},
+  {code:"10",name:"البويرة",communes:["البويرة","سور الغزلان","لقصر","أولاد راشد","عين بسام","مشدالة","زبربر","حيزر","ريدان","واد البردي","عموقران","آيت لعزيز","خفوضة","برج أوخريص","الهاشمية","بئر غبالو"]},
+  {code:"11",name:"تمنراست",communes:["تمنراست","عين قزام","تازروك","إن جدي","إن لفيل","إن أميناس"]},
+  {code:"12",name:"تبسة",communes:["تبسة","أم علي","الشريعة","بئر العاتر","تليسة","مرسط","واد الزيتون","نقرين","الحمامات","فركان","بئر مقدم","بلجلالة","العوينات","فجوج"]},
+  {code:"13",name:"تلمسان",communes:["تلمسان","بني مستار","مغنية","سبدو","أولاد ميمون","رمشي","بني هواري","فلاوسن","عين يوسف","السواني","بني سنوس","منصورة","عين تالوت","شتوان","الغزوات","حمام بوغرارة","سيدي العبدلي","بني خلاد","صبرا","بوهلول","مرسى بن مهيدي","سوق الثلاثاء"]},
+  {code:"14",name:"تيارت",communes:["تيارت","السوقر","الدحمانية","مسعد","رحوية","فرندة","الخضارة","مدروسة","دويرة","عين الذهب"]},
+  {code:"15",name:"تيزي وزو",communes:["تيزي وزو","أزفون","عزازقة","واد عيسي","بني يني","آيث دوالا","زكري","درعة الميزان","واد أيسي","تيمزريت","فريحة","آيث بوعدو","بوزقن","أغريب","واد بوغني","أقبيل","بوجيمة","تيقزيرت","صوامع","سي المحمد","أقفادو","لربعاء نايث إيراثن","تيزي ريشة","تفروات"]},
+  {code:"16",name:"الجزائر",communes:["الجزائر الوسط","سيدي امحمد","باب الواد","القصبة","المدنية","رأس الجبل","بولوغين","بن عكنون","القبة","الحراش","دار البيضاء","المرادية","حسين داي","برج الكيفان","المحمدية","الدويرة","الرغاية","بوزريعة","بئر توتة","الأبيار","دالي ابراهيم","الدرارية","سطاوالي","الشراقة","حيدرة","واد قريش","بئر خادم","آين النعجة","آين بنيان"]},
+  {code:"17",name:"الجلفة",communes:["الجلفة","أولاد نايل","سيدي لعجال","الإدريسية","سيدي بايزيد","حاسي بحبح","دار الشيوخ","تعظيمت","مسعد","زكار","سلمانة","بيرين","أم العظام","فيض البطمة"]},
+  {code:"18",name:"جيجل",communes:["جيجل","الطاهير","العوانة","الأمير عبد القادر","القنار","السبت","أولاد راشد","غبالة","الجمعة بني شعيب","الشقفة","برج الطهر","خير الدين","سيدي معروف","تكستة","زيامة منصورية","بوحامد","واد أنجا"]},
+  {code:"19",name:"سطيف",communes:["سطيف","قجال","بابور","عين قشرة","بئر العرش","بني وارتيلان","البيضة","رأس الماء","بني مختار","عولمة","الرصفة","سيدي آيسة","حمام السخنة","عين ولمان","ميجانة","بني عزيز","صالح باي","بئر السبع","البسطة"]},
+  {code:"20",name:"سعيدة",communes:["سعيدة","سيدي بوبكر","عين الحجر","يوب","تيرقين","سيدي أحمد","واد سهلول","هونيت","معمورة","الحساسنة","مولاي الطاهر"]},
+  {code:"21",name:"سكيكدة",communes:["سكيكدة","رمضان جمال","زيغود يوسف","الحروش","القل","بني بشير","عزابة","واد الزهور","بوشطاطة","فلفلة","كركرة","قلعة بوصبع","سطارة","كولو","سيدي مزغيش"]},
+  {code:"22",name:"سيدي بلعباس",communes:["سيدي بلعباس","رأس الماء","مرحوم","تيسسيوت","العياد","طلاقي","واد تاوريرت","السهالة","عين الثريد","مسيد","سيدي خالد","تلاغ","سيدي داود"]},
+  {code:"23",name:"عنابة",communes:["عنابة","سرحان","البوني","تريبش","المحمدية","الشط","السدرة","برحال","واد العنب","مجاز عمار"]},
+  {code:"24",name:"قالمة",communes:["قالمة","ندرومة","بلهيرش","راحة","بوحمدان","خزارة","بن جراح","العلمة","حمام دبغ","واد الزيتون","سلاوات","بوعتي محمود","عين الطيب"]},
+  {code:"25",name:"قسنطينة",communes:["قسنطينة","الخروب","ديدوش مراد","إبن زياد","عين أبيض","بني حميدان","حامة بوزيان","الحمامات","أولاد رحمون","عين سمارة"]},
+  {code:"26",name:"المدية",communes:["المدية","القلب","العزيزية","الجبالية","تابلاط","ثنية الأحد","بوسادة","أولاد دايد","سيدي ناصر","قصر البخاري","البرواقية","الحمدانية","زرزور","مجبر","بني سليمان","بوراشد"]},
+  {code:"27",name:"مستغانم",communes:["مستغانم","سيدي علي","عشعاشة","خير الدين","ماسرة","حجاج","صيادة","القليعة","واد الخيران","سيدي لخضر","بلعيمة","أرزيو","عين بودينار"]},
+  {code:"28",name:"مسيلة",communes:["مسيلة","بوسعادة","القلتة","أولاد سيدي إبراهيم","الحوامد","خبانة","سيدي عيسى","المطارفة","الهامل","بريكة","أولاد مادي","بن سرور","المعاضيد","واد الميت","أولاد محمد","المقرن","تارمونت"]},
+  {code:"29",name:"معسكر",communes:["معسكر","سيق","غريس","واد العبد","نسمبلة","المنور","واد عبد الله","بوهني","الحاشم","زلامطة","البرج","سيدي قادر","آين فراح","فروحة"]},
+  {code:"30",name:"ورقلة",communes:["ورقلة","النقوسة","سيدي خويلد","الرويسات","تقرت","المنقر","بلدة أمر","الحجيرة","سيدي سليمان","المقارين"]},
+  {code:"31",name:"وهران",communes:["وهران","العنصر","سيدي الشحمي","بئر الجير","أرزيو","بطيوة","عين الترك","المرسى الكبير","السانية","الكرمة","مسرغين","واد تليلات","سيدي بنور","عين البيا","بوفاطمة"]},
+  {code:"32",name:"البيض",communes:["البيض","الأبيض سيدي الشيخ","ستار","واد قصب","الشقيق","الكعبية","سيدي خالد","واد المخي","بوقطب","طريفاوي","المحرة","جنين بورزق","رقيبة"]},
+  {code:"33",name:"إليزي",communes:["إليزي","دبداب","إن أميناس","إن ازاوا","إيلمان","برج عمر إدريس"]},
+  {code:"34",name:"برج بوعريريج",communes:["برج بوعريريج","الرأس المعروف","تيليثمان","بن داود","آيث الأنصار","الشعثة","بئر كسدالة","ثنية الأحد","غيلاسة","الأنصار","واد العلايق","مجانة","البشير الإبراهيمي","الحمادية","عين تسرة"]},
+  {code:"35",name:"بومرداس",communes:["بومرداس","ثنية العابد","دلس","إيسر","برج منايل","تيجلابين","خميس الخشنة","أفير","الناصرية","بن شود","روينة","سي مصطفى","بودواو","فراوسن"]},
+  {code:"36",name:"الطارف",communes:["الطارف","بن مهيدي","بحيرة","حميام","واد زيتون","الشافية","بوقوس","شيحان","العيون","أم الطبول","لقالة","بسباس"]},
+  {code:"37",name:"تيندوف",communes:["تيندوف","الواد"]},
+  {code:"38",name:"تيسمسيلت",communes:["تيسمسيلت","الأزهرية","برج الأمير خالد","سيدي الدجيلي","الصوماع","تاحداميت","لارباء","بوقايد","خمستية","واد بسام","أولاد بسام","الخميس"]},
+  {code:"39",name:"الوادي",communes:["الوادي","الرباح","حاسي خليفة","الدبيلة","سيدي عون","الطالب العربي","بن قشة","الطيبات","سيدي عمران","حاسي مسعود","القمار","المغير","سيدي خليل","واد الكبريت"]},
+  {code:"40",name:"خنشلة",communes:["خنشلة","بابار","قايس","بغاي","أنسيغة","بني علي","مرزيوق","شلية","بن علي","ثلجة","بوحمامة","بئر العانة","الرميلة"]},
+  {code:"41",name:"سوق أهراس",communes:["سوق أهراس","أنالة","واد الكبريت","ويلان","لحنان","مدعونة","سيدي فرج","واد البردي","صالح دريدر","المشروحة","تاورة","الحنانشة","الدريعة","سيدي موسى","خميسة","عين زانة"]},
+  {code:"42",name:"تيبازة",communes:["تيبازة","الجميلة","بوهارون","فوكة","خميستي","واد الشاهد","آين تاقبالة","بني ميلك","مناصر","مسفران","مراد","حاجوت","بوعيسى","العميرة","الأزبحة","شرشل","القليعة","صدراية","آين بنيان","الداموس"]},
+  {code:"43",name:"ميلة",communes:["ميلة","سيدي مروان","تسادان هادوش","الطيبة","عميرة عرفان","واد السقي","تيرنطال","واد ستيتن","تيكسة","واد النجاء","راشد","المشيرة"]},
+  {code:"44",name:"عين الدفلى",communes:["عين الدفلى","العطاف","مليانة","جندل","حمام ريغة","أولاد بن عيشة","بورحال","تشتيان","خمستي","سيدي لخضر","أم الدروع","بن علي","بطحية","إشمول","بوقدير","الأبيار","واد الشلف"]},
+  {code:"45",name:"النعامة",communes:["النعامة","مشرية","عسلة","صفيصيفة","تيوت","عين الصفراء","جينان بورزق","آسلا","المغيلة","القصدير"]},
+  {code:"46",name:"عين تموشنت",communes:["عين تموشنت","واد بركش","سيدي بن عدة","أولاد بو سفيان","المطمر","سبعة شيوخ","تارقة","عين الكيحل","أولاد كيحل","بني صاف","سيدي سفيان","واد كبيبط","القسطيل"]},
+  {code:"47",name:"غرداية",communes:["غرداية","بريان","الغروارة","بنورة","المنيعة","متليلي","زلفانة","سبسب","الأطرف","حاسي القارة","القرارة","ضاية بن ضحوة"]},
+  {code:"48",name:"غليزان",communes:["غليزان","الجمعاء","مصطفى بن إبراهيم","عمي مجيد","زمورة","الرمكة","أولاد عيسى","يلل","دواودة","مزاريع","بوجميعة","سيدي قادر","الواوجي","لوراي","ثنية الأحد"]},
+  {code:"49",name:"تيميمون",communes:["تيميمون","أولف","أقبلي","زاوية كنته","تالمين","بودة","أوقروت","كوسان","قصر قدور","تيمقتن","رقان"]},
+  {code:"50",name:"بورج باجي مختار",communes:["بورج باجي مختار"]},
+  {code:"51",name:"أولاد جلال",communes:["أولاد جلال","الرافع","الدوسن","ليشانة","فوغالة","عين قشرة"]},
+  {code:"52",name:"بني عباس",communes:["بني عباس","الوطية","لحمر","المريجة","أبادلة"]},
+  {code:"53",name:"إن صالح",communes:["إن صالح","فقارة الزوا","صبع"]},
+  {code:"54",name:"إن قزام",communes:["إن قزام","بلكور","كوفي واناس"]},
+  {code:"55",name:"توقرت",communes:["توقرت","المنقر","سيدي سليمان","تبركانت","النزلة","الزاوية العابدية","تماسين","بلدة أمر"]},
+  {code:"56",name:"جانت",communes:["جانت","الكركار"]},
+  {code:"57",name:"المغير",communes:["المغير","دبيلة","سيدي خليل","واد الريغ","طالب العربي"]},
+  {code:"58",name:"المنيعة",communes:["المنيعة","حاسي القارة","الطيبات","ضاية بن ضحوة"]}
+];
+
+function initWilayas(){
+    const sel=document.getElementById('editWilaya');
+    WILAYAS_DATA.forEach(w=>{ const o=document.createElement('option'); o.value=w.name; o.textContent=`(${w.code}) ${w.name}`; sel.appendChild(o); });
+}
+function populateCommunes(selectedCommune){
+    const wn=document.getElementById('editWilaya').value;
+    const cs=document.getElementById('editCommune');
+    cs.innerHTML='<option value="">— اختر البلدية —</option>';
+    if(!wn) return;
+    const w=WILAYAS_DATA.find(x=>x.name===wn); if(!w) return;
+    w.communes.forEach(c=>{ const o=document.createElement('option'); o.value=c; o.textContent=c; if(selectedCommune&&c===selectedCommune) o.selected=true; cs.appendChild(o); });
+}
+
+// ════════════ SUPABASE ════════════
+const SUPABASE_URL='https://luxfkqjlslktxclbogrc.supabase.co';
+const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx1eGZrcWpsc2xrdHhjbGJvZ3JjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY2MzAwNjAsImV4cCI6MjA5MjIwNjA2MH0._DIPhex_2XFBzfy_5m63Ql-F9zumZCVoGwwgXjtmAGU';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+const urlParams=new URLSearchParams(window.location.search);
+const viewingId=urlParams.get('id');
+
+// ════════════ TRANSLATIONS ════════════
+const T_MAP={
+    ar:{dir:'rtl',back:'العودة',edit_profile:'تعديل الملف الشخصي',edit:'تعديل',save:'حفظ',cancel:'إلغاء',member_since:'عضو منذ',my_stats:'إحصائياتي',stat_helps:'المساعدات',stat_helped_people:'الأشخاص الذين ساعدتهم',stat_rating:'التقييمات',stat_member_since:'عضو منذ',contact_info:'معلومات التواصل',email:'البريد الإلكتروني',phone:'رقم الهاتف',location:'الموقع',preferred_lang:'اللغة المفضلة',about_me:'نبذة عني',bio_placeholder:'أضف نبذة تعريفية عنك...',account_status:'حالة الحساب',verification:'التحقق',active:'نشط ✅',verified:'موثّق ✅',not_verified:'غير موثّق',ratings_section:'التقييمات المستلمة',no_ratings:'لا توجد تقييمات بعد',danger_zone:'منطقة الخطر',delete_account_title:'حذف الحساب',delete_account_desc:'سيتم حذف جميع بياناتك نهائياً ولا يمكن التراجع عن هذا الإجراء.',delete_account_btn:'حذف الحساب',no_phone:'لم يُضف رقم هاتف',no_location:'لم تُحدد الموقع',edit_bio:'تعديل النبذة',bio:'نبذة عنك',role_label:'دوري في المنصة',role_helper_label:'مساعد',role_seeker_label:'باحث عن مساعدة',role_helper_desc:'أقدّم مساعدتي للآخرين',role_seeker_desc:'أنشر طلبات للحصول على مساعدة',first_name:'الاسم الأول',last_name:'اسم العائلة',wilaya:'الولاية',commune:'البلدية',new_password:'كلمة المرور الجديدة',confirm_password:'تأكيد كلمة المرور',change_password_section:'تغيير كلمة المرور',change_password_hint:'اتركها فارغة إذا لم ترد تغيير كلمة المرور',saved_ok:'تم الحفظ بنجاح ✅',pass_changed:'تم تغيير كلمة المرور ✅',pass_mismatch:'كلمات المرور غير متطابقة',pass_short:'8 أحرف على الأقل',delete_confirm:'هل أنت متأكد من حذف حسابك؟ لا يمكن التراجع.',lang_ar:'العربية 🇩🇿',lang_fr:'الفرنسية 🇫🇷',lang_en:'الإنجليزية 🇬🇧',role_helper_badge:'🤝 مساعد',role_seeker_badge:'🙋 باحث عن مساعدة',role_verified_badge:'✅ موثّق',save_avatar:'تم تحديث الصورة',error_generic:'حدث خطأ، حاول مرة أخرى',loading:'جاري التحميل...',lang_btn_label:'عربي',lang_btn_flag:'🇩🇿',redirect_helper:'سيتم توجيهك لصفحة المساعدين...',redirect_seeker:'سيتم توجيهك لصفحة الطلبات...',rate_this_user:'قيّم هذا الشخص',edit_rating:'تعديل تقييمك',rate_modal_title:'تقييم المستخدم',choose_stars:'اختر عدد النجوم',rating_comment_label:'تعليق (اختياري)',submit_rating:'إرسال التقييم',rating_submitted:'تم إرسال تقييمك ✅',rating_updated:'تم تحديث تقييمك ✅',must_login_to_rate:'يجب تسجيل الدخول للتقييم',your_prev_rating:'تقييمك السابق',star1:'ضعيف',star2:'مقبول',star3:'جيد',star4:'جيد جداً',star5:'ممتاز',send_message:'إرسال رسالة',messages:'الرسائل',must_login_to_msg:'يجب تسجيل الدخول لإرسال رسائل',cant_msg_self:'لا يمكنك مراسلة نفسك'},
+    fr:{dir:'ltr',back:'Retour',edit_profile:'Modifier le profil',edit:'Modifier',save:'Enregistrer',cancel:'Annuler',member_since:'Membre depuis',my_stats:'Mes statistiques',stat_helps:'Aides',stat_helped_people:'Personnes aidées',stat_rating:'Avis',stat_member_since:'Membre depuis',contact_info:'Coordonnées',email:'Adresse e-mail',phone:'Téléphone',location:'Localisation',preferred_lang:'Langue préférée',about_me:'À propos',bio_placeholder:'Ajoutez une présentation...',account_status:'Statut',verification:'Vérification',active:'Actif ✅',verified:'Vérifié ✅',not_verified:'Non vérifié',ratings_section:'Avis reçus',no_ratings:'Aucun avis',danger_zone:'Zone de danger',delete_account_title:'Supprimer le compte',delete_account_desc:'Toutes vos données seront supprimées définitivement.',delete_account_btn:'Supprimer le compte',no_phone:'Téléphone non renseigné',no_location:'Localisation non définie',edit_bio:'Modifier la présentation',bio:'Présentation',role_label:'Mon rôle',role_helper_label:'Aidant',role_seeker_label:'Demandeur',role_helper_desc:"J'offre mon aide",role_seeker_desc:"Je publie des demandes",first_name:'Prénom',last_name:'Nom',wilaya:'Wilaya',commune:'Commune',new_password:'Nouveau mot de passe',confirm_password:'Confirmer',change_password_section:'Changer le mot de passe',change_password_hint:'Laissez vide si vous ne souhaitez pas changer',saved_ok:'Enregistré ✅',pass_changed:'Mot de passe changé ✅',pass_mismatch:'Les mots de passe ne correspondent pas',pass_short:'8 caractères minimum',delete_confirm:'Voulez-vous vraiment supprimer votre compte ?',lang_ar:'Arabe 🇩🇿',lang_fr:'Français 🇫🇷',lang_en:'Anglais 🇬🇧',role_helper_badge:'🤝 Aidant',role_seeker_badge:'🙋 Demandeur',role_verified_badge:'✅ Vérifié',save_avatar:'Photo mise à jour',error_generic:'Une erreur est survenue',loading:'Chargement...',lang_btn_label:'FR',lang_btn_flag:'🇫🇷',redirect_helper:'Redirection...',redirect_seeker:'Redirection...',rate_this_user:'Évaluer',edit_rating:'Modifier mon avis',rate_modal_title:"Évaluer l'utilisateur",choose_stars:'Choisissez une note',rating_comment_label:'Commentaire (optionnel)',submit_rating:"Soumettre",rating_submitted:'Avis envoyé ✅',rating_updated:'Avis mis à jour ✅',must_login_to_rate:'Connectez-vous pour évaluer',your_prev_rating:'Votre avis précédent',star1:'Mauvais',star2:'Passable',star3:'Bien',star4:'Très bien',star5:'Excellent',send_message:'Envoyer un message',messages:'Messages',must_login_to_msg:'Connectez-vous pour envoyer',cant_msg_self:'Vous ne pouvez pas vous écrire'},
+    en:{dir:'ltr',back:'Back',edit_profile:'Edit Profile',edit:'Edit',save:'Save',cancel:'Cancel',member_since:'Member since',my_stats:'My Stats',stat_helps:'Helps',stat_helped_people:'People helped',stat_rating:'Ratings',stat_member_since:'Member since',contact_info:'Contact Info',email:'Email',phone:'Phone',location:'Location',preferred_lang:'Preferred Language',about_me:'About Me',bio_placeholder:'Add a short bio...',account_status:'Account Status',verification:'Verification',active:'Active ✅',verified:'Verified ✅',not_verified:'Not Verified',ratings_section:'Ratings Received',no_ratings:'No ratings yet',danger_zone:'Danger Zone',delete_account_title:'Delete Account',delete_account_desc:'All your data will be permanently deleted.',delete_account_btn:'Delete Account',no_phone:'No phone number',no_location:'Location not set',edit_bio:'Edit Bio',bio:'Bio',role_label:'My Role',role_helper_label:'Helper',role_seeker_label:'Seeker',role_helper_desc:'I offer help to others',role_seeker_desc:'I post requests for help',first_name:'First Name',last_name:'Last Name',wilaya:'Wilaya',commune:'Commune',new_password:'New Password',confirm_password:'Confirm Password',change_password_section:'Change Password',change_password_hint:'Leave empty if you do not want to change your password',saved_ok:'Saved ✅',pass_changed:'Password changed ✅',pass_mismatch:'Passwords do not match',pass_short:'At least 8 characters',delete_confirm:'Delete your account? This cannot be undone.',lang_ar:'Arabic 🇩🇿',lang_fr:'French 🇫🇷',lang_en:'English 🇬🇧',role_helper_badge:'🤝 Helper',role_seeker_badge:'🙋 Seeker',role_verified_badge:'✅ Verified',save_avatar:'Avatar updated',error_generic:'An error occurred',loading:'Loading...',lang_btn_label:'EN',lang_btn_flag:'🇬🇧',redirect_helper:'Redirecting...',redirect_seeker:'Redirecting...',rate_this_user:'Rate user',edit_rating:'Edit rating',rate_modal_title:'Rate this user',choose_stars:'Choose a rating',rating_comment_label:'Comment (optional)',submit_rating:'Submit rating',rating_submitted:'Rating submitted ✅',rating_updated:'Rating updated ✅',must_login_to_rate:'Log in to rate',your_prev_rating:'Your previous rating',star1:'Poor',star2:'Fair',star3:'Good',star4:'Very good',star5:'Excellent',send_message:'Send Message',messages:'Messages',must_login_to_msg:'Log in to send messages',cant_msg_self:'Cannot message yourself'}
+};
+
+let lang=localStorage.getItem('sa3dni_lang')||'ar';
+if(!T_MAP[lang]) lang='ar';
+function T(k){ return T_MAP[lang][k]??k; }
+
+function applyLang(){
+    const tr=T_MAP[lang];
+    document.documentElement.setAttribute('dir',tr.dir);
+    document.documentElement.setAttribute('lang',lang);
+    document.querySelectorAll('[data-t]').forEach(el=>{ const k=el.getAttribute('data-t'); if(tr[k]!==undefined) el.textContent=tr[k]; });
+    document.getElementById('backArrow').textContent=tr.dir==='rtl'?'←':'→';
+    document.getElementById('langFlag').textContent=tr.lang_btn_flag;
+    document.getElementById('langLabel').textContent=tr.lang_btn_label;
+    const lt=document.getElementById('loadingText'); if(lt) lt.textContent=tr.loading;
+    document.querySelectorAll('.lang-option').forEach((btn,i)=>{ btn.classList.toggle('active',['ar','fr','en'][i]===lang); });
+}
+function setLang(nl){ lang=nl; localStorage.setItem('sa3dni_lang',nl); applyLang(); closeLangDropdown(); if(currentProfile&&currentUser) renderProfile(currentProfile,currentUser,isOwnProfile); }
+function toggleLangDropdown(){ document.getElementById('langSwitcher').classList.toggle('open'); }
+function closeLangDropdown(){ document.getElementById('langSwitcher').classList.remove('open'); }
+document.addEventListener('click',e=>{ if(!document.getElementById('langSwitcher').contains(e.target)) closeLangDropdown(); });
+
+function selectRole(role){
+    ['Helper','Seeker'].forEach(r=>{ document.getElementById('roleCard'+r).classList.toggle('selected',r.toLowerCase()===role); document.getElementById('role'+r).checked=r.toLowerCase()===role; });
+}
+
+function renderStars(s){ let h=''; for(let i=1;i<=5;i++){ if(s>=i) h+='<span class="star filled">★</span>'; else if(s>=i-.5) h+='<span class="star half">★</span>'; else h+='<span class="star">★</span>'; } return h; }
+
+let toastTimer;
+function showToast(msg,type='success'){ const t=document.getElementById('toast'); t.className=`toast ${type}`; document.getElementById('toastMsg').textContent=msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),3200); }
+
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(m=>{ m.addEventListener('click',e=>{ if(e.target===m) m.classList.remove('open'); }); });
+
+let currentProfile=null,currentUser=null,currentMyProfile=null,isOwnProfile=true,profileLoaded=false;
+let pickedStar=0,existingRating=null;
+
+function handleAvatarClick(){ if(isOwnProfile) document.getElementById('avatarInput').click(); }
+
+function applyReadOnlyMode(){
+    document.querySelectorAll('.own-only').forEach(el=>el.style.display='none');
+    document.getElementById('ownActions').style.display='none';
+    document.getElementById('dangerZone').style.display='none';
+    document.getElementById('avatarEditOverlay').style.display='none';
+    document.getElementById('avatarCircle').style.cursor='default';
+}
+
+// Build the messages.html URL with the recipient's profile id as a query param
+function buildMessagesUrl(recipientProfileId){
+    return recipientProfileId
+        ? `messages.html?to=${encodeURIComponent(recipientProfileId)}`
+        : 'messages.html';
+}
+
+async function loadProfile(){
+    if(profileLoaded) return;
+    profileLoaded=true;
+
+    const {data:{user},error:authErr}=await db.auth.getUser();
+    if((authErr||!user)&&!viewingId){ window.location.href='login.html'; return; }
+    currentUser=user||null;
+
+    const targetId=viewingId||(user?user.id:null);
+    if(!targetId){ window.location.href='login.html'; return; }
+
+    isOwnProfile=!viewingId||(user&&viewingId===user.id);
+
+    let {data:profile}=await db.from('profiles').select('*').eq('auth_user_id',targetId).maybeSingle();
+
+    if(!profile && viewingId){
+        const {data:profileById}=await db.from('profiles').select('*').eq('id',targetId).maybeSingle();
+        if(profileById){
+            profile=profileById;
+            isOwnProfile=!!(user && profileById.auth_user_id===user.id);
+        }
+    }
+
+    if(!profile){
+        if(!isOwnProfile||!user){ document.getElementById('loadingScreen').style.display='none'; return; }
+        const {data:np}=await db.from('profiles').insert({auth_user_id:user.id,email:user.email}).select().single();
+        currentProfile=np;
+    } else {
+        currentProfile=profile;
+    }
+
+    // Load logged-in user's own profile
+    if(user){
+        const {data:myP}=await db.from('profiles').select('id,full_name,avatar_url').eq('auth_user_id',user.id).maybeSingle();
+        currentMyProfile=myP||null;
+        // Show "Messages" link for own profile
+        if(currentMyProfile){
+            document.getElementById('ownMsgBtn').style.display='flex';
+        }
+    }
+
+    if(!isOwnProfile){
+        applyReadOnlyMode();
+        if(currentUser){
+            document.getElementById('visitorActions').style.display='flex';
+            // Set the send message button href to messages.html?to={profileId}
+            const sendBtn=document.getElementById('sendMsgBtn');
+            if(currentProfile && currentProfile.id){
+                sendBtn.href=buildMessagesUrl(currentProfile.id);
+            } else {
+                // If not logged in, guard click
+                sendBtn.addEventListener('click',e=>{ e.preventDefault(); showToast(T('must_login_to_msg'),'error'); });
+            }
+            await checkExistingRating(currentProfile.id);
+        } else {
+            // Not logged in: clicking message should warn
+            const sendBtn=document.getElementById('sendMsgBtn');
+            sendBtn.addEventListener('click',e=>{ e.preventDefault(); showToast(T('must_login_to_msg'),'error'); });
+        }
+    }
+
+    renderProfile(currentProfile,currentUser,isOwnProfile);
+    loadRatings(currentProfile.id);
+    loadStats(currentProfile.id);
+}
+
+async function checkExistingRating(pid){
+    if(!currentMyProfile) return;
+    const {data:ex}=await db.from('ratings').select('id,score,comment').eq('ratee_id',pid).eq('rater_id',currentMyProfile.id).maybeSingle();
+    existingRating=ex||null; updateRateButton();
+}
+function updateRateButton(){
+    const btn=document.getElementById('rateBtn'),label=document.getElementById('rateBtnLabel'),icon=document.getElementById('rateBtnIcon');
+    if(existingRating){ btn.classList.add('rated'); label.textContent=T('edit_rating'); icon.textContent='✏️'; }
+    else { btn.classList.remove('rated'); label.textContent=T('rate_this_user'); icon.textContent='⭐'; }
+}
+function openRateModal(){
+    if(!currentUser){ showToast(T('must_login_to_rate'),'error'); return; }
+    pickedStar=existingRating?existingRating.score:0;
+    document.getElementById('ratingComment').value=existingRating?(existingRating.comment||''):'';
+    const ban=document.getElementById('existingRatingBanner');
+    if(existingRating){ ban.style.display='flex'; document.getElementById('myPrevScore').textContent=existingRating.score; document.getElementById('myPrevStars').innerHTML=renderStars(existingRating.score); }
+    else ban.style.display='none';
+    syncPickerVisual(pickedStar);
+    document.getElementById('submitRatingBtn').disabled=(pickedStar===0);
+    openModal('rateUserModal');
+}
+function hoverStar(v){ syncPickerVisual(v,true); }
+function unhoverStar(){ syncPickerVisual(pickedStar,false); }
+function pickStar(v){ pickedStar=v; syncPickerVisual(v,false); document.getElementById('submitRatingBtn').disabled=false; }
+function syncPickerVisual(v,ih=false){
+    document.querySelectorAll('.star-pick').forEach(s=>{ const sv=parseInt(s.dataset.val); s.classList.toggle('active',!ih&&sv<=v); s.classList.toggle('hover',ih&&sv<=v); if(ih) s.classList.remove('active'); else s.classList.remove('hover'); });
+    const lbl=document.getElementById('starPickLabel');
+    const labels={1:'star1',2:'star2',3:'star3',4:'star4',5:'star5'};
+    if(v>0){ lbl.textContent=T(labels[v]); lbl.className='star-pick-label filled'; } else { lbl.textContent='—'; lbl.className='star-pick-label'; }
+}
+async function submitRating(){
+    if(!currentUser||pickedStar===0) return;
+    const btn=document.getElementById('submitRatingBtn');
+    btn.disabled=true; btn.innerHTML='⏳ ...';
+    try{
+        if(!currentMyProfile){ showToast(T('error_generic'),'error'); return; }
+        const comment=document.getElementById('ratingComment').value.trim()||null;
+        let err;
+        if(existingRating){ const {error}=await db.from('ratings').update({score:pickedStar,comment}).eq('id',existingRating.id); err=error; }
+        else { const {error}=await db.from('ratings').insert({ratee_id:currentProfile.id,rater_id:currentMyProfile.id,score:pickedStar,comment}); err=error; }
+        if(err){ showToast(T('error_generic'),'error'); return; }
+        // Fetch fresh rating from DB to get the id
+        const {data:myNew}=await db.from('ratings').select('id,score,comment').eq('ratee_id',currentProfile.id).eq('rater_id',currentMyProfile.id).maybeSingle();
+        existingRating = myNew ? {id:myNew.id,score:pickedStar,comment} : {id:existingRating?.id,score:pickedStar,comment};
+        updateRateButton();
+        closeModal('rateUserModal');
+        showToast(existingRating?.id ? T('rating_updated') : T('rating_submitted'),'success');
+        // Refresh all stats and reviews live
+        await refreshRatingStats(currentProfile.id);
+        loadRatings(currentProfile.id);
+    } catch(e){ showToast(T('error_generic'),'error'); }
+    finally{ btn.disabled=false; btn.innerHTML=`⭐ <span>${T('submit_rating')}</span>`; }
+}
+
+function renderProfile(p,user,isOwn){
+    document.getElementById('loadingScreen').style.display='none';
+    const pn=(p&&p.full_name&&p.full_name.trim())?p.full_name.trim():'';
+    const mn=(user&&user.user_metadata?.full_name)?user.user_metadata.full_name.trim():'';
+    const eu=user?(user.email||'').split('@')[0]:'';
+    const pe=(p&&p.email)?p.email.split('@')[0]:'';
+    const name=pn||(!viewingId?mn:'')||(!viewingId?eu:pe)||'؟';
+    document.getElementById('displayName').textContent=name;
+    document.title=`${name} - Sa3dni DZ`;
+    const init=name!=='؟'?name.charAt(0).toUpperCase():'؟';
+    if(p&&p.avatar_url){ document.getElementById('avatarImg').src=p.avatar_url; document.getElementById('avatarImg').style.display='block'; document.getElementById('avatarInitial').style.display='none'; }
+    else { document.getElementById('avatarInitial').textContent=init; document.getElementById('avatarInitial').style.display='block'; document.getElementById('avatarImg').style.display='none'; }
+    const sc=parseFloat((p&&p.rating)?p.rating:0).toFixed(1);
+    document.getElementById('starsDisplay').innerHTML=renderStars(parseFloat(sc));
+    document.getElementById('ratingScore').textContent=sc;
+    document.getElementById('ratingCount').textContent=`(${(p&&p.rating_count)?p.rating_count:0})`;
+    document.getElementById('statRating').textContent=(p&&p.rating_count)?p.rating_count:0;
+    if(p&&p.wilaya){ document.getElementById('wilayaText').textContent=p.wilaya; document.getElementById('wilayaDisplay').style.display='inline-flex'; }
+    const ds=(user&&!viewingId)?user.created_at:(p?p.created_at:null);
+    if(ds){
+        const d=new Date(ds);
+        const locStr=lang==='ar'?'ar-DZ':lang==='fr'?'fr-FR':'en-GB';
+        document.getElementById('joinDate').textContent=d.toLocaleDateString(locStr,{year:'numeric',month:'long'});
+        document.getElementById('statJoinYear').textContent=d.toLocaleDateString(locStr,{year:'numeric',month:'short'});
+    }
+    const roles=(p&&p.user_types)?p.user_types:[];
+    let tags=roles.map(r=>{ if(r==='helper') return `<span class="role-tag role-helper">${T('role_helper_badge')}</span>`; if(r==='seeker') return `<span class="role-tag role-seeker">${T('role_seeker_badge')}</span>`; return ''; }).join('');
+    if(p&&p.is_verified) tags+=`<span class="role-tag role-verified">${T('role_verified_badge')}</span>`;
+    document.getElementById('roleTags').innerHTML=tags||'<span style="color:var(--slate-400);font-size:.82rem;">—</span>';
+    document.getElementById('infoEmail').textContent=(isOwn&&user)?(user.email||'—'):'—';
+    document.getElementById('infoPhone').innerHTML=(p&&p.phone)?`<a href="tel:${p.phone}" style="color:#10B981;text-decoration:none;">${p.phone}</a>`:`<span class="placeholder">${T('no_phone')}</span>`;
+    const loc=[(p&&p.commune),(p&&p.wilaya)].filter(Boolean).join('، ');
+    document.getElementById('infoLocation').innerHTML=loc?`<span class="wilaya-badge">📍 ${loc}</span>`:`<span class="placeholder">${T('no_location')}</span>`;
+    const lm={ar:T('lang_ar'),fr:T('lang_fr'),en:T('lang_en')};
+    document.getElementById('infoLang').textContent=(p&&p.preferred_language)?(lm[p.preferred_language]||'—'):'—';
+    const be=document.getElementById('bioDisplay');
+    if(p&&p.bio&&p.bio.trim()){ be.textContent=p.bio; be.className='bio-text'; } else { be.textContent=T('bio_placeholder'); be.className='bio-placeholder'; }
+    document.getElementById('accountStatus').textContent=(p&&p.is_active!==false)?T('active'):'—';
+    document.getElementById('verifyStatus').textContent=(p&&p.is_verified)?T('verified'):T('not_verified');
+    if(isOwn) prefillEditModal(p);
+}
+
+function prefillEditModal(p){
+    const parts=((p&&p.full_name)?p.full_name:'').split(' ');
+    document.getElementById('editFirstName').value=parts[0]||'';
+    document.getElementById('editLastName').value=parts.slice(1).join(' ')||'';
+    document.getElementById('editPhone').value=(p&&p.phone)?p.phone:'';
+    document.getElementById('editLang').value=(p&&p.preferred_language)?p.preferred_language:'ar';
+    document.getElementById('editBio').value=(p&&p.bio)?p.bio:'';
+    document.getElementById('newPassword').value='';
+    document.getElementById('confirmNewPassword').value='';
+    const wil=(p&&p.wilaya)?p.wilaya:'';
+    document.getElementById('editWilaya').value=wil;
+    populateCommunes((p&&p.commune)?p.commune:'');
+    const roles=(p&&p.user_types)?p.user_types:[];
+    if(roles.includes('helper')) selectRole('helper');
+    else if(roles.includes('seeker')) selectRole('seeker');
+    else { ['Helper','Seeker'].forEach(r=>{ document.getElementById('roleCard'+r).classList.remove('selected'); document.getElementById('role'+r).checked=false; }); }
+}
+
+async function loadStats(pid){
+    // helper_id in help_offers stores auth_user_id, not profile.id
+    const authId = currentProfile?.auth_user_id || (isOwnProfile && currentUser ? currentUser.id : null);
+    let helpCount = 0;
+    if(authId){
+        const {count} = await db.from('help_offers')
+            .select('id',{count:'exact',head:true})
+            .eq('helper_id', authId)
+            .eq('status','accepted');
+        helpCount = count || 0;
+    }
+    document.getElementById('statHelped').textContent = helpCount;
+    document.getElementById('statHelpedPeople').textContent = helpCount;
+    // Refresh rating stats from live DB
+    await refreshRatingStats(pid);
+    // Setup realtime
+    setupRealtimeSubscriptions(pid, authId);
+}
+
+let _realtimeChannel = null;
+function setupRealtimeSubscriptions(pid, authId){
+    if(_realtimeChannel){ try{ db.removeChannel(_realtimeChannel); }catch(e){} }
+    _realtimeChannel = db.channel('profile-live-'+pid)
+        .on('postgres_changes',{event:'INSERT',schema:'public',table:'ratings',filter:'ratee_id=eq.'+pid}, async ()=>{ await refreshRatingStats(pid); loadRatings(pid); })
+        .on('postgres_changes',{event:'UPDATE',schema:'public',table:'ratings',filter:'ratee_id=eq.'+pid}, async ()=>{ await refreshRatingStats(pid); loadRatings(pid); })
+        .on('postgres_changes',{event:'DELETE',schema:'public',table:'ratings',filter:'ratee_id=eq.'+pid}, async ()=>{ await refreshRatingStats(pid); loadRatings(pid); })
+        .on('postgres_changes',{event:'UPDATE',schema:'public',table:'help_offers'}, async (payload)=>{
+            if(authId && payload.new && payload.new.helper_id===authId && payload.new.status==='accepted'){
+                const {count} = await db.from('help_offers').select('id',{count:'exact',head:true}).eq('helper_id',authId).eq('status','accepted');
+                const c = count||0;
+                document.getElementById('statHelped').textContent = c;
+                document.getElementById('statHelpedPeople').textContent = c;
+            }
+        })
+        .subscribe();
+}
+
+async function refreshRatingStats(pid){
+    const {data:allRatings} = await db.from('ratings').select('score').eq('ratee_id', pid);
+    if(allRatings && allRatings.length){
+        const avg = allRatings.reduce((s,r)=>s+r.score,0)/allRatings.length;
+        const sc = avg.toFixed(1);
+        document.getElementById('starsDisplay').innerHTML = renderStars(parseFloat(sc));
+        document.getElementById('ratingScore').textContent = sc;
+        document.getElementById('ratingCount').textContent = '('+allRatings.length+')';
+        document.getElementById('statRating').textContent = allRatings.length;
+        if(currentProfile){ currentProfile.rating=parseFloat(avg.toFixed(2)); currentProfile.rating_count=allRatings.length; }
+        await db.from('profiles').update({rating:parseFloat(avg.toFixed(2)),rating_count:allRatings.length}).eq('id',pid);
+    } else {
+        document.getElementById('starsDisplay').innerHTML = renderStars(0);
+        document.getElementById('ratingScore').textContent = '0.0';
+        document.getElementById('ratingCount').textContent = '(0)';
+        document.getElementById('statRating').textContent = '0';
+    }
+}
+
+async function loadRatings(pid){
+    const {data:ratings}=await db.from('ratings').select('score,comment,created_at,rater_id').eq('ratee_id',pid).order('created_at',{ascending:false}).limit(10);
+    const body=document.getElementById('ratingsBody');
+    if(!ratings||!ratings.length){ body.innerHTML=`<div style="text-align:center;padding:1.5rem;color:var(--slate-300);font-size:2rem;">⭐</div><div style="text-align:center;color:var(--slate-400);font-size:.875rem;">${T('no_ratings')}</div>`; return; }
+    const rids=[...new Set(ratings.map(r=>r.rater_id).filter(Boolean))];
+    let rm={};
+    if(rids.length){ const {data:rp}=await db.from('profiles').select('id,full_name,avatar_url').in('id',rids); if(rp) rp.forEach(r=>rm[r.id]=r); }
+    body.innerHTML=ratings.map(r=>{ const rtr=rm[r.rater_id]||null; const rn=rtr?.full_name||'—'; const ini=rn!=='—'?rn.charAt(0).toUpperCase():'?'; const av=rtr?.avatar_url?`<img src="${rtr.avatar_url}" style="width:26px;height:26px;border-radius:50%;object-fit:cover;" alt="">`:`<div class="rating-card-avatar">${ini}</div>`; return `<div class="rating-card"><div class="rating-card-header"><div class="rating-card-rater">${av}<span>${rn}</span><div class="stars" style="margin-inline-start:4px;">${renderStars(r.score)}</div></div><span class="rating-card-date">${new Date(r.created_at).toLocaleDateString(lang==='ar'?'ar-DZ':lang==='fr'?'fr-FR':'en-GB',{year:'numeric',month:'short',day:'numeric'})}</span></div>${r.comment?`<div class="rating-card-comment">${r.comment}</div>`:''}</div>`; }).join('');
+}
+
+async function saveProfile(){
+    if(!isOwnProfile||!currentUser) return;
+    const btn=document.getElementById('saveProfileBtn');
+    btn.disabled=true; btn.innerHTML='⏳ ...';
+    try{
+        const fn=document.getElementById('editFirstName').value.trim();
+        const ln=document.getElementById('editLastName').value.trim();
+        const fullName=[fn,ln].filter(Boolean).join(' ');
+        const phone=document.getElementById('editPhone').value.trim();
+        const wilaya=document.getElementById('editWilaya').value;
+        const commune=document.getElementById('editCommune').value;
+        const prefLang=document.getElementById('editLang').value;
+        const userTypes=[];
+        if(document.getElementById('roleHelper').checked) userTypes.push('helper');
+        if(document.getElementById('roleSeeker').checked) userTypes.push('seeker');
+        const {data:updated,error}=await db.from('profiles').update({full_name:fullName||null,phone:phone||null,wilaya:wilaya||null,commune:commune||null,preferred_language:prefLang||'ar',user_types:userTypes}).eq('auth_user_id',currentUser.id).select().single();
+        if(error){ showToast(T('error_generic'),'error'); return; }
+        const bio=document.getElementById('editBio').value.trim();
+        if(bio!==((currentProfile&&currentProfile.bio)||'')){ await db.from('profiles').update({bio:bio||null}).eq('auth_user_id',currentUser.id); updated.bio=bio; }
+        const np=document.getElementById('newPassword').value;
+        const cp=document.getElementById('confirmNewPassword').value;
+        if(np||cp){
+            if(np.length<8){ showToast(T('pass_short'),'error'); return; }
+            if(np!==cp){ showToast(T('pass_mismatch'),'error'); return; }
+            const {error:pe}=await db.auth.updateUser({password:np});
+            if(pe){ showToast(T('error_generic'),'error'); return; }
+            document.getElementById('newPassword').value=''; document.getElementById('confirmNewPassword').value='';
+            showToast(T('pass_changed'),'success');
+        }
+        currentProfile={...currentProfile,...updated};
+        renderProfile(currentProfile,currentUser,true);
+        closeModal('editProfileModal');
+        if(!np) showToast(T('saved_ok'),'success');
+        redirectByRole(userTypes);
+    } catch(e){ console.error(e); showToast(T('error_generic'),'error'); }
+    finally{ btn.disabled=false; btn.innerHTML=`💾 <span>${T('save')}</span>`; }
+}
+
+function redirectByRole(u){ if(!u||!u.length) return; if(u.includes('helper')&&!u.includes('seeker')){ showToast(T('redirect_helper'),'success'); setTimeout(()=>window.location.href='helper-home.html',1500); } else if(u.includes('seeker')&&!u.includes('helper')){ showToast(T('redirect_seeker'),'success'); setTimeout(()=>window.location.href='seeker-home.html',1500); } }
+
+async function saveBio(){
+    if(!isOwnProfile||!currentUser) return;
+    const bio=document.getElementById('editBio').value.trim();
+    const {error}=await db.from('profiles').update({bio:bio||null}).eq('auth_user_id',currentUser.id);
+    if(error){ showToast(T('error_generic'),'error'); return; }
+    currentProfile={...currentProfile,bio};
+    const be=document.getElementById('bioDisplay');
+    if(bio){ be.textContent=bio; be.className='bio-text'; } else { be.textContent=T('bio_placeholder'); be.className='bio-placeholder'; }
+    closeModal('editBioModal'); showToast(T('saved_ok'),'success');
+}
+
+async function handleAvatarChange(event){
+    if(!isOwnProfile||!currentUser) return;
+    const file=event.target.files[0]; if(!file) return;
+    const reader=new FileReader();
+    reader.onload=e=>{ document.getElementById('avatarImg').src=e.target.result; document.getElementById('avatarImg').style.display='block'; document.getElementById('avatarInitial').style.display='none'; };
+    reader.readAsDataURL(file);
+    const ext=file.name.split('.').pop(); const path=`${currentUser.id}/avatar.${ext}`;
+    const {error}=await db.storage.from('avatars').upload(path,file,{upsert:true});
+    if(error){ showToast(T('error_generic'),'error'); return; }
+    const {data:ud}=db.storage.from('avatars').getPublicUrl(path);
+    await db.from('profiles').update({avatar_url:ud.publicUrl}).eq('auth_user_id',currentUser.id);
+    currentProfile={...currentProfile,avatar_url:ud.publicUrl}; showToast(T('save_avatar'),'success');
+}
+
+async function confirmDeleteAccount(){
+    if(!isOwnProfile||!currentUser) return;
+    if(!confirm(T('delete_confirm'))) return;
+    await db.from('profiles').update({is_active:false}).eq('auth_user_id',currentUser.id);
+    await db.auth.signOut(); window.location.href='index.html';
+}
+
+// ════════════ BOOT ════════════
+initWilayas();
+applyLang();
+(async()=>{ const {data:{session}}=await db.auth.getSession(); if(session||viewingId) loadProfile(); else window.location.href='login.html'; })();
+</script>
+</body>
+</html>

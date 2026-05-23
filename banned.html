@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>محظور — Sa3dni DZ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      background: #FFF1F2;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 3rem 2.5rem;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(239,68,68,.15);
+      border: 1px solid #FECACA;
+    }
+    .icon { font-size: 72px; margin-bottom: 1.5rem; }
+    h1 {
+      font-family: 'Almarai', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #DC2626;
+      margin-bottom: .75rem;
+    }
+    p {
+      color: #64748B;
+      font-size: .95rem;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+    .detail-box {
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 2rem;
+      font-size: .85rem;
+      color: #9F1239;
+      line-height: 1.6;
+    }
+    .btn-contact {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .75rem 1.75rem;
+      background: linear-gradient(135deg, #DC2626, #EF4444);
+      color: white;
+      border-radius: 10px;
+      font-size: .9rem;
+      font-weight: 700;
+      text-decoration: none;
+      margin-bottom: .75rem;
+      transition: all .2s;
+      box-shadow: 0 4px 14px rgba(220,38,38,.3);
+    }
+    .btn-contact:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(220,38,38,.4); }
+    .btn-back {
+      display: block;
+      color: #94A3B8;
+      font-size: .82rem;
+      text-decoration: none;
+      margin-top: .5rem;
+    }
+    .btn-back:hover { color: #64748B; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon">🚫</div>
+    <h1>تم حظر حسابك</h1>
+    <p>لقد تم تعليق حسابك بسبب انتهاك سياسات المنصة. لن تتمكن من الوصول إلى خدمات Sa3dni DZ.</p>
+    <div class="detail-box" id="banReasonBox">
+      إذا كنت تعتقد أن هذا خطأ، يمكنك إرسال تظلم أدناه وسيراجعه الفريق في أقرب وقت.
+    </div>
+
+    <!-- Appeal form (shown before submission) -->
+    <div id="appealForm">
+      <textarea id="appealMsg" placeholder="اشرح سبب اعتراضك على قرار الحظر…" style="
+        width:100%;border:1px solid #FECACA;border-radius:10px;padding:.85rem 1rem;
+        font-family:inherit;font-size:.88rem;color:#1E293B;resize:vertical;min-height:100px;
+        background:#FFF8F8;outline:none;margin-bottom:.85rem;line-height:1.6;
+        transition:border-color .2s;
+      " onfocus="this.style.borderColor='#DC2626'" onblur="this.style.borderColor='#FECACA'"></textarea>
+      <button onclick="submitAppeal()" class="btn-contact" style="width:100%;justify-content:center;cursor:pointer;border:none;">
+        📨 إرسال التظلم
+      </button>
+    </div>
+
+    <!-- Success state (shown after submission) -->
+    <div id="appealSent" style="display:none;background:#F0FDF4;border:1px solid #BBF7D0;border-radius:12px;padding:1rem 1.25rem;font-size:.88rem;color:#166534;line-height:1.6;margin-bottom:.75rem;">
+      ✅ تم إرسال تظلمك بنجاح. سيراجعه الفريق وسنرد عليك قريباً.
+    </div>
+
+    <!-- Admin reply (shown if admin replied) -->
+    <div id="adminReplyBox" style="display:none;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:12px;padding:1rem 1.25rem;font-size:.88rem;color:#1E3A8A;line-height:1.6;margin-bottom:.75rem;">
+      <strong>رد الإدارة:</strong>
+      <p id="adminReplyText" style="margin-top:.4rem"></p>
+    </div>
+
+    <a href="index.html" class="btn-back">← العودة لصفحة تسجيل الدخول</a>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = 'https://luxfkqjlslktxclbogrc.supabase.co';
+    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx1eGZrcWpsc2xrdHhjbGJvZ3JjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY2MzAwNjAsImV4cCI6MjA5MjIwNjA2MH0._DIPhex_2XFBzfy_5m63Ql-F9zumZCVoGwwgXjtmAGU';
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const bannedAuthId = localStorage.getItem('sa3dni_banned_id');
+
+    /* ── Submit appeal ── */
+    async function submitAppeal() {
+      const msg = document.getElementById('appealMsg').value.trim();
+      if (!msg) {
+        document.getElementById('appealMsg').style.borderColor = '#DC2626';
+        document.getElementById('appealMsg').placeholder = 'يرجى كتابة رسالتك أولاً…';
+        return;
+      }
+      if (!bannedAuthId) {
+        alert('لم نتمكن من التعرف على حسابك. يرجى تسجيل الدخول أولاً.');
+        return;
+      }
+
+      const btn = document.querySelector('#appealForm button');
+      btn.disabled = true;
+      btn.textContent = '⏳ جاري الإرسال…';
+
+      const { error } = await db.from('ban_appeals').insert({
+        auth_user_id: bannedAuthId,
+        message: msg,
+        status: 'pending',
+      });
+
+      if (error) {
+        btn.disabled = false;
+        btn.textContent = '📨 إرسال التظلم';
+        // If already submitted, show success anyway
+        if (error.code === '23505') {
+          showSentState();
+        } else {
+          alert('حدث خطأ أثناء الإرسال. يرجى المحاولة لاحقاً.\n' + error.message);
+        }
+        return;
+      }
+
+      showSentState();
+    }
+
+    function showSentState() {
+      document.getElementById('appealForm').style.display = 'none';
+      document.getElementById('appealSent').style.display = 'block';
+    }
+
+    /* ── Poll: check for unban OR admin reply ── */
+    async function checkStatus() {
+      if (!bannedAuthId) return;
+
+      const { data: profile } = await db
+        .from('profiles')
+        .select('is_banned')
+        .eq('auth_user_id', bannedAuthId)
+        .maybeSingle();
+
+      if (profile && profile.is_banned === false) {
+        localStorage.removeItem('sa3dni_banned_id');
+        window.location.href = 'index.html?unbanned=1';
+        return;
+      }
+
+      // Check for admin reply on an appeal
+      const { data: appeal } = await db
+        .from('ban_appeals')
+        .select('status, admin_reply, submitted_at')
+        .eq('auth_user_id', bannedAuthId)
+        .order('submitted_at', { ascending: false })
+        .limit(1)
+        .maybeSingle();
+
+      if (!appeal) return;
+
+      // If appeal exists, hide the form (already submitted)
+      if (appeal.status !== 'pending' || appeal.admin_reply) {
+        showSentState();
+      }
+
+      // Show admin reply if present
+      if (appeal.admin_reply) {
+        document.getElementById('adminReplyBox').style.display = 'block';
+        document.getElementById('adminReplyText').textContent = appeal.admin_reply;
+      }
+    }
+
+    /* ── Realtime: listen for unban broadcast ── */
+    function setupRealtime() {
+      db.channel('sa3dni-admin-events')
+        .on('broadcast', { event: 'user_banned' }, ({ payload }) => {
+          // already on this page — ignore
+        })
+        .subscribe();
+
+      // Also listen for direct profile changes (unban)
+      if (bannedAuthId) {
+        db.channel('banned-profile-watch')
+          .on('postgres_changes', {
+            event: 'UPDATE',
+            schema: 'public',
+            table: 'profiles',
+            filter: `auth_user_id=eq.${bannedAuthId}`,
+          }, (payload) => {
+            if (payload.new?.is_banned === false) {
+              localStorage.removeItem('sa3dni_banned_id');
+              window.location.href = 'index.html?unbanned=1';
+            }
+          })
+          .subscribe();
+
+        // Listen for admin reply on appeal
+        db.channel('appeal-reply-watch')
+          .on('postgres_changes', {
+            event: 'UPDATE',
+            schema: 'public',
+            table: 'ban_appeals',
+            filter: `auth_user_id=eq.${bannedAuthId}`,
+          }, (payload) => {
+            if (payload.new?.admin_reply) {
+              document.getElementById('adminReplyBox').style.display = 'block';
+              document.getElementById('adminReplyText').textContent = payload.new.admin_reply;
+              showSentState();
+            }
+          })
+          .subscribe();
+      }
+    }
+
+    async function init() {
+      await checkStatus();
+      setupRealtime();
+      // Fallback poll every 15s
+      setInterval(checkStatus, 15000);
+    }
+
+    init();
+  </script>
+</body>
+</html>

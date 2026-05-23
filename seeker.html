@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اطلب مساعدة - Sa3dni DZ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'IBM Plex Sans Arabic', sans-serif; background: #F8FAFC; color: #334155; line-height: 1.6; }
+
+        /* ── HEADER ── */
+        header { background: white; border-bottom: 1px solid #E2E8F0; padding: 1rem 2rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 50; }
+        .header-inner { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; gap: .75rem; text-decoration: none; color: #0F172A; }
+        .logo-mark { width: 40px; height: 40px; background: linear-gradient(135deg, #F59E0B, #D97706); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+        .logo h1 { font-family: 'Almarai', sans-serif; font-size: 1.25rem; font-weight: 800; }
+        .header-right { display: flex; align-items: center; gap: .75rem; }
+        .role-badge { display: flex; align-items: center; gap: 6px; padding: 7px 13px; height: 36px; border-radius: 8px; font-size: 13px; font-weight: 500; font-family: inherit; border: 1px solid #FDE68A; background: #FEF3C7; color: #D97706; white-space: nowrap; }
+        .role-badge .role-dot { width: 9px; height: 9px; border-radius: 50%; background: #F59E0B; display: inline-block; flex-shrink: 0; }
+        .dropdown-wrapper { position: relative; }
+        .dropdown-btn { display: flex; align-items: center; gap: 6px; padding: 7px 13px; border: 1px solid #E2E8F0; border-radius: 8px; background: white; color: #334155; cursor: pointer; font-size: 13px; font-weight: 500; font-family: inherit; transition: border-color .2s; white-space: nowrap; }
+        .dropdown-btn:hover { border-color: #CBD5E1; }
+        .dropdown-btn .chevron { margin-inline-start: auto; width: 14px; height: 14px; color: #94A3B8; transition: transform .2s; }
+        .dropdown-btn.open .chevron { transform: rotate(180deg); }
+        .dropdown-menu { display: none; position: absolute; top: calc(100% + 6px); background: white; border: 1px solid #E2E8F0; border-radius: 10px; overflow: hidden; min-width: 160px; z-index: 200; box-shadow: 0 4px 20px rgba(0,0,0,.1); }
+        [dir="rtl"] .dropdown-menu { right: 0; }
+        [dir="ltr"] .dropdown-menu { left: 0; }
+        .dropdown-menu.open { display: block; }
+        .dropdown-option { display: flex; align-items: center; gap: 8px; padding: 10px 14px; cursor: pointer; font-size: 13px; color: #334155; transition: background .15s; }
+        .dropdown-option:hover { background: #F1F5F9; }
+        .dropdown-option.active { color: #F59E0B; font-weight: 600; }
+        .icon-btn { position: relative; width: 40px; height: 40px; border-radius: 8px; border: 1px solid #E2E8F0; background: #F8FAFC; color: #64748B; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 18px; transition: background .2s; text-decoration: none; }
+        .icon-btn:hover { background: #E2E8F0; }
+        .message-badge { position: absolute; top: -7px; right: -7px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: #EF4444; color: white; font-size: 11px; font-weight: 800; line-height: 18px; text-align: center; box-shadow: 0 0 0 2px white; }
+        .user-avatar { width: 40px; height: 40px; border-radius: 8px; background: linear-gradient(135deg, #F59E0B, #D97706); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; cursor: pointer; font-size: 16px; }
+
+        /* ── LAYOUT ── */
+        .page-wrap { max-width: 1400px; margin: 0 auto; padding: 2rem; display: grid; grid-template-columns: 250px 1fr; gap: 2rem; }
+        .sidebar { background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,.05); height: fit-content; position: sticky; top: 80px; }
+        .nav-list { list-style: none; }
+        .nav-item { margin-bottom: .4rem; }
+        .nav-link { display: flex; align-items: center; gap: .75rem; padding: .7rem 1rem; border-radius: 8px; text-decoration: none; color: #64748B; font-weight: 500; transition: all .2s; }
+        .nav-link:hover { background: #FEF3C7; color: #92400E; }
+        .nav-link.active { background: #FEF3C7; color: #D97706; font-weight: 600; }
+        .nav-icon { font-size: 20px; }
+        .nav-divider { border-top: 1px solid #E2E8F0; margin: .75rem 0; }
+        .main-content { display: flex; flex-direction: column; gap: 2rem; }
+
+        /* ── HERO ── */
+        .hero-banner { background: linear-gradient(135deg, #F59E0B, #D97706); border-radius: 16px; padding: 2rem 2.5rem; color: white; box-shadow: 0 4px 14px rgba(245,158,11,.35); display: flex; align-items: center; gap: 1.5rem; }
+        .hero-icon { font-size: 56px; flex-shrink: 0; line-height: 1; }
+        .hero-text h2 { font-family: 'Almarai', sans-serif; font-size: 1.75rem; font-weight: 800; margin-bottom: .35rem; }
+        .hero-text p { opacity: .9; font-size: 1rem; }
+
+        /* ── STEPS ── */
+        .steps-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+        .step-card { background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,.05); display: flex; align-items: flex-start; gap: 1rem; }
+        .step-num { width: 36px; height: 36px; border-radius: 50%; background: #FEF3C7; color: #D97706; font-weight: 800; font-size: 1rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .step-body h4 { font-weight: 700; font-size: .9rem; color: #0F172A; margin-bottom: .25rem; }
+        .step-body p { font-size: .82rem; color: #64748B; }
+
+        /* ── FORM CARD ── */
+        .form-card { background: white; border-radius: 16px; padding: 2rem; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+        .form-card-title { font-family: 'Almarai', sans-serif; font-size: 1.3rem; font-weight: 700; color: #0F172A; margin-bottom: 1.75rem; padding-bottom: 1rem; border-bottom: 2px solid #FEF3C7; display: flex; align-items: center; gap: .6rem; }
+        .section-header { font-family: 'Almarai', sans-serif; font-size: 1rem; font-weight: 700; color: #0F172A; margin: 1.75rem 0 1rem; padding: .6rem 1rem; background: #F8FAFC; border-radius: 8px; border-inline-start: 3px solid #F59E0B; display: flex; align-items: center; gap: .5rem; grid-column: 1 / -1; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+        .form-group { display: flex; flex-direction: column; gap: .5rem; }
+        .form-group.full { grid-column: 1 / -1; }
+        label { font-size: .875rem; font-weight: 600; color: #374151; }
+        label .req { color: #EF4444; margin-inline-start: 2px; }
+        input[type="text"], input[type="tel"], input[type="number"], select, textarea { width: 100%; padding: .75rem 1rem; border: 1.5px solid #E2E8F0; border-radius: 10px; font-size: .9rem; font-family: inherit; color: #0F172A; background: #F8FAFC; transition: border-color .2s, box-shadow .2s; outline: none; }
+        input[type="text"]:focus, input[type="tel"]:focus, input[type="number"]:focus, select:focus, textarea:focus { border-color: #F59E0B; box-shadow: 0 0 0 3px rgba(245,158,11,.15); background: white; }
+        textarea { resize: vertical; min-height: 120px; }
+        input[readonly] { background: #F1F5F9; color: #64748B; cursor: not-allowed; border-color: #E2E8F0 !important; box-shadow: none !important; }
+
+        /* ── CHIPS ── */
+        .chip-grid { display: flex; flex-wrap: wrap; gap: .5rem; }
+        .chip { padding: .45rem 1rem; border-radius: 100px; border: 1.5px solid #E2E8F0; font-size: .82rem; font-weight: 500; cursor: pointer; transition: all .15s; color: #64748B; background: white; }
+        .chip:hover { border-color: #F59E0B; color: #D97706; }
+        .chip.selected { border-color: #F59E0B; background: #FEF3C7; color: #D97706; font-weight: 600; }
+
+        /* ── URGENCY ── */
+        .urgency-row { display: flex; gap: .75rem; }
+        .urgency-opt { flex: 1; padding: .75rem; border: 1.5px solid #E2E8F0; border-radius: 10px; text-align: center; cursor: pointer; transition: all .15s; font-size: .82rem; font-weight: 600; color: #64748B; }
+        .urgency-opt.selected-low { border-color: #10B981; background: #ECFDF5; color: #047857; }
+        .urgency-opt.selected-medium { border-color: #F59E0B; background: #FEF3C7; color: #D97706; }
+        .urgency-opt.selected-high { border-color: #EF4444; background: #FEF2F2; color: #DC2626; }
+
+        /* ── INPUT WITH ADDON ── */
+        .input-group { display: flex; align-items: stretch; border: 1.5px solid #E2E8F0; border-radius: 10px; overflow: hidden; background: #F8FAFC; transition: border-color .2s, box-shadow .2s; }
+        .input-group:focus-within { border-color: #F59E0B; box-shadow: 0 0 0 3px rgba(245,158,11,.15); background: white; }
+        .input-group.readonly { background: #F1F5F9; border-color: #E2E8F0 !important; box-shadow: none !important; }
+        .input-group input { border: none; border-radius: 0; background: transparent; box-shadow: none !important; flex: 1; min-width: 0; }
+        .input-group input:focus { border: none; box-shadow: none; background: transparent; }
+        .input-group input[readonly] { background: transparent; border: none; }
+        .input-addon { padding: 0 .9rem; background: #F1F5F9; border-inline-start: 1px solid #E2E8F0; display: flex; align-items: center; font-size: .82rem; color: #64748B; font-weight: 600; white-space: nowrap; }
+        [dir="rtl"] .input-addon { border-inline-start: none; border-inline-end: 1px solid #E2E8F0; }
+        .input-addon.accent { background: #FEF3C7; color: #92400E; border-color: #FDE68A; }
+
+        /* ── DURATION SLIDER ── */
+        .duration-wrap { display: flex; flex-direction: column; gap: .5rem; }
+        .duration-track { display: flex; align-items: center; gap: .75rem; }
+        input[type="range"] { flex: 1; -webkit-appearance: none; height: 4px; background: #E2E8F0; border-radius: 2px; outline: none; cursor: pointer; }
+        input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: #F59E0B; border: 2px solid white; box-shadow: 0 1px 4px rgba(0,0,0,.2); cursor: pointer; }
+        input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: #F59E0B; border: 2px solid white; cursor: pointer; }
+        .dur-val-badge { min-width: 52px; text-align: center; background: #FEF3C7; border: 1.5px solid #F59E0B; border-radius: 8px; padding: .3rem .6rem; font-size: .88rem; font-weight: 700; color: #D97706; font-variant-numeric: tabular-nums; }
+
+        /* ── HELPER PRICE CARD (read-only display) ── */
+        .helper-price-card {
+            grid-column: 1 / -1;
+            background: #FFFBEB;
+            border: 1.5px solid #FDE68A;
+            border-radius: 14px;
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .helper-price-left { display: flex; flex-direction: column; gap: .2rem; }
+        .helper-price-tag { font-size: .72rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: #92400E; margin-bottom: .1rem; }
+        .helper-price-display { display: flex; align-items: baseline; gap: 6px; }
+        .helper-price-num { font-family: 'Almarai', sans-serif; font-size: 2rem; font-weight: 800; color: #D97706; font-variant-numeric: tabular-nums; }
+        .helper-price-unit { font-size: .88rem; font-weight: 600; color: #92400E; }
+        .helper-price-note { font-size: .75rem; color: #A16207; margin-top: .15rem; }
+        .helper-price-lock { font-size: 1.5rem; color: #FDE68A; flex-shrink: 0; }
+
+        /* ── NO OFFER STATE ── */
+        .no-offer-notice {
+            grid-column: 1 / -1;
+            background: #FEF9C3;
+            border: 1px dashed #FDE68A;
+            border-radius: 10px;
+            padding: 1rem 1.25rem;
+            font-size: .85rem;
+            color: #854D0E;
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+        }
+
+        /* ═══════════════════════════════════════════════
+           TICKER TOTAL (amber theme to match seeker)
+        ═══════════════════════════════════════════════ */
+        .ticker-board {
+            grid-column: 1 / -1;
+            background: white;
+            border: 1.5px solid #E2E8F0;
+            border-radius: 14px;
+            padding: 1.5rem;
+            transition: border-color .3s, box-shadow .3s;
+        }
+        .ticker-board.active {
+            border-color: #F59E0B;
+            box-shadow: 0 6px 24px rgba(245,158,11,.18);
+        }
+        .ticker-board-label { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #94A3B8; margin-bottom: .4rem; transition: color .3s; }
+        .ticker-board.active .ticker-board-label { color: #D97706; }
+        .ticker-total-row { display: flex; align-items: baseline; gap: 8px; }
+        .ticker-total-num { font-family: 'Almarai', sans-serif; font-size: 3rem; font-weight: 800; color: #CBD5E1; line-height: 1; transition: color .25s; font-variant-numeric: tabular-nums; }
+        .ticker-total-num.has-value { color: #D97706; }
+        .ticker-total-num.bump { animation: bump .35s cubic-bezier(.34,1.56,.64,1); }
+        @keyframes bump { 0%{transform:scale(1)} 45%{transform:scale(1.08)} 100%{transform:scale(1)} }
+        .ticker-currency-lbl { font-size: 1rem; font-weight: 700; color: #94A3B8; transition: color .25s; }
+        .ticker-board.active .ticker-currency-lbl { color: #D97706; }
+
+        /* Formula pills */
+        .formula-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: .75rem; }
+        .f-pill { display: inline-flex; align-items: center; gap: 4px; background: #F8FAFC; border: 1.5px solid #E2E8F0; border-radius: 100px; padding: 3px 12px; font-size: .8rem; font-weight: 600; color: #94A3B8; transition: all .2s; font-variant-numeric: tabular-nums; }
+        .f-pill.lit-fixed { border-color: #F59E0B; background: #FEF3C7; color: #D97706; }
+        .f-pill.lit-input { border-color: #F59E0B; background: #FEF3C7; color: #D97706; }
+        .f-pill.readonly-pill { border-color: #FDE68A; background: #FFFBEB; color: #92400E; cursor: default; }
+        .f-op { font-size: 1rem; color: #CBD5E1; font-weight: 800; transition: color .3s; }
+        .ticker-board.active .f-op { color: #FCD34D; }
+        .f-unit { font-size: .72rem; color: #94A3B8; font-style: italic; }
+
+        /* ── BREAKDOWN ── */
+        .breakdown-card { grid-column: 1 / -1; background: #F8FAFC; border-radius: 10px; padding: 1rem 1.25rem; border: 1px solid #E2E8F0; }
+        .breakdown-card-title { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #94A3B8; margin-bottom: .75rem; }
+        .breakdown-table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+        .breakdown-table td { padding: 5px 0; border-bottom: 1px dashed #E2E8F0; color: #64748B; }
+        .breakdown-table td:last-child { text-align: end; font-weight: 600; color: #334155; font-variant-numeric: tabular-nums; }
+        .breakdown-table tr:last-child td { border-bottom: none; }
+        .breakdown-table .bd-total td { color: #D97706; font-size: .95rem; font-weight: 700; }
+        .breakdown-table .bd-total td:last-child { color: #D97706; }
+        .bd-fixed-tag { display: inline-block; font-size: .68rem; font-weight: 700; background: #FEF3C7; color: #92400E; border-radius: 4px; padding: 1px 6px; margin-inline-start: 6px; vertical-align: middle; }
+
+        /* ── PRICING INPUTS GRID ── */
+        .pricing-inputs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+        /* ── TIPS ── */
+        .tip-box { background: #FEF3C7; border: 1px solid #FDE68A; border-radius: 10px; padding: 1rem 1.25rem; display: flex; gap: .75rem; align-items: flex-start; font-size: .85rem; color: #92400E; }
+        .tip-icon { font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+
+        /* Context tip */
+        .context-tip { display: none; background: #FEF9C3; border: 1px solid #FDE68A; border-radius: 8px; padding: .75rem 1rem; font-size: .82rem; color: #854D0E; gap: .5rem; align-items: flex-start; grid-column: 1 / -1; }
+        .context-tip.show { display: flex; }
+
+        /* ── ALERTS ── */
+        .alert { padding: 1rem 1.25rem; border-radius: 10px; font-size: .9rem; margin-bottom: 1rem; display: none; }
+        .alert.error { background: #FEF2F2; border: 1px solid #FECACA; color: #DC2626; display: block; }
+        .alert.success { background: #ECFDF5; border: 1px solid #A7F3D0; color: #047857; display: block; }
+
+        /* ── ACTIONS ── */
+        .form-actions { display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid #E2E8F0; }
+        .btn-secondary { padding: .8rem 1.75rem; border-radius: 10px; border: 1.5px solid #E2E8F0; background: white; color: #64748B; font-weight: 600; font-size: .9rem; cursor: pointer; font-family: inherit; transition: all .2s; }
+        .btn-secondary:hover { background: #F1F5F9; border-color: #CBD5E1; }
+        .btn-primary { padding: .8rem 2rem; border-radius: 10px; background: linear-gradient(135deg, #F59E0B, #D97706); color: white; font-weight: 700; font-size: .9rem; border: none; cursor: pointer; font-family: inherit; box-shadow: 0 4px 14px rgba(245,158,11,.35); transition: transform .2s, box-shadow .2s; display: flex; align-items: center; gap: .5rem; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(245,158,11,.45); }
+        .btn-primary:disabled { opacity: .6; transform: none; cursor: not-allowed; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 968px) {
+            .page-wrap { grid-template-columns: 1fr; }
+            .sidebar { position: static; }
+            .steps-row { grid-template-columns: 1fr; }
+            .form-grid { grid-template-columns: 1fr; }
+            .form-group.full { grid-column: 1; }
+            .pricing-inputs-grid { grid-template-columns: 1fr; }
+            .ticker-board { grid-column: 1; }
+            .breakdown-card { grid-column: 1; }
+            .context-tip { grid-column: 1; }
+            .helper-price-card { grid-column: 1; }
+        }
+        @media (max-width: 640px) {
+            .page-wrap { padding: 1rem; }
+            .hero-banner { flex-direction: column; text-align: center; padding: 1.5rem; }
+            .urgency-row { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <a href="dashboard.html" class="logo">
+            <div class="logo-mark">🙋‍♂️</div>
+            <h1>Sa3dni DZ</h1>
+        </a>
+        <div class="header-right">
+            <a class="icon-btn" href="messages.html" aria-label="Messages" onclick="hideMessageBadge()">
+                💬
+                <span id="messageBadge" class="message-badge" style="display:none;">0</span>
+            </a>
+            <div class="role-badge">
+                <span class="role-dot"></span>
+                <span data-t="role_seeker">أطلب مساعدة</span>
+            </div>
+            <div class="dropdown-wrapper">
+                <button class="dropdown-btn" id="langBtn" onclick="toggleDropdown('lang')">
+                    <span id="langFlag">🇩🇿</span>
+                    <span id="langLabel">العربية</span>
+                    <svg class="chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7l5 5 5-5"/></svg>
+                </button>
+                <div class="dropdown-menu" id="langDropdown">
+                    <div class="dropdown-option active" id="langOpt-ar" onclick="setLang('ar')">🇩🇿 العربية</div>
+                    <div class="dropdown-option" id="langOpt-fr" onclick="setLang('fr')">🇫🇷 Français</div>
+                    <div class="dropdown-option" id="langOpt-en" onclick="setLang('en')">🇬🇧 English</div>
+                </div>
+            </div>
+            <div class="user-avatar" id="userAvatarBtn" onclick="location.href='profile.html'">؟</div>
+        </div>
+    </div>
+</header>
+
+<div class="page-wrap">
+    <aside class="sidebar">
+        <nav><ul class="nav-list">
+            <li class="nav-item"><a href="seeker-home.html" class="nav-link"><span class="nav-icon">🏠</span><span data-t="nav_home">الرئيسية</span></a></li>
+            <li class="nav-item"><a href="seeker.html" class="nav-link active"><span class="nav-icon">🙋‍♂️</span><span data-t="nav_request">اطلب مساعدة</span></a></li>
+            <li class="nav-item"><a href="messages.html" class="nav-link"><span class="nav-icon">💬</span><span data-t="nav_messages">الرسائل</span></a></li>
+            <li class="nav-item"><a href="profile.html" class="nav-link"><span class="nav-icon">👤</span><span data-t="nav_profile">الملف الشخصي</span></a></li>
+            <li class="nav-item"><a href="Settings.html" class="nav-link"><span class="nav-icon">⚙️</span><span data-t="nav_settings">الإعدادات</span></a></li>
+            <li class="nav-item"><div class="nav-divider"></div></li>
+            <li class="nav-item"><a href="index.html" class="nav-link"><span class="nav-icon">🚪</span><span data-t="nav_logout">تسجيل الخروج</span></a></li>
+        </ul></nav>
+    </aside>
+
+    <main class="main-content">
+        <div class="hero-banner">
+            <div class="hero-icon">🙋‍♂️</div>
+            <div class="hero-text">
+                <h2 data-t="hero_title">تحتاج مساعدة؟ أنت في المكان الصحيح!</h2>
+                <p data-t="hero_sub">أنشئ إعلانك الآن وستجد من يساعدك من مجتمعك في تلمسان</p>
+            </div>
+        </div>
+
+        <div class="steps-row">
+            <div class="step-card"><div class="step-num">1</div><div class="step-body"><h4 data-t="step1_title">صف طلبك</h4><p data-t="step1_sub">اشرح ما تحتاجه بوضوح</p></div></div>
+            <div class="step-card"><div class="step-num">2</div><div class="step-body"><h4 data-t="step2_title">انشر الإعلان</h4><p data-t="step2_sub">يصل إعلانك لآلاف المستخدمين</p></div></div>
+            <div class="step-card"><div class="step-num">3</div><div class="step-body"><h4 data-t="step3_title">تلقَّ العروض</h4><p data-t="step3_sub">تواصل مع من يريد مساعدتك</p></div></div>
+        </div>
+
+        <div class="form-card">
+            <h2 class="form-card-title"><span>📝</span><span data-t="form_title">تفاصيل طلب المساعدة</span></h2>
+            <div id="alertBox" class="alert"></div>
+
+            <div class="form-grid">
+
+                <!-- ── BASIC INFO ── -->
+                <div class="form-group full">
+                    <label><span data-t="lbl_title">عنوان الطلب</span> <span class="req">*</span></label>
+                    <input type="text" id="adTitle" placeholder="مثال: أحتاج شخص يساعدني في نقل أثاث...">
+                </div>
+
+                <div class="form-group full">
+                    <label data-t="lbl_category">التصنيف</label>
+                    <div class="chip-grid" id="categoryChips">
+                        <div class="chip" data-cat="repair"       data-t="cat_repair"       onclick="selectChip(this)">🔧 صيانة</div>
+                        <div class="chip" data-cat="transport"    data-t="cat_transport"    onclick="selectChip(this)">🚗 نقل</div>
+                        <div class="chip" data-cat="tutoring"     data-t="cat_tutoring"     onclick="selectChip(this)">📚 تعليم</div>
+                        <div class="chip" data-cat="health"       data-t="cat_health"       onclick="selectChip(this)">💊 صحة</div>
+                        <div class="chip" data-cat="food"         data-t="cat_food"         onclick="selectChip(this)">🍽️ طعام</div>
+                        <div class="chip" data-cat="tech"         data-t="cat_tech"         onclick="selectChip(this)">💻 تقنية</div>
+                        <div class="chip" data-cat="manual"       data-t="cat_manual"       onclick="selectChip(this)">💪 أعمال يدوية</div>
+                        <div class="chip" data-cat="construction" data-t="cat_construction" onclick="selectChip(this)">🏗️ معدات بناء</div>
+                        <div class="chip" data-cat="farming"      data-t="cat_farming"      onclick="selectChip(this)">🌾 معدات فلاحية</div>
+                        <div class="chip" data-cat="animals"      data-t="cat_animals"      onclick="selectChip(this)">🐾 مستلزمات حيوانات</div>
+                        <div class="chip" data-cat="sports"       data-t="cat_sports"       onclick="selectChip(this)">⚽ معدات رياضية</div>
+                        <div class="chip" data-cat="cleaning"     data-t="cat_cleaning"     onclick="selectChip(this)">🧹 أدوات تنظيف</div>
+                        <div class="chip" data-cat="mechanical"   data-t="cat_mechanical"   onclick="selectChip(this)">⚙️ أدوات ميكانيكية</div>
+                        <div class="chip" data-cat="electrical"   data-t="cat_electrical"   onclick="selectChip(this)">⚡ أدوات كهربائية</div>
+                        <div class="chip" data-cat="safety"       data-t="cat_safety"       onclick="selectChip(this)">🦺 معدات سلامة</div>
+                        <div class="chip" data-cat="outdoor"      data-t="cat_outdoor"      onclick="selectChip(this)">🏕️ معدات خارجية</div>
+                        <div class="chip" data-cat="camping"      data-t="cat_camping"      onclick="selectChip(this)">⛺ معدات تخييم</div>
+                        <div class="chip" data-cat="tools"        data-t="cat_tools"        onclick="selectChip(this)">🛠️ أدوات إصلاح</div>
+                        <div class="chip" data-cat="eco"          data-t="cat_eco"          onclick="selectChip(this)">♻️ أدوات صديقة للبيئة</div>
+                        <div class="chip" data-cat="other"        data-t="cat_other"        onclick="selectChip(this)">📦 أخرى</div>
+                    </div>
+                </div>
+
+                <div class="form-group full">
+                    <label><span data-t="lbl_desc">وصف الطلب</span> <span class="req">*</span></label>
+                    <textarea id="adDesc" placeholder="اشرح طلبك بالتفصيل: ماذا تحتاج، متى، وأي معلومات مفيدة للمتطوعين..."></textarea>
+                </div>
+
+                <!-- ── LOCATION ── -->
+                <div class="form-group">
+                    <label>الولاية <span class="req">*</span></label>
+                    <select id="adWilaya" onchange="loadCommunes()">
+                        <option value="">اختار الولاية...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>البلدية <span class="req">*</span></label>
+                    <select id="adCommune">
+                        <option value="">اختار البلدية...</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label data-t="lbl_phone">رقم الهاتف (اختياري)</label>
+                    <input type="tel" id="adPhone" placeholder="05xxxxxxxx">
+                </div>
+
+                <div class="form-group full">
+                    <label data-t="lbl_urgency">درجة الاستعجال</label>
+                    <div class="urgency-row">
+                        <div class="urgency-opt" id="urg-low" onclick="selectUrgency('low')">🟢 <span data-t="urg_low">غير عاجل</span></div>
+                        <div class="urgency-opt selected-medium" id="urg-medium" onclick="selectUrgency('medium')">🟡 <span data-t="urg_med">متوسط</span></div>
+                        <div class="urgency-opt" id="urg-high" onclick="selectUrgency('high')">🔴 <span data-t="urg_high">عاجل جداً</span></div>
+                    </div>
+                </div>
+
+                <!-- ══════════════════════════════════════════════
+                     RENTAL PRICING SECTION
+                     Price + unit locked from helper offer.
+                     Seeker controls: quantity + duration only.
+                     Total = price × quantity × duration (live)
+                ══════════════════════════════════════════════ -->
+                <div class="section-header">💰 <span data-t="sec_pricing">تفاصيل التسعير والمدة</span></div>
+
+                <!-- Helper's price card — read-only -->
+                <div class="helper-price-card" id="helperPriceCard">
+                    <div class="helper-price-left">
+                        <div class="helper-price-tag" data-t="lbl_helper_price">سعر المساعد (ثابت)</div>
+                        <div class="helper-price-display">
+                            <span class="helper-price-num" id="helperPriceDisplay">500</span>
+                            <span class="helper-price-unit" id="helperPriceUnitDisplay">دج / ساعة</span>
+                        </div>
+                        <div class="helper-price-note" data-t="helper_price_note">هذا السعر محدد من قبل المساعد ولا يمكن تغييره</div>
+                    </div>
+                    <div class="helper-price-lock" title="السعر محدد من المساعد">🔒</div>
+                </div>
+
+                <!-- No offer notice — shown when page opened standalone (no offer_id param) -->
+                <div class="no-offer-notice" id="noOfferNotice" style="display:none;">
+                    <span>ℹ️</span>
+                    <span data-t="no_offer_notice">لم يتم تحديد عرض مساعد. السعر والوحدة ستُحدَّد بعد اختيار المساعد.</span>
+                </div>
+
+                <!-- Seeker inputs: quantity + duration -->
+                <div class="pricing-inputs-grid" style="grid-column:1/-1;">
+
+                    <div class="form-group">
+                        <label data-t="lbl_qty_needed">الكمية المطلوبة</label>
+                        <div class="input-group">
+                            <input type="number" id="seekerQty" min="1" value="1" oninput="recalc()">
+                            <span class="input-addon accent" data-t="lbl_tools">أداة</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label data-t="lbl_price_unit_display">وحدة السعر (من المساعد)</label>
+                        <div class="input-group readonly">
+                            <input type="text" id="seekerUnitDisplay" readonly value="ساعة">
+                            <span class="input-addon">🔒</span>
+                        </div>
+                    </div>
+
+                    <!-- Duration slider — full width in this grid -->
+                    <div class="form-group" style="grid-column:1/-1;">
+                        <label>
+                            <span data-t="lbl_duration_needed">المدة المطلوبة</span> —
+                            <span id="durReadout" style="color:#D97706; font-weight:700;">1 ساعة</span>
+                        </label>
+                        <div class="duration-wrap">
+                            <div class="duration-track">
+                                <input type="range" id="durSlider" min="1" max="72" step="1" value="1" oninput="onDurSlider()">
+                                <div class="dur-val-badge" id="durBadge">1</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live ticker total -->
+                <div class="ticker-board" id="tickerBoard">
+                    <div class="ticker-board-label" data-t="lbl_estimated_total">الإجمالي التقديري</div>
+                    <div class="ticker-total-row">
+                        <div class="ticker-total-num" id="tickerNum">—</div>
+                        <div class="ticker-currency-lbl" id="tickerCurr" style="display:none;" data-t="currency_dz">دج</div>
+                    </div>
+                    <!-- Formula pills -->
+                    <div class="formula-pills">
+                        <span class="f-pill readonly-pill" id="fpPrice">500 دج</span>
+                        <span class="f-op">×</span>
+                        <span class="f-pill" id="fpQty" data-t="fp_qty">الكمية</span>
+                        <span class="f-op">×</span>
+                        <span class="f-pill" id="fpDur" data-t="fp_dur">المدة</span>
+                        <span class="f-unit" id="fpUnit"></span>
+                    </div>
+                </div>
+
+                <!-- Breakdown -->
+                <div class="breakdown-card">
+                    <div class="breakdown-card-title" data-t="lbl_breakdown">تفصيل الحساب</div>
+                    <table class="breakdown-table">
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <span data-t="bd_price_per">سعر المساعد للوحدة</span>
+                                    <span class="bd-fixed-tag" data-t="bd_fixed_tag">ثابت</span>
+                                </td>
+                                <td id="bdPrice">—</td>
+                            </tr>
+                            <tr><td data-t="bd_qty">الكمية المطلوبة</td><td id="bdQty">—</td></tr>
+                            <tr><td data-t="bd_duration">المدة</td><td id="bdDur">—</td></tr>
+                            <tr class="bd-total"><td data-t="bd_total">الإجمالي التقديري</td><td id="bdTotal">—</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Context tip -->
+                <div class="context-tip" id="contextTip">
+                    <span>💡</span>
+                    <span id="contextTipText"></span>
+                </div>
+
+            </div><!-- /form-grid -->
+
+            <div class="tip-box" style="margin-top:1.5rem">
+                <span class="tip-icon">💡</span>
+                <span data-t="tip_text">كلما كان وصفك أوضح، كلما جذبت المزيد من المتطوعين المناسبين!</span>
+            </div>
+
+            <div class="form-actions">
+                <button class="btn-secondary" onclick="location.href='dashboard.html'" data-t="btn_cancel">إلغاء</button>
+                <button class="btn-primary" id="submitBtn" onclick="submitRequest()">
+                    <span>🙋‍♂️</span><span data-t="btn_submit">نشر طلب المساعدة</span>
+                </button>
+            </div>
+        </div><!-- /form-card -->
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ─────────────────────────────────────────
+   SUPABASE
+───────────────────────────────────────── */
+const SUPABASE_URL = 'https://luxfkqjlslktxclbogrc.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx1eGZrcWpsc2xrdHhjbGJvZ3JjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY2MzAwNjAsImV4cCI6MjA5MjIwNjA2MH0._DIPhex_2XFBzfy_5m63Ql-F9zumZCVoGwwgXjtmAGU';
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+/* ─────────────────────────────────────────
+   HELPER OFFER STATE
+   Populated from URL param ?offer_id=xxx
+   or set manually for demo/standalone use.
+───────────────────────────────────────── */
+let helperOffer = {
+    price:    500,       // DA per unit
+    unit:     'hour',    // 'hour' | 'day' | 'week' | 'month'
+    isFree:   false,
+    offerId:  null
+};
+
+/* ─────────────────────────────────────────
+   TRANSLATIONS
+───────────────────────────────────────── */
+const TRANS = {
+    ar: {
+        dir:'rtl', lang:'ar', flag:'🇩🇿', label:'العربية',
+        unit_label_singular: { hour:'ساعة', day:'يوم', week:'أسبوع', month:'شهر' },
+        unit_label_plural:   { hour:'ساعات', day:'أيام', week:'أسابيع', month:'أشهر' },
+        unit_label_short:    { hour:'ساعة', day:'يوم', week:'أسبوع', month:'شهر' },
+        nav_home:'الرئيسية', nav_request:'اطلب مساعدة', nav_messages:'الرسائل',
+        nav_profile:'الملف الشخصي', nav_settings:'الإعدادات', nav_logout:'تسجيل الخروج',
+        role_seeker:'أطلب مساعدة',
+        hero_title:'تحتاج مساعدة؟ أنت في المكان الصحيح!',
+        hero_sub:'أنشئ إعلانك الآن وستجد من يساعدك من مجتمعك في تلمسان',
+        step1_title:'صف طلبك', step1_sub:'اشرح ما تحتاجه بوضوح',
+        step2_title:'انشر الإعلان', step2_sub:'يصل إعلانك لآلاف المستخدمين',
+        step3_title:'تلقَّ العروض', step3_sub:'تواصل مع من يريد مساعدتك',
+        form_title:'تفاصيل طلب المساعدة',
+        sec_pricing:'تفاصيل التسعير والمدة',
+        lbl_title:'عنوان الطلب', lbl_category:'التصنيف', lbl_desc:'وصف الطلب',
+        lbl_phone:'رقم الهاتف (اختياري)', lbl_urgency:'درجة الاستعجال',
+        urg_low:'غير عاجل', urg_med:'متوسط', urg_high:'عاجل جداً',
+        lbl_helper_price:'سعر المساعد (ثابت)',
+        helper_price_note:'هذا السعر محدد من قبل المساعد ولا يمكن تغييره',
+        no_offer_notice:'لم يتم تحديد عرض مساعد. السعر والوحدة ستُحدَّد بعد اختيار المساعد.',
+        lbl_qty_needed:'الكمية المطلوبة',
+        lbl_tools:'أداة',
+        lbl_price_unit_display:'وحدة السعر (من المساعد)',
+        lbl_duration_needed:'المدة المطلوبة',
+        lbl_estimated_total:'الإجمالي التقديري',
+        lbl_breakdown:'تفصيل الحساب',
+        fp_qty:'الكمية', fp_dur:'المدة',
+        bd_price_per:'سعر المساعد للوحدة', bd_fixed_tag:'ثابت',
+        bd_qty:'الكمية المطلوبة', bd_duration:'المدة', bd_total:'الإجمالي التقديري',
+        currency_dz:'دج',
+        tip_text:'كلما كان وصفك أوضح، كلما جذبت المزيد من المتطوعين المناسبين!',
+        btn_cancel:'إلغاء', btn_submit:'نشر طلب المساعدة',
+        err_login:'يجب تسجيل الدخول أولاً.',
+        err_fill:'يرجى ملء الحقول المطلوبة (العنوان، الوصف، الولاية، البلدية).',
+        err_db:'حدث خطأ أثناء النشر. حاول مرة أخرى.',
+        success:'✅ تم نشر طلبك بنجاح! سيتواصل معك المتطوعون قريباً.',
+        tip_bulk:'نصيحة: طلب أكثر من 3 أدوات؟ قد يكون هناك خصم بالجملة.',
+        tip_long:'نصيحة: مدة طويلة؟ تفاوض مع المساعد على سعر مخفض للمدة الطويلة.',
+        cat_repair:'🔧 صيانة', cat_transport:'🚗 نقل', cat_tutoring:'📚 تعليم',
+        cat_health:'💊 صحة', cat_food:'🍽️ طعام', cat_tech:'💻 تقنية',
+        cat_manual:'💪 أعمال يدوية', cat_construction:'🏗️ معدات بناء',
+        cat_farming:'🌾 معدات فلاحية', cat_animals:'🐾 مستلزمات حيوانات',
+        cat_sports:'⚽ معدات رياضية', cat_cleaning:'🧹 أدوات تنظيف',
+        cat_mechanical:'⚙️ أدوات ميكانيكية', cat_electrical:'⚡ أدوات كهربائية',
+        cat_safety:'🦺 معدات سلامة', cat_outdoor:'🏕️ معدات خارجية',
+        cat_camping:'⛺ معدات تخييم', cat_tools:'🛠️ أدوات إصلاح',
+        cat_eco:'♻️ أدوات صديقة للبيئة', cat_other:'📦 أخرى'
+    },
+    fr: {
+        dir:'ltr', lang:'fr', flag:'🇫🇷', label:'Français',
+        unit_label_singular: { hour:'heure', day:'jour', week:'semaine', month:'mois' },
+        unit_label_plural:   { hour:'heures', day:'jours', week:'semaines', month:'mois' },
+        unit_label_short:    { hour:'heure', day:'jour', week:'semaine', month:'mois' },
+        nav_home:'Accueil', nav_request:"Demander de l'aide", nav_messages:'Messages',
+        nav_profile:'Profil', nav_settings:'Paramètres', nav_logout:'Se déconnecter',
+        role_seeker:"Besoin d'aide",
+        hero_title:"Besoin d'aide ? Vous êtes au bon endroit !",
+        hero_sub:"Publiez votre annonce et trouvez quelqu'un à Tlemcen",
+        step1_title:'Décrivez votre besoin', step1_sub:'Expliquez clairement ce dont vous avez besoin',
+        step2_title:"Publiez l'annonce", step2_sub:"Votre annonce atteint des milliers d'utilisateurs",
+        step3_title:'Recevez des offres', step3_sub:'Contactez ceux qui veulent vous aider',
+        form_title:"Détails de la demande d'aide",
+        sec_pricing:'Tarification et durée',
+        lbl_title:'Titre de la demande', lbl_category:'Catégorie', lbl_desc:'Description',
+        lbl_phone:'Téléphone (optionnel)', lbl_urgency:"Niveau d'urgence",
+        urg_low:'Pas urgent', urg_med:'Modéré', urg_high:'Très urgent',
+        lbl_helper_price:'Tarif du bénévole (fixe)',
+        helper_price_note:"Ce tarif est fixé par le bénévole et ne peut pas être modifié",
+        no_offer_notice:"Aucune offre sélectionnée. Le prix sera défini après avoir choisi un bénévole.",
+        lbl_qty_needed:'Quantité souhaitée',
+        lbl_tools:'outil(s)',
+        lbl_price_unit_display:'Unité (du bénévole)',
+        lbl_duration_needed:'Durée souhaitée',
+        lbl_estimated_total:'Total estimé',
+        lbl_breakdown:'Détail du calcul',
+        fp_qty:'Qté', fp_dur:'Durée',
+        bd_price_per:'Tarif du bénévole', bd_fixed_tag:'fixe',
+        bd_qty:'Quantité', bd_duration:'Durée', bd_total:'Total estimé',
+        currency_dz:'DA',
+        tip_text:'Plus votre description est claire, plus vous attirerez de bénévoles !',
+        btn_cancel:'Annuler', btn_submit:"Publier la demande",
+        err_login:'Veuillez vous connecter.',
+        err_fill:'Veuillez remplir les champs obligatoires.',
+        err_db:'Erreur lors de la publication. Réessayez.',
+        success:'✅ Votre demande a été publiée avec succès !',
+        tip_bulk:'Conseil : plus de 3 outils ? Une remise en volume est possible.',
+        tip_long:'Conseil : longue durée ? Négociez un tarif réduit avec le bénévole.',
+        cat_repair:'🔧 Réparation', cat_transport:'🚗 Transport', cat_tutoring:'📚 Éducation',
+        cat_health:'💊 Santé', cat_food:'🍽️ Nourriture', cat_tech:'💻 Technologie',
+        cat_manual:'💪 Travaux manuels', cat_construction:'🏗️ Matériel de construction',
+        cat_farming:'🌾 Matériel agricole', cat_animals:'🐾 Accessoires animaux',
+        cat_sports:'⚽ Équipement sportif', cat_cleaning:'🧹 Outils de nettoyage',
+        cat_mechanical:'⚙️ Outils mécaniques', cat_electrical:'⚡ Outils électriques',
+        cat_safety:'🦺 Équipement de sécurité', cat_outdoor:'🏕️ Matériel extérieur',
+        cat_camping:'⛺ Matériel de camping', cat_tools:'🛠️ Outils de réparation',
+        cat_eco:'♻️ Outils écologiques', cat_other:'📦 Autre'
+    },
+    en: {
+        dir:'ltr', lang:'en', flag:'🇬🇧', label:'English',
+        unit_label_singular: { hour:'hour', day:'day', week:'week', month:'month' },
+        unit_label_plural:   { hour:'hours', day:'days', week:'weeks', month:'months' },
+        unit_label_short:    { hour:'hour', day:'day', week:'week', month:'month' },
+        nav_home:'Home', nav_request:'Request Help', nav_messages:'Messages',
+        nav_profile:'Profile', nav_settings:'Settings', nav_logout:'Log out',
+        role_seeker:'Requesting Help',
+        hero_title:"Need Help? You're in the right place!",
+        hero_sub:"Post your ad now and find someone from your Tlemcen community",
+        step1_title:'Describe your need', step1_sub:'Clearly explain what you need',
+        step2_title:'Post the ad', step2_sub:'Your ad reaches thousands of users',
+        step3_title:'Receive offers', step3_sub:'Connect with those who want to help',
+        form_title:'Help Request Details',
+        sec_pricing:'Pricing & Duration',
+        lbl_title:'Request Title', lbl_category:'Category', lbl_desc:'Description',
+        lbl_phone:'Phone (optional)', lbl_urgency:'Urgency Level',
+        urg_low:'Not urgent', urg_med:'Moderate', urg_high:'Very urgent',
+        lbl_helper_price:"Helper's price (fixed)",
+        helper_price_note:"This price is set by the helper and cannot be changed",
+        no_offer_notice:"No offer selected. Price and unit will be set after choosing a helper.",
+        lbl_qty_needed:'Quantity needed',
+        lbl_tools:'tool(s)',
+        lbl_price_unit_display:'Price unit (from helper)',
+        lbl_duration_needed:'Duration needed',
+        lbl_estimated_total:'Estimated total',
+        lbl_breakdown:'Cost breakdown',
+        fp_qty:'Qty', fp_dur:'Duration',
+        bd_price_per:"Helper's unit price", bd_fixed_tag:'fixed',
+        bd_qty:'Quantity', bd_duration:'Duration', bd_total:'Estimated total',
+        currency_dz:'DA',
+        tip_text:"The clearer your description, the more suitable volunteers you'll attract!",
+        btn_cancel:'Cancel', btn_submit:'Post Help Request',
+        err_login:'Please log in first.',
+        err_fill:'Please fill in all required fields.',
+        err_db:'Error posting. Please try again.',
+        success:'✅ Your request was posted successfully!',
+        tip_bulk:'Tip: renting 3+ tools? A bulk discount may be available.',
+        tip_long:'Tip: long rental? Negotiate a reduced rate with the helper.',
+        cat_repair:'🔧 Repair', cat_transport:'🚗 Transport', cat_tutoring:'📚 Education',
+        cat_health:'💊 Health', cat_food:'🍽️ Food', cat_tech:'💻 Technology',
+        cat_manual:'💪 Manual work', cat_construction:'🏗️ Construction equipment',
+        cat_farming:'🌾 Farming equipment', cat_animals:'🐾 Animal supplies',
+        cat_sports:'⚽ Sports equipment', cat_cleaning:'🧹 Cleaning tools',
+        cat_mechanical:'⚙️ Mechanical tools', cat_electrical:'⚡ Electrical tools',
+        cat_safety:'🦺 Safety equipment', cat_outdoor:'🏕️ Outdoor equipment',
+        cat_camping:'⛺ Camping equipment', cat_tools:'🛠️ Repair tools',
+        cat_eco:'♻️ Eco-friendly tools', cat_other:'📦 Other'
+    }
+};
+
+/* ─────────────────────────────────────────
+   STATE
+───────────────────────────────────────── */
+let currentLang     = localStorage.getItem('sa3dni_lang') || 'ar';
+let currentUserId   = null;
+let selectedUrgency = 'medium';
+
+/* ─────────────────────────────────────────
+   WILAYA DATA
+───────────────────────────────────────── */
+const WILAYAS = {
+  "01":{ fr:"Adrar", ar:"أدرار", communes:[{fr:"Adrar"},{fr:"Regan"},{fr:"Timimoun"},{fr:"Bordj Badji Mokhtar"},{fr:"Aoulef"},{fr:"Ougrout"},{fr:"Tamentit"},{fr:"Fenoughil"},{fr:"Zaouiet Kounta"},{fr:"Tsabit"},{fr:"El Mettarfa"},{fr:"Sali"},{fr:"Akabli"},{fr:"In Salah"},{fr:"In Ghar"}]},
+  "02":{ fr:"Chlef", ar:"الشلف", communes:[{fr:"Chlef"},{fr:"Ténès"},{fr:"Boukadir"},{fr:"Oued Fodda"},{fr:"El Attaf"},{fr:"Ibn Akoun"},{fr:"Haroun"},{fr:"Ouled Ben Abdelkader"},{fr:"Sidi Akkacha"},{fr:"Abou El Hassan"},{fr:"Harenfa"},{fr:"El Karimia"},{fr:"Dahra"},{fr:"Khemis Miliana"},{fr:"El Bord"},{fr:"Ain Merane"},{fr:"El Hadjadj"}]},
+  "03":{ fr:"Laghouat", ar:"الأغواط", communes:[{fr:"Laghouat"},{fr:"Ain Madhi"},{fr:"Ksar El Hirane"},{fr:"Aflou"},{fr:"Oued Morra"},{fr:"Hassi Rmel"},{fr:"Gueltet Sidi Saad"},{fr:"Ain El Ibel"},{fr:"Sidi Bouzid"},{fr:"El Ghicha"},{fr:"Sebgag"},{fr:"El Haouita"},{fr:"Brida"},{fr:"Ben Nacer Ben Chohra"},{fr:"Tadjmout"},{fr:"Tadmait"},{fr:"Ain Touta"}]},
+  "13":{ fr:"Tlemcen", ar:"تلمسان", communes:[{fr:"Tlemcen"},{fr:"Maghnia"},{fr:"Ghazaouet"},{fr:"Remchi"},{fr:"Sebdou"},{fr:"Beni Snous"},{fr:"Mansourah"},{fr:"Ouled Mimoun"},{fr:"Beni Mester"},{fr:"Sidi Mohammed Tahir"},{fr:"Fellaoucene"},{fr:"Hammam Boughrara"},{fr:"Ouled Riyah"},{fr:"Marsa Ben M'Hidi"},{fr:"Honaine"},{fr:"Sabra"},{fr:"Beni Khellad"},{fr:"Ain Fezza"},{fr:"Beni Bahdel"},{fr:"Beni Semiel"},{fr:"Souahlia"},{fr:"Souk El Tleta"},{fr:"Chetouane"},{fr:"Ain Youcef"},{fr:"Ain Nehala"},{fr:"El Fehoul"},{fr:"Tierni"},{fr:"Bab Ali"},{fr:"Ain Talout"},{fr:"Sidi Abdallah"}]},
+  "16":{ fr:"Alger", ar:"الجزائر", communes:[{fr:"Alger Centre"},{fr:"Bab El Oued"},{fr:"El Harrach"},{fr:"Bordj El Kiffan"},{fr:"Boulougine"},{fr:"Bir Mourad Rais"},{fr:"Dar El Beida"},{fr:"Dely Ibrahim"},{fr:"El Hammamet"},{fr:"Hydra"},{fr:"Bir Khadem"},{fr:"Draria"},{fr:"Cheraga"},{fr:"Sidi Abdallah"},{fr:"Zeralda"},{fr:"Ben Aknoun"},{fr:"El Biar"},{fr:"Rouiba"},{fr:"El Mouradia"},{fr:"Hussein Dey"},{fr:"Baba Hassan"},{fr:"Khraicia"},{fr:"La Casbah"},{fr:"El Kouba"}]},
+  "31":{ fr:"Oran", ar:"وهران", communes:[{fr:"Oran"},{fr:"El Andalousse"},{fr:"Bir El Djir"},{fr:"Ain El Turk"},{fr:"Mers El Kebir"},{fr:"Sidi El Chami"},{fr:"Boutlelis"},{fr:"Taourga"},{fr:"Es Senia"},{fr:"Hassi Ben Okba"},{fr:"Ain El Kerma"},{fr:"El Kerma"},{fr:"El Anseur"}]},
+  "25":{ fr:"Constantine", ar:"قسنطينة", communes:[{fr:"Constantine"},{fr:"Ain Abid"},{fr:"El Khroub"},{fr:"Hamma Bouziane"},{fr:"Ouled Rahmoun"},{fr:"Zighoud Youcef"},{fr:"Didouche Mourad"},{fr:"Ain Smara"},{fr:"Beni Hamidane"},{fr:"Ibn Badis"},{fr:"Massad"}]},
+  "05":{ fr:"Batna", ar:"باتنة", communes:[{fr:"Batna"},{fr:"Barika"},{fr:"Ain Touta"},{fr:"N'Gaous"},{fr:"Merouana"},{fr:"El Djezer"},{fr:"Fesdis"},{fr:"Maafa"},{fr:"Arris"},{fr:"Ichmoul"},{fr:"Boulhilat"},{fr:"Seriana"},{fr:"Ksar Bellezma"},{fr:"Timgad"},{fr:"Bouzina"},{fr:"Tigherghar"},{fr:"Ouled Fadel"},{fr:"Lemsen"},{fr:"Menaa"},{fr:"El Chemora"},{fr:"Hidoussa"},{fr:"Ouled Salam"}]},
+  "06":{ fr:"Béjaïa", ar:"بجاية", communes:[{fr:"Béjaïa"},{fr:"Azazga"},{fr:"Akbou"},{fr:"El Kseur"},{fr:"Darguina"},{fr:"Kherrata"},{fr:"Ouzellaguen"},{fr:"Tichy"},{fr:"Fenaia"},{fr:"Amizour"},{fr:"Chemini"},{fr:"Aokas"},{fr:"Seddouk"},{fr:"Sidi Aich"},{fr:"Beni Maouche"},{fr:"Beni Ksila"},{fr:"Tala Hamza"},{fr:"Timezrit"},{fr:"Boudjellil"},{fr:"Tizi-N'Berber"},{fr:"Bouhamza"}]},
+  "09":{ fr:"Blida", ar:"البليدة", communes:[{fr:"Blida"},{fr:"Larbaâ"},{fr:"Ain Romana"},{fr:"Boufarik"},{fr:"Bouinan"},{fr:"Chiffa"},{fr:"El Hamdania"},{fr:"El Affroun"},{fr:"Bouarfa"},{fr:"Mouzaia"},{fr:"Meftah"},{fr:"Ouled Yaich"},{fr:"Souhane"},{fr:"Oued El Alleug"},{fr:"El Outhmania"},{fr:"Chebli"}]},
+  "19":{ fr:"Sétif", ar:"سطيف", communes:[{fr:"Sétif"},{fr:"Ain Azel"},{fr:"Ain Arnat"},{fr:"Ain El Kebira"},{fr:"Bouandas"},{fr:"El Bayadh"},{fr:"Guidjel"},{fr:"Ait Naamane"},{fr:"Beni Aziz"},{fr:"Beni Ourtilane"},{fr:"Kessna"},{fr:"El Kala"},{fr:"Meaaiz"},{fr:"Kherbet El Thir"},{fr:"Ouled Aissa"},{fr:"Saleh Bey"},{fr:"El Hammam"},{fr:"Mezloug"},{fr:"Aroussa"},{fr:"Sarj"}]},
+  "23":{ fr:"Annaba", ar:"عنابة", communes:[{fr:"Annaba"},{fr:"Seraïdi"},{fr:"El Hadjar"},{fr:"El Bouni"},{fr:"Chétaïbi"},{fr:"Ouled Sabah"},{fr:"Berrahal"}]},
+  "35":{ fr:"Boumerdès", ar:"بومرداس", communes:[{fr:"Boumerdès"},{fr:"Rouiba"},{fr:"Ouled Moussa"},{fr:"Boudouaou"},{fr:"Zemmouri"},{fr:"Khemis El Khechna"},{fr:"Hambouz"},{fr:"Boudaoued"},{fr:"Theniet El Had"},{fr:"Ammal"},{fr:"Chaaba El Brekouket"},{fr:"Si Mustapha"},{fr:"Naciria"}]}
+};
+
+/* ─────────────────────────────────────────
+   LOAD HELPER OFFER FROM URL PARAM
+   ?offer_id=xxx  → fetch from help_offers
+   No param       → show no-offer notice, hide price card
+───────────────────────────────────────── */
+async function loadHelperOffer() {
+    const params  = new URLSearchParams(window.location.search);
+    const offerId = params.get('offer_id');
+
+    if (!offerId) {
+        // Standalone mode — show notice, hide price card
+        document.getElementById('helperPriceCard').style.display = 'none';
+        document.getElementById('noOfferNotice').style.display   = 'flex';
+        // Use demo defaults so calculator still works
+        helperOffer = { price: 0, unit: 'hour', isFree: true, offerId: null };
+        updateHelperPriceDisplay();
+        recalc();
+        return;
+    }
+
+    const { data, error } = await db
+        .from('help_offers')
+        .select('price, price_unit, is_free, id')
+        .eq('id', offerId)
+        .single();
+
+    if (error || !data) {
+        document.getElementById('helperPriceCard').style.display = 'none';
+        document.getElementById('noOfferNotice').style.display   = 'flex';
+        helperOffer = { price: 0, unit: 'hour', isFree: true, offerId: null };
+        updateHelperPriceDisplay();
+        recalc();
+        return;
+    }
+
+    helperOffer = {
+        price:   data.price   || 0,
+        unit:    data.price_unit || 'hour',
+        isFree:  data.is_free,
+        offerId: data.id
+    };
+
+    // Adjust slider max based on unit
+    const unitMaxMap = { hour: 72, day: 30, week: 12, month: 24 };
+    const slider = document.getElementById('durSlider');
+    slider.max = unitMaxMap[helperOffer.unit] || 72;
+
+    updateHelperPriceDisplay();
+    recalc();
+}
+
+function updateHelperPriceDisplay() {
+    const tr       = TRANS[currentLang];
+    const currency = tr.currency_dz || 'دج';
+    const unitLbl  = (tr.unit_label_short || {})[helperOffer.unit] || helperOffer.unit;
+    const helperPriceDisplay = document.getElementById('helperPriceDisplay');
+    const helperPriceUnitDisplay = document.getElementById('helperPriceUnitDisplay');
+    const seekerUnitDisplay = document.getElementById('seekerUnitDisplay');
+    const fpPrice = document.getElementById('fpPrice');
+
+    // Guard against partial/conditional DOM rendering.
+    if (!helperPriceDisplay || !helperPriceUnitDisplay || !seekerUnitDisplay || !fpPrice) return;
+
+    if (helperOffer.isFree || !helperOffer.price) {
+        helperPriceDisplay.textContent = '—';
+        helperPriceUnitDisplay.textContent = tr.lbl_free_service || 'مجاني';
+    } else {
+        helperPriceDisplay.textContent = helperOffer.price.toLocaleString('fr-DZ');
+        helperPriceUnitDisplay.textContent = currency + ' / ' + unitLbl;
+    }
+
+    // Also update the readonly unit field + formula price pill
+    seekerUnitDisplay.value = unitLbl;
+    fpPrice.textContent = helperOffer.price > 0
+        ? helperOffer.price.toLocaleString('fr-DZ') + ' ' + currency
+        : '—';
+}
+
+/* ─────────────────────────────────────────
+   DURATION SLIDER
+───────────────────────────────────────── */
+function onDurSlider() {
+    updateDurReadout();
+    recalc();
+}
+
+function updateDurReadout() {
+    const dur = parseInt(document.getElementById('durSlider').value) || 1;
+    document.getElementById('durBadge').textContent = dur;
+    const tr        = TRANS[currentLang];
+    const labels    = tr.unit_label_singular || { hour:'ساعة', day:'يوم', week:'أسبوع', month:'شهر' };
+    const labelsP   = tr.unit_label_plural   || { hour:'ساعات', day:'أيام', week:'أسابيع', month:'أشهر' };
+    const lbl       = (dur === 1) ? labels[helperOffer.unit] : labelsP[helperOffer.unit];
+    document.getElementById('durReadout').textContent = dur + ' ' + lbl;
+}
+
+/* ─────────────────────────────────────────
+   LIVE TOTAL  price × qty × duration
+───────────────────────────────────────── */
+function fmt(n) {
+    return new Intl.NumberFormat('fr-DZ', { minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(n);
+}
+
+function recalc() {
+    const tr       = TRANS[currentLang];
+    const currency = tr.currency_dz || 'دج';
+    const price    = helperOffer.isFree ? 0 : (helperOffer.price || 0);
+    const qty      = parseFloat(document.getElementById('seekerQty').value)  || 0;
+    const dur      = parseInt(document.getElementById('durSlider').value)    || 0;
+
+    const labels   = tr.unit_label_singular || { hour:'ساعة', day:'يوم', week:'أسبوع', month:'شهر' };
+    const labelsP  = tr.unit_label_plural   || { hour:'ساعات', day:'أيام', week:'أسابيع', month:'أشهر' };
+    const unitLbl  = (dur === 1) ? labels[helperOffer.unit] : labelsP[helperOffer.unit];
+
+    // Formula pills
+    const fpQty = document.getElementById('fpQty');
+    const fpDur = document.getElementById('fpDur');
+    const fpUnit = document.getElementById('fpUnit');
+
+    // Price pill is always readonly — already set by updateHelperPriceDisplay
+    fpQty.textContent = qty > 0 ? fmt(qty) : (tr.fp_qty || 'الكمية');
+    fpQty.classList.toggle('lit-input', qty > 0);
+
+    fpDur.textContent = dur > 0 ? dur : (tr.fp_dur || 'المدة');
+    fpDur.classList.toggle('lit-input', dur > 0);
+
+    fpUnit.textContent = dur > 0 ? unitLbl : '';
+
+    const board    = document.getElementById('tickerBoard');
+    const tickerEl = document.getElementById('tickerNum');
+    const currEl   = document.getElementById('tickerCurr');
+
+    const canCalc = price > 0 && qty > 0 && dur > 0;
+
+    if (canCalc) {
+        const total = price * qty * dur;
+        tickerEl.textContent = fmt(total);
+        tickerEl.className = 'ticker-total-num has-value';
+        void tickerEl.offsetWidth;
+        tickerEl.classList.add('bump');
+        tickerEl.addEventListener('animationend', () => tickerEl.classList.remove('bump'), { once: true });
+        currEl.style.display = '';
+        board.classList.add('active');
+
+        document.getElementById('bdPrice').textContent = fmt(price) + ' ' + currency + ' / ' + labels[helperOffer.unit];
+        document.getElementById('bdQty').textContent   = fmt(qty);
+        document.getElementById('bdDur').textContent   = dur + ' ' + unitLbl;
+        document.getElementById('bdTotal').textContent = fmt(total) + ' ' + currency;
+
+        // Context tips
+        const tip     = document.getElementById('contextTip');
+        const tipText = document.getElementById('contextTipText');
+        if (qty >= 3) {
+            tipText.textContent = tr.tip_bulk || '';
+            tip.classList.add('show');
+        } else if ((helperOffer.unit === 'day' && dur >= 7) || (helperOffer.unit === 'hour' && dur >= 24)) {
+            tipText.textContent = tr.tip_long || '';
+            tip.classList.add('show');
+        } else {
+            tip.classList.remove('show');
+        }
+    } else {
+        tickerEl.textContent = helperOffer.isFree ? '🎁' : '—';
+        tickerEl.className = 'ticker-total-num';
+        currEl.style.display = 'none';
+        board.classList.remove('active');
+        document.getElementById('bdPrice').textContent = helperOffer.isFree ? (tr.opt_free || 'مجاني') : '—';
+        document.getElementById('bdQty').textContent   = '—';
+        document.getElementById('bdDur').textContent   = '—';
+        document.getElementById('bdTotal').textContent = helperOffer.isFree ? (tr.opt_free || 'مجاني') : '—';
+        document.getElementById('contextTip').classList.remove('show');
+    }
+
+    currEl.textContent = currency;
+}
+
+/* ─────────────────────────────────────────
+   LANGUAGE
+───────────────────────────────────────── */
+function toggleDropdown(which) {
+    const dd  = document.getElementById(which + 'Dropdown');
+    const btn = document.getElementById(which + 'Btn');
+    const open = dd.classList.toggle('open');
+    btn.classList.toggle('open', open);
+}
+document.addEventListener('click', function(e) {
+    const btn = document.getElementById('langBtn');
+    const dd  = document.getElementById('langDropdown');
+    if (btn && !btn.contains(e.target) && !dd.contains(e.target)) {
+        dd.classList.remove('open');
+        btn.classList.remove('open');
+    }
+});
+
+function applyLang(lang) {
+    const tr = TRANS[lang] || TRANS.ar;
+    currentLang = lang;
+    localStorage.setItem('sa3dni_lang', lang);
+    document.documentElement.setAttribute('dir', tr.dir);
+    document.documentElement.setAttribute('lang', tr.lang);
+    document.getElementById('langFlag').textContent  = tr.flag;
+    document.getElementById('langLabel').textContent = tr.label;
+    ['ar','fr','en'].forEach(l => document.getElementById('langOpt-'+l).classList.toggle('active', l === lang));
+    document.querySelectorAll('[data-t]').forEach(el => {
+        const k = el.getAttribute('data-t');
+        if (tr[k] !== undefined) el.textContent = tr[k];
+    });
+    document.getElementById('langDropdown').classList.remove('open');
+    document.getElementById('langBtn').classList.remove('open');
+    updateHelperPriceDisplay();
+    updateDurReadout();
+    recalc();
+}
+function setLang(lang) { applyLang(lang); }
+
+/* ─────────────────────────────────────────
+   CHIPS, URGENCY, MISC
+───────────────────────────────────────── */
+function selectChip(el) {
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+}
+
+function selectUrgency(level) {
+    selectedUrgency = level;
+    ['low','medium','high'].forEach(u => {
+        const el = document.getElementById('urg-'+u);
+        el.className = 'urgency-opt';
+        if (u === level) el.classList.add('selected-'+u);
+    });
+}
+
+function showAlert(msg, type) {
+    const el = document.getElementById('alertBox');
+    el.textContent = msg;
+    el.className = 'alert ' + type;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function hideMessageBadge() {
+    const badge = document.getElementById('messageBadge');
+    if (badge) { badge.style.display = 'none'; badge.textContent = '0'; }
+}
+
+/* ─────────────────────────────────────────
+   WILAYA / COMMUNE
+───────────────────────────────────────── */
+function loadWilayas() {
+    const sel = document.getElementById('adWilaya');
+    sel.innerHTML = '<option value="">اختار الولاية...</option>';
+    Object.keys(WILAYAS).sort().forEach(w => {
+        const opt = document.createElement('option');
+        opt.value = w;
+        opt.textContent = w + ' - ' + WILAYAS[w].fr;
+        sel.appendChild(opt);
+    });
+}
+
+function loadCommunes() {
+    const wilaya = document.getElementById('adWilaya').value;
+    const sel    = document.getElementById('adCommune');
+    sel.innerHTML = '<option value="">اختار البلدية...</option>';
+    if (!wilaya || !WILAYAS[wilaya]) return;
+    WILAYAS[wilaya].communes.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c.fr;
+        opt.textContent = c.fr;
+        sel.appendChild(opt);
+    });
+}
+
+/* ─────────────────────────────────────────
+   MESSAGE BADGE
+───────────────────────────────────────── */
+async function updateMessageBadge() {
+    const badge = document.getElementById('messageBadge');
+    if (!badge) return;
+    const { data: { user } } = await db.auth.getUser();
+    if (!user) return;
+    const { data: profile } = await db.from('profiles').select('id').eq('auth_user_id', user.id).single();
+    if (!profile) return;
+    const { data: convs } = await db.from('conversations').select('id').or(`participant_a.eq.${profile.id},participant_b.eq.${profile.id}`);
+    if (!convs?.length) { badge.style.display = 'none'; return; }
+    const { count } = await db.from('messages').select('id', { count: 'exact', head: true }).in('conversation_id', convs.map(c => c.id)).neq('sender_id', profile.id).is('read_at', null);
+    if (!count) { badge.style.display = 'none'; return; }
+    badge.textContent = count > 99 ? '99+' : count;
+    badge.style.display = 'inline-block';
+}
+
+/* ─────────────────────────────────────────
+   CURRENT USER
+───────────────────────────────────────── */
+async function loadCurrentUser() {
+    const { data: { user } } = await db.auth.getUser();
+    if (!user) return;
+    currentUserId = user.id;
+    const { data: profile } = await db.from('profiles').select('full_name').eq('auth_user_id', user.id).single();
+    if (profile) {
+        document.getElementById('userAvatarBtn').textContent = (profile.full_name || '؟').charAt(0).toUpperCase();
+    }
+}
+
+/* ─────────────────────────────────────────
+   SUBMIT
+───────────────────────────────────────── */
+async function submitRequest() {
+    const tr      = TRANS[currentLang];
+    const title   = document.getElementById('adTitle').value.trim();
+    const desc    = document.getElementById('adDesc').value.trim();
+    const wilaya  = document.getElementById('adWilaya').value;
+    const commune = document.getElementById('adCommune').value;
+    const phone   = document.getElementById('adPhone').value.trim();
+    const selectedChip = document.querySelector('.chip.selected');
+    const category = selectedChip ? selectedChip.getAttribute('data-cat') : 'other';
+    const urgencyMap = { low: 1, medium: 2, high: 3 };
+
+    if (!currentUserId) { showAlert(tr.err_login, 'error'); return; }
+    if (!title || !desc || !wilaya || !commune) { showAlert(tr.err_fill, 'error'); return; }
+
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+
+    const { data: { user } } = await db.auth.getUser();
+    const { data: profile }  = await db.from('profiles').select('id').eq('auth_user_id', user.id).single();
+
+    const qty = parseFloat(document.getElementById('seekerQty').value)  || null;
+    const dur = parseInt(document.getElementById('durSlider').value)    || null;
+    const total = (!helperOffer.isFree && helperOffer.price && qty && dur)
+        ? helperOffer.price * qty * dur : null;
+
+    const { error } = await db.from('help_requests').insert({
+        seeker_id:       profile.id,
+        title:           title,
+        description:     desc,
+        category:        category,
+        urgency:         urgencyMap[selectedUrgency],
+        wilaya:          wilaya,
+        commune:         commune,
+        phone:           phone || null,
+        status:          'open',
+        // Pricing fields — mirrors helper offer
+        linked_offer_id: helperOffer.offerId || null,
+        helper_price:    helperOffer.isFree ? null : helperOffer.price,
+        price_unit:      helperOffer.unit,
+        quantity:        qty,
+        duration_value:  dur,
+        duration_unit:   helperOffer.unit,
+        estimated_total: total
+    });
+
+    if (error) {
+        console.error(error);
+        showAlert(tr.err_db, 'error');
+        btn.disabled = false;
+        return;
+    }
+
+    showAlert(tr.success, 'success');
+    setTimeout(() => { location.href = 'seeker-home.html'; }, 1500);
+}
+
+/* ─────────────────────────────────────────
+   BOOT
+───────────────────────────────────────── */
+document.addEventListener('DOMContentLoaded', async function() {
+    applyLang(currentLang);
+    loadWilayas();
+    await loadCurrentUser();
+    await loadHelperOffer();   // reads ?offer_id= from URL
+    updateMessageBadge();
+});
+</script>
+</body>
+</html>

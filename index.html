@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sa3dni DZ - منصة التعاون والمساعدة المجتمعية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-500: #4F46E5;
+            --primary-600: #4338CA;
+            --primary-700: #3730A3;
+            --primary-50: #EEF2FF;
+            --primary-100: #E0E7FF;
+            --primary-200: #C7D2FE;
+            --secondary-500: #06B6D4;
+            --secondary-600: #0891B2;
+            --success-500: #10B981;
+            --success-600: #059669;
+            --warning-500: #F59E0B;
+            --alert-500: #EF4444;
+            --gray-50: #F8FAFC;
+            --gray-100: #F1F5F9;
+            --gray-200: #E2E8F0;
+            --gray-300: #CBD5E1;
+            --gray-400: #94A3B8;
+            --gray-500: #64748B;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1E293B;
+            --gray-900: #0F172A;
+            --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem;
+            --space-4: 1rem; --space-5: 1.25rem; --space-6: 1.5rem;
+            --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem;
+            --space-16: 4rem; --space-20: 5rem; --space-24: 6rem;
+            --text-xs: 0.75rem; --text-sm: 0.875rem; --text-base: 1rem;
+            --text-lg: 1.125rem; --text-xl: 1.25rem; --text-2xl: 1.5rem;
+            --text-3xl: 1.875rem; --text-4xl: 2.25rem;
+            --shadow-sm: 0 1px 2px 0 rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+            --shadow-2xl: 0 25px 50px -12px rgba(0,0,0,0.25);
+            --transition-fast: 150ms cubic-bezier(0.4,0,0.2,1);
+            --transition-base: 300ms cubic-bezier(0.4,0,0.2,1);
+            --transition-slow: 500ms cubic-bezier(0.4,0,0.2,1);
+            --transition-bounce: 500ms cubic-bezier(0.68,-0.55,0.265,1.55);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+            background: #FFFFFF;
+            color: var(--gray-700);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body::before {
+            content: '';
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background:
+                radial-gradient(circle at 15% 25%, rgba(79,70,229,0.03) 0%, transparent 25%),
+                radial-gradient(circle at 85% 75%, rgba(6,182,212,0.03) 0%, transparent 25%);
+            z-index: -1; pointer-events: none;
+        }
+
+        body::after {
+            content: '';
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-image:
+                linear-gradient(rgba(79,70,229,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(79,70,229,0.02) 1px, transparent 1px);
+            background-size: 60px 60px;
+            z-index: -1; pointer-events: none; opacity: 0;
+            animation: gridFadeIn 2s ease-out 0.5s forwards;
+        }
+
+        @keyframes gridFadeIn { to { opacity: 1; } }
+
+        /* ── LANGUAGE DROPDOWN ── */
+        .lang-dropdown {
+            position: relative;
+        }
+
+        .lang-dropdown-btn {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: 1.5px solid var(--gray-200);
+            background: white;
+            color: var(--gray-700);
+            font-size: var(--text-sm);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            font-family: inherit;
+            box-shadow: var(--shadow-sm);
+            white-space: nowrap;
+            min-width: 110px;
+            justify-content: space-between;
+        }
+
+        .lang-dropdown-btn:hover {
+            border-color: var(--primary-200);
+            color: var(--primary-600);
+            box-shadow: var(--shadow-md);
+            background: var(--primary-50);
+        }
+
+        .lang-dropdown-btn .lang-flag { font-size: 1rem; }
+        .lang-dropdown-btn .lang-label { flex: 1; text-align: start; }
+
+        .lang-chevron {
+            width: 14px; height: 14px;
+            transition: transform var(--transition-base);
+            color: var(--gray-400);
+            flex-shrink: 0;
+        }
+
+        .lang-dropdown.open .lang-chevron { transform: rotate(180deg); }
+
+        .lang-dropdown-menu {
+            position: absolute;
+            top: calc(100% + 8px);
+            inset-inline-end: 0;
+            min-width: 140px;
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: 12px;
+            box-shadow: var(--shadow-xl);
+            overflow: hidden;
+            z-index: 9999;
+            opacity: 0;
+            transform: translateY(-8px) scale(0.97);
+            pointer-events: none;
+            transition: all var(--transition-base);
+            transform-origin: top center;
+        }
+
+        .lang-dropdown.open .lang-dropdown-menu {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+        .lang-option {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            padding: 10px 14px;
+            cursor: pointer;
+            transition: background var(--transition-fast);
+            font-size: var(--text-sm);
+            font-weight: 500;
+            color: var(--gray-700);
+            font-family: inherit;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: start;
+        }
+
+        .lang-option:hover { background: var(--primary-50); color: var(--primary-600); }
+        .lang-option.active { background: var(--primary-50); color: var(--primary-600); font-weight: 700; }
+
+        .lang-option .opt-flag { font-size: 1.1rem; }
+        .lang-option .opt-name { flex: 1; }
+        .lang-option .opt-check {
+            width: 16px; height: 16px;
+            color: var(--primary-500);
+            opacity: 0;
+            transition: opacity var(--transition-fast);
+        }
+        .lang-option.active .opt-check { opacity: 1; }
+
+        /* ── HEADER ── */
+        header {
+            position: sticky; top: 0; z-index: 1000;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid rgba(226,232,240,0.8);
+            animation: headerSlide 0.8s cubic-bezier(0.16,1,0.3,1);
+        }
+
+        @keyframes headerSlide {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .header-inner {
+            max-width: 1280px; margin: 0 auto;
+            padding: var(--space-5) var(--space-8);
+            display: flex; justify-content: space-between; align-items: center;
+            gap: var(--space-4);
+        }
+
+        .logo {
+            display: flex; align-items: center; gap: var(--space-3);
+            text-decoration: none; color: var(--gray-900);
+            transition: transform var(--transition-base);
+        }
+
+        .logo:hover { transform: translateX(-3px); }
+
+        .logo-mark {
+            position: relative; width: 52px; height: 52px;
+            background: linear-gradient(135deg, var(--primary-500) 0%, var(--primary-600) 100%);
+            border-radius: 14px; display: flex; align-items: center;
+            justify-content: center; font-size: 26px;
+            box-shadow: 0 4px 14px 0 rgba(79,70,229,0.39), inset 0 1px 1px 0 rgba(255,255,255,0.3);
+            overflow: hidden;
+        }
+
+        .logo-mark::before {
+            content: '';
+            position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer { 0%,100% { left: -100%; } 50% { left: 100%; } }
+
+        .logo-text { display: flex; flex-direction: column; gap: 2px; }
+
+        .logo-text h1 {
+            font-family: 'Almarai', sans-serif;
+            font-size: var(--text-2xl); font-weight: 800; letter-spacing: -0.5px;
+            background: linear-gradient(135deg, var(--gray-900) 0%, var(--gray-700) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+
+        .logo-text span { font-size: var(--text-xs); color: var(--gray-500); font-weight: 500; }
+
+        nav ul { list-style: none; display: flex; gap: var(--space-2); align-items: center; }
+
+        nav a {
+            text-decoration: none; color: var(--gray-600); font-weight: 500;
+            font-size: var(--text-sm); padding: var(--space-2) var(--space-4);
+            border-radius: 8px; transition: all var(--transition-base); position: relative;
+        }
+
+        nav a::after {
+            content: ''; position: absolute; bottom: 6px; left: 50%;
+            transform: translateX(-50%) scaleX(0); width: 24px; height: 2px;
+            background: var(--primary-500); border-radius: 1px; transition: transform var(--transition-base);
+        }
+
+        nav a:hover { color: var(--primary-600); background: var(--primary-50); }
+        nav a:hover::after { transform: translateX(-50%) scaleX(1); }
+
+        .header-right { display: flex; align-items: center; gap: var(--space-3); }
+
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            gap: var(--space-2); padding: var(--space-3) var(--space-6); border-radius: 10px;
+            font-weight: 600; font-size: var(--text-sm); text-decoration: none;
+            border: none; cursor: pointer; transition: all var(--transition-base);
+            position: relative; overflow: hidden; font-family: inherit;
+        }
+
+        .btn-outline {
+            background: transparent; color: var(--gray-700);
+            border: 1.5px solid var(--gray-200); box-shadow: var(--shadow-sm);
+        }
+
+        .btn-outline:hover {
+            background: var(--gray-50); border-color: var(--primary-200);
+            color: var(--primary-600); box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-500) 0%, var(--primary-600) 100%);
+            color: white; box-shadow: 0 4px 14px 0 rgba(79,70,229,0.39);
+        }
+
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px 0 rgba(79,70,229,0.5); }
+
+        .btn-large { padding: var(--space-4) var(--space-8); font-size: var(--text-base); border-radius: 12px; }
+
+        .btn-white {
+            background: white; color: var(--primary-600);
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.3);
+        }
+
+        .btn-white:hover { transform: translateY(-3px); box-shadow: 0 15px 40px -10px rgba(0,0,0,0.4); }
+
+        /* ── HERO ── */
+        .hero {
+            padding: var(--space-24) var(--space-8) var(--space-20);
+            max-width: 1280px; margin: 0 auto; text-align: center; position: relative;
+        }
+
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: var(--space-2);
+            padding: var(--space-2) var(--space-4);
+            background: linear-gradient(135deg, var(--primary-50) 0%, rgba(6,182,212,0.1) 100%);
+            border: 1px solid var(--primary-100); border-radius: 100px;
+            font-size: var(--text-sm); font-weight: 600; color: var(--primary-600);
+            margin-bottom: var(--space-6);
+            animation: badgeFloat 0.8s cubic-bezier(0.16,1,0.3,1) 0.3s both;
+        }
+
+        @keyframes badgeFloat { from { opacity:0; transform: translateY(-20px); } to { opacity:1; transform: translateY(0); } }
+
+        .hero h2 {
+            font-family: 'Almarai', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 4.5rem); font-weight: 800;
+            line-height: 1.1; letter-spacing: -2px; color: var(--gray-900);
+            margin-bottom: var(--space-6);
+            animation: heroTitleReveal 1s cubic-bezier(0.16,1,0.3,1) 0.5s both;
+        }
+
+        @keyframes heroTitleReveal {
+            from { opacity:0; transform: translateY(30px); filter: blur(10px); }
+            to { opacity:1; transform: translateY(0); filter: blur(0); }
+        }
+
+        .hero h2 .gradient-text {
+            background: linear-gradient(135deg, var(--primary-500) 0%, var(--secondary-500) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            display: inline-block;
+        }
+
+        .hero p {
+            font-size: var(--text-xl); color: var(--gray-600);
+            max-width: 700px; margin: 0 auto var(--space-10); line-height: 1.8;
+            animation: heroTextReveal 1s cubic-bezier(0.16,1,0.3,1) 0.7s both;
+        }
+
+        @keyframes heroTextReveal { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform: translateY(0); } }
+
+        .hero-actions {
+            display: flex; gap: var(--space-4); justify-content: center; flex-wrap: wrap;
+            animation: heroActionsReveal 1s cubic-bezier(0.16,1,0.3,1) 0.9s both;
+        }
+
+        @keyframes heroActionsReveal { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform: translateY(0); } }
+
+        /* ── STATS ── */
+        .stats-bar { max-width: 1280px; margin: 0 auto var(--space-20); padding: 0 var(--space-8); }
+
+        .stats-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-6);
+            background: linear-gradient(135deg, var(--gray-50) 0%, rgba(248,250,252,0.5) 100%);
+            padding: var(--space-10) var(--space-8); border-radius: 20px;
+            border: 1px solid var(--gray-200); box-shadow: var(--shadow-lg);
+        }
+
+        .stat-item { text-align: center; }
+
+        .stat-number {
+            font-family: 'Almarai', sans-serif; font-size: var(--text-4xl); font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-500) 0%, var(--secondary-500) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            letter-spacing: -1px; margin-bottom: var(--space-2);
+        }
+
+        .stat-label { font-size: var(--text-sm); color: var(--gray-600); font-weight: 500; }
+
+        /* ── SECTIONS ── */
+        .section { padding: var(--space-20) var(--space-8); max-width: 1280px; margin: 0 auto; }
+
+        .section-header { text-align: center; margin-bottom: var(--space-16); }
+
+        .section-badge {
+            display: inline-flex; align-items: center; gap: var(--space-2);
+            padding: var(--space-2) var(--space-4);
+            background: var(--primary-50); border: 1px solid var(--primary-100);
+            border-radius: 100px; font-size: var(--text-sm); font-weight: 600; color: var(--primary-600);
+            margin-bottom: var(--space-4);
+        }
+
+        .section-title {
+            font-family: 'Almarai', sans-serif;
+            font-size: clamp(2rem, 5vw, 3rem); font-weight: 800;
+            line-height: 1.2; letter-spacing: -1px; color: var(--gray-900); margin-bottom: var(--space-4);
+        }
+
+        .section-subtitle {
+            font-size: var(--text-lg); color: var(--gray-600);
+            max-width: 600px; margin: 0 auto; line-height: 1.7;
+        }
+
+        /* ── FEATURE CARDS ── */
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: var(--space-6); }
+
+        .feature-card {
+            background: rgba(255,255,255,0.7); backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px); padding: var(--space-8); border-radius: 20px;
+            border: 1px solid rgba(226,232,240,0.8); box-shadow: var(--shadow-lg);
+            transition: all var(--transition-slow); position: relative; overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(79,70,229,0.05), transparent);
+            transition: left var(--transition-slow);
+        }
+
+        .feature-card:hover::before { left: 100%; }
+        .feature-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-2xl); border-color: var(--primary-200); }
+
+        .feature-icon {
+            width: 64px; height: 64px; border-radius: 14px; display: flex;
+            align-items: center; justify-content: center; font-size: 28px;
+            margin-bottom: var(--space-5); transition: transform var(--transition-bounce); box-shadow: var(--shadow-md);
+        }
+
+        .feature-card:hover .feature-icon { transform: scale(1.1) rotate(-5deg); }
+
+        .feature-card:nth-child(1) .feature-icon { background: linear-gradient(135deg, rgba(79,70,229,0.1), rgba(79,70,229,0.05)); }
+        .feature-card:nth-child(2) .feature-icon { background: linear-gradient(135deg, rgba(239,68,68,0.1), rgba(239,68,68,0.05)); }
+        .feature-card:nth-child(3) .feature-icon { background: linear-gradient(135deg, rgba(6,182,212,0.1), rgba(6,182,212,0.05)); }
+
+        .feature-card h3 {
+            font-family: 'Almarai', sans-serif; font-size: var(--text-xl);
+            font-weight: 700; color: var(--gray-900); margin-bottom: var(--space-3);
+        }
+
+        .feature-card p { color: var(--gray-600); line-height: 1.7; }
+
+        /* ── STEPS ── */
+        .steps-container { position: relative; max-width: 900px; margin: 0 auto; }
+
+        .steps-container::before {
+            content: ''; position: absolute; top: 30px; right: 50%;
+            transform: translateX(50%); width: 2px; height: calc(100% - 60px);
+            background: linear-gradient(180deg, var(--primary-200) 0%, var(--secondary-200) 100%);
+        }
+
+        .step-card { display: flex; gap: var(--space-6); margin-bottom: var(--space-12); position: relative; }
+        .step-card:nth-child(odd) { flex-direction: row-reverse; text-align: left; }
+
+        .step-number {
+            width: 60px; height: 60px; border-radius: 50%; flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Almarai', sans-serif; font-size: var(--text-2xl); font-weight: 800;
+            color: white; box-shadow: var(--shadow-xl); z-index: 2; position: relative;
+        }
+
+        .step-card:nth-child(1) .step-number { background: linear-gradient(135deg, var(--primary-500), var(--primary-600)); }
+        .step-card:nth-child(2) .step-number { background: linear-gradient(135deg, var(--secondary-500), var(--secondary-600)); }
+        .step-card:nth-child(3) .step-number { background: linear-gradient(135deg, var(--success-500), var(--success-600)); }
+
+        .step-content {
+            flex: 1; background: white; padding: var(--space-8); border-radius: 16px;
+            border: 1px solid var(--gray-200); box-shadow: var(--shadow-lg); transition: all var(--transition-base);
+        }
+
+        .step-content:hover { transform: translateY(-4px); box-shadow: var(--shadow-xl); border-color: var(--primary-200); }
+
+        .step-content h3 {
+            font-family: 'Almarai', sans-serif; font-size: var(--text-2xl);
+            font-weight: 700; color: var(--gray-900); margin-bottom: var(--space-3);
+        }
+
+        .step-content p { color: var(--gray-600); line-height: 1.7; }
+
+        /* ── CATEGORIES ── */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: var(--space-4);
+        }
+
+        .category-card {
+            background: white; padding: var(--space-6) var(--space-4); border-radius: 16px;
+            border: 1px solid var(--gray-200); text-align: center; cursor: pointer;
+            transition: all var(--transition-base); position: relative; overflow: hidden;
+        }
+
+        .category-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: var(--cat-color, linear-gradient(90deg, var(--primary-500), var(--secondary-500)));
+            transform: scaleX(0); transition: transform var(--transition-base);
+        }
+
+        .category-card:hover::before { transform: scaleX(1); }
+        .category-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-xl); border-color: var(--primary-200); }
+
+        .category-icon {
+            width: 56px; height: 56px; margin: 0 auto var(--space-3); border-radius: 12px;
+            display: flex; align-items: center; justify-content: center; font-size: 26px;
+            transition: all var(--transition-bounce);
+            background: var(--cat-bg, rgba(79,70,229,0.08));
+        }
+
+        .category-card:hover .category-icon { transform: scale(1.15); }
+
+        .category-card h4 {
+            font-family: 'Almarai', sans-serif; font-size: var(--text-base);
+            font-weight: 700; color: var(--gray-900); margin-bottom: var(--space-1);
+        }
+
+        .category-count { color: var(--gray-500); font-size: var(--text-xs); }
+
+        /* ── CTA ── */
+        .cta-section {
+            margin: var(--space-24) auto var(--space-20);
+            max-width: 1280px; padding: 0 var(--space-8);
+        }
+
+        .cta-card {
+            background: linear-gradient(135deg, var(--primary-500) 0%, var(--primary-700) 100%);
+            padding: var(--space-16) var(--space-8); border-radius: 24px; text-align: center;
+            position: relative; overflow: hidden;
+            box-shadow: 0 20px 60px -12px rgba(79,70,229,0.5);
+        }
+
+        .cta-card::before {
+            content: ''; position: absolute; top: -50%; right: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: ctaRotate 20s linear infinite;
+        }
+
+        @keyframes ctaRotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        .cta-content { position: relative; z-index: 1; }
+
+        .cta-content h2 {
+            font-family: 'Almarai', sans-serif;
+            font-size: clamp(2rem, 5vw, 3rem); font-weight: 800;
+            color: white; margin-bottom: var(--space-4); letter-spacing: -1px;
+        }
+
+        .cta-content p { font-size: var(--text-xl); color: rgba(255,255,255,0.9); margin-bottom: var(--space-8); }
+
+        /* ── FOOTER ── */
+        footer {
+            background: linear-gradient(180deg, var(--gray-900) 0%, var(--gray-800) 100%);
+            color: var(--gray-400); padding: var(--space-16) var(--space-8) var(--space-8);
+        }
+
+        .footer-content {
+            max-width: 1280px; margin: 0 auto;
+            display: grid; grid-template-columns: 2fr repeat(3, 1fr);
+            gap: var(--space-12); margin-bottom: var(--space-12);
+        }
+
+        .footer-brand h3 {
+            font-family: 'Almarai', sans-serif; font-size: var(--text-2xl);
+            font-weight: 800; color: white; margin-bottom: var(--space-4);
+        }
+
+        .footer-brand p { line-height: 1.7; color: var(--gray-400); margin-bottom: var(--space-4); }
+
+        .footer-section h4 {
+            font-family: 'Almarai', sans-serif; font-size: var(--text-base);
+            font-weight: 700; color: white; margin-bottom: var(--space-4);
+        }
+
+        .footer-section ul { list-style: none; }
+
+        .footer-section a {
+            display: block; color: var(--gray-400); text-decoration: none;
+            padding: var(--space-2) 0; transition: color var(--transition-base); font-size: var(--text-sm);
+        }
+
+        .footer-section a:hover { color: white; }
+
+        .footer-bottom {
+            max-width: 1280px; margin: 0 auto;
+            padding-top: var(--space-8); border-top: 1px solid var(--gray-700);
+            text-align: center; font-size: var(--text-sm);
+        }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.16,1,0.3,1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* LTR override for EN/FR */
+        html[dir="ltr"] .logo:hover { transform: translateX(3px); }
+        html[dir="ltr"] nav a::after { left: 50%; }
+
+        @media (max-width: 1024px) {
+            .header-inner { flex-wrap: wrap; }
+            nav { order: 3; width: 100%; }
+            nav ul { justify-content: center; }
+        }
+
+        @media (max-width: 768px) {
+            .header-inner { padding: var(--space-4); flex-direction: column; gap: var(--space-4); }
+            nav ul { flex-direction: column; gap: var(--space-2); width: 100%; }
+            nav a { width: 100%; text-align: center; }
+            .hero { padding: var(--space-16) var(--space-4) var(--space-12); }
+            .hero-actions { flex-direction: column; }
+            .btn-large { width: 100%; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: var(--space-4); }
+            .features-grid { grid-template-columns: 1fr; }
+            .category-grid { grid-template-columns: repeat(2, 1fr); }
+            .steps-container::before { right: 24px; }
+            .step-card { flex-direction: column !important; text-align: right !important; }
+            .footer-content { grid-template-columns: 1fr; gap: var(--space-8); }
+            .header-right { flex-direction: column; width: 100%; }
+            .lang-dropdown { width: 100%; }
+            .lang-dropdown-btn { width: 100%; justify-content: space-between; }
+            .lang-dropdown-menu { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <a href="index.html" class="logo">
+            <div class="logo-mark">🤝</div>
+            <div class="logo-text">
+                <h1>Sa3dni DZ</h1>
+                <span data-i18n="logo_tagline">ساعدني الجزائر</span>
+            </div>
+        </a>
+
+        <nav>
+            <ul>
+                <li><a href="#home" data-i18n="nav_home">الرئيسية</a></li>
+                <li><a href="#features" data-i18n="nav_features">المزايا</a></li>
+                <li><a href="#how-it-works" data-i18n="nav_how">كيف يعمل</a></li>
+                <li><a href="#categories" data-i18n="nav_categories">الفئات</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-right">
+            <!-- Dropdown language switcher -->
+            <div class="lang-dropdown" id="langDropdown">
+                <button class="lang-dropdown-btn" id="langDropdownBtn" onclick="toggleLangDropdown()" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="lang-flag" id="activeLangFlag">🇩🇿</span>
+                    <span class="lang-label" id="activeLangLabel">عربي</span>
+                    <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                </button>
+                <div class="lang-dropdown-menu" id="langMenu" role="listbox">
+                    <button class="lang-option active" data-lang="ar" onclick="setLang('ar')" role="option">
+                        <span class="opt-flag">🇩🇿</span>
+                        <span class="opt-name">عربي</span>
+                        <svg class="opt-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    </button>
+                    <button class="lang-option" data-lang="fr" onclick="setLang('fr')" role="option">
+                        <span class="opt-flag">🇫🇷</span>
+                        <span class="opt-name">Français</span>
+                        <svg class="opt-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    </button>
+                    <button class="lang-option" data-lang="en" onclick="setLang('en')" role="option">
+                        <span class="opt-flag">🇬🇧</span>
+                        <span class="opt-name">English</span>
+                        <svg class="opt-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    </button>
+                </div>
+            </div>
+            <a href="login.html" class="btn btn-outline" data-i18n="btn_login">تسجيل الدخول</a>
+            <a href="signup.html" class="btn btn-primary" data-i18n="btn_start">ابدأ مجاناً</a>
+        </div>
+    </div>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="home">
+    <div class="hero-badge">
+        <span>🇩🇿</span>
+        <span data-i18n="hero_badge">منصة جزائرية 100%</span>
+    </div>
+    <h2>
+        <span data-i18n="hero_title_1">معاً نبني</span><br>
+        <span class="gradient-text" data-i18n="hero_title_2">مجتمعاً أقوى</span>
+    </h2>
+    <p data-i18n="hero_desc">منصة رقمية متطورة تربط الجيران والأصدقاء لتبادل الأدوات والخدمات. شارك ما لديك، احصل على ما تحتاجه، وساهم في بناء مستقبل تعاوني.</p>
+    <div class="hero-actions">
+        <a href="signup.html" class="btn btn-primary btn-large" data-i18n="btn_start">ابدأ مجاناً</a>
+        <a href="#how-it-works" class="btn btn-outline btn-large" data-i18n="btn_how">شاهد كيف يعمل</a>
+    </div>
+</section>
+
+<!-- Stats -->
+<div class="stats-bar">
+    <div class="stats-grid">
+        <div class="stat-item">
+            <div class="stat-number">1,200+</div>
+            <div class="stat-label" data-i18n="stat_users">مستخدم نشط</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">3,500+</div>
+            <div class="stat-label" data-i18n="stat_ads">إعلان مشاركة</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">850+</div>
+            <div class="stat-label" data-i18n="stat_exchanges">تبادل ناجح</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">98%</div>
+            <div class="stat-label" data-i18n="stat_satisfaction">رضا المستخدمين</div>
+        </div>
+    </div>
+</div>
+
+<!-- Features -->
+<section class="section reveal" id="features">
+    <div class="section-header">
+        <div class="section-badge" data-i18n="features_badge">✨ المزايا</div>
+        <h2 class="section-title" data-i18n="features_title">لماذا تختار Sa3dni DZ؟</h2>
+        <p class="section-subtitle" data-i18n="features_subtitle">نوفر لك جميع الأدوات والميزات اللازمة لتجربة تعاون سلسة وآمنة</p>
+    </div>
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">🔧</div>
+            <h3 data-i18n="feat1_title">مشاركة الأدوات</h3>
+            <p data-i18n="feat1_desc">شارك أدواتك مع جيرانك وقلل النفقات. احصل على ما تحتاجه دون الحاجة للشراء.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">💬</div>
+            <h3 data-i18n="feat2_title">تواصل آمن</h3>
+            <p data-i18n="feat2_desc">نظام رسائل مشفر لحماية خصوصيتك وضمان التواصل الآمن.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">⭐</div>
+            <h3 data-i18n="feat3_title">تقييمات موثوقة</h3>
+            <p data-i18n="feat3_desc">نظام تقييمات شفاف لبناء الثقة والمصداقية داخل المجتمع.</p>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="section reveal" id="how-it-works">
+    <div class="section-header">
+        <div class="section-badge" data-i18n="how_badge">🚀 العملية</div>
+        <h2 class="section-title" data-i18n="how_title">كيف تعمل المنصة؟</h2>
+        <p class="section-subtitle" data-i18n="how_subtitle">ثلاث خطوات بسيطة تفصلك عن بناء مجتمع أفضل</p>
+    </div>
+    <div class="steps-container">
+        <div class="step-card">
+            <div class="step-number">1</div>
+            <div class="step-content">
+                <h3 data-i18n="step1_title">أنشئ حسابك المجاني</h3>
+                <p data-i18n="step1_desc">سجل في دقائق معدودة باستخدام بريدك الإلكتروني. أكمل ملفك الشخصي وابدأ رحلتك في المساعدة المجتمعية.</p>
+            </div>
+        </div>
+        <div class="step-card">
+            <div class="step-number">2</div>
+            <div class="step-content">
+                <h3 data-i18n="step2_title">انشر إعلانك أو ابحث</h3>
+                <p data-i18n="step2_desc">اطلب المساعدة التي تحتاجها أو أعلن عن الأدوات والخدمات المتاحة لديك. استخدم البحث الذكي للعثور على ما تريد.</p>
+            </div>
+        </div>
+        <div class="step-card">
+            <div class="step-number">3</div>
+            <div class="step-content">
+                <h3 data-i18n="step3_title">تواصل وابدأ التعاون</h3>
+                <p data-i18n="step3_desc">تواصل مع الأعضاء بشكل آمن، نسق التفاصيل، وابدأ في بناء علاقات مجتمعية قوية ومستدامة.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Categories -->
+<section class="section reveal" id="categories">
+    <div class="section-header">
+        <div class="section-badge" data-i18n="cat_badge">📂 الفئات</div>
+        <h2 class="section-title" data-i18n="cat_title">استكشف الفئات المتنوعة</h2>
+        <p class="section-subtitle" data-i18n="cat_subtitle">مجموعة واسعة من الخدمات والأدوات لتلبية جميع احتياجاتك</p>
+    </div>
+    <div class="category-grid" id="categoryGrid">
+        <!-- Rendered by JS -->
+    </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+    <div class="cta-card">
+        <div class="cta-content">
+            <h2 data-i18n="cta_title">جاهز للانضمام لمجتمعنا؟</h2>
+            <p data-i18n="cta_subtitle">ابدأ رحلتك اليوم وكن جزءاً من التغيير الإيجابي</p>
+            <a href="signup.html" class="btn btn-white btn-large" data-i18n="cta_btn">سجل الآن مجاناً</a>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-content">
+        <div class="footer-brand">
+            <h3>Sa3dni DZ</h3>
+            <p data-i18n="footer_brand_desc">منصة جزائرية رائدة للتعاون المجتمعي وتبادل الأدوات والخدمات. نبني معاً مستقبلاً أفضل.</p>
+        </div>
+        <div class="footer-section">
+            <h4 data-i18n="footer_links">روابط سريعة</h4>
+            <ul>
+                <li><a href="#home" data-i18n="nav_home">الرئيسية</a></li>
+                <li><a href="#features" data-i18n="nav_features">المزايا</a></li>
+                <li><a href="#how-it-works" data-i18n="nav_how">كيف يعمل</a></li>
+                <li><a href="#categories" data-i18n="nav_categories">الفئات</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h4 data-i18n="footer_support">الدعم</h4>
+            <ul>
+                <li><a href="#" data-i18n="footer_help">مركز المساعدة</a></li>
+                <li><a href="#" data-i18n="footer_safety">إرشادات الأمان</a></li>
+                <li><a href="#" data-i18n="footer_faq">الأسئلة الشائعة</a></li>
+                <li><a href="#" data-i18n="footer_contact">اتصل بنا</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h4 data-i18n="footer_legal">قانوني</h4>
+            <ul>
+                <li><a href="#" data-i18n="footer_privacy">سياسة الخصوصية</a></li>
+                <li><a href="#" data-i18n="footer_terms">شروط الاستخدام</a></li>
+                <li><a href="#" data-i18n="footer_cookies">سياسة الكوكيز</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p data-i18n="footer_copy">© 2025 Sa3dni DZ - جميع الحقوق محفوظة</p>
+    </div>
+</footer>
+
+<script>
+/* ── CATEGORIES DATA ── */
+const categories = [
+    { key: 'construction', icon: '🏗️', color: '#F59E0B', bg: 'rgba(245,158,11,0.1)', count: { ar: '320 إعلان', fr: '320 annonces', en: '320 listings' } },
+    { key: 'farming',      icon: '🌾', color: '#10B981', bg: 'rgba(16,185,129,0.1)', count: { ar: '145 إعلان', fr: '145 annonces', en: '145 listings' } },
+    { key: 'animals',      icon: '🐄', color: '#8B5CF6', bg: 'rgba(139,92,246,0.1)', count: { ar: '89 إعلان',  fr: '89 annonces',  en: '89 listings'  } },
+    { key: 'sports',       icon: '⚽', color: '#EF4444', bg: 'rgba(239,68,68,0.1)',  count: { ar: '213 إعلان', fr: '213 annonces', en: '213 listings' } },
+    { key: 'cleaning',     icon: '🧹', color: '#06B6D4', bg: 'rgba(6,182,212,0.1)',  count: { ar: '178 إعلان', fr: '178 annonces', en: '178 listings' } },
+    { key: 'mechanical',   icon: '⚙️', color: '#64748B', bg: 'rgba(100,116,139,0.1)', count: { ar: '267 إعلان', fr: '267 annonces', en: '267 listings' } },
+    { key: 'electrical',   icon: '⚡', color: '#FBBF24', bg: 'rgba(251,191,36,0.1)', count: { ar: '193 إعلان', fr: '193 annonces', en: '193 listings' } },
+    { key: 'safety',       icon: '🦺', color: '#F97316', bg: 'rgba(249,115,22,0.1)', count: { ar: '104 إعلان', fr: '104 annonces', en: '104 listings' } },
+    { key: 'outdoor',      icon: '🌲', color: '#22C55E', bg: 'rgba(34,197,94,0.1)',  count: { ar: '156 إعلان', fr: '156 annonces', en: '156 listings' } },
+    { key: 'camping',      icon: '⛺', color: '#84CC16', bg: 'rgba(132,204,22,0.1)', count: { ar: '98 إعلان',  fr: '98 annonces',  en: '98 listings'  } },
+    { key: 'tools',        icon: '🔧', color: '#4F46E5', bg: 'rgba(79,70,229,0.1)',  count: { ar: '450 إعلان', fr: '450 annonces', en: '450 listings' } },
+    { key: 'eco',          icon: '♻️', color: '#059669', bg: 'rgba(5,150,105,0.1)',  count: { ar: '72 إعلان',  fr: '72 annonces',  en: '72 listings'  } },
+    { key: 'other',        icon: '📦', color: '#94A3B8', bg: 'rgba(148,163,184,0.1)', count: { ar: '220 إعلان', fr: '220 annonces', en: '220 listings' } },
+];
+
+const catNames = {
+    ar: {
+        construction: 'البناء', farming: 'الزراعة', animals: 'الحيوانات',
+        sports: 'الرياضة', cleaning: 'التنظيف', mechanical: 'الميكانيك',
+        electrical: 'الكهرباء', safety: 'السلامة', outdoor: 'الهواء الطلق',
+        camping: 'التخييم', tools: 'الأدوات', eco: 'البيئة', other: 'أخرى'
+    },
+    fr: {
+        construction: 'Construction', farming: 'Agriculture', animals: 'Animaux',
+        sports: 'Sports', cleaning: 'Nettoyage', mechanical: 'Mécanique',
+        electrical: 'Électricité', safety: 'Sécurité', outdoor: 'Plein air',
+        camping: 'Camping', tools: 'Outils', eco: 'Écologie', other: 'Autre'
+    },
+    en: {
+        construction: 'Construction', farming: 'Farming', animals: 'Animals',
+        sports: 'Sports', cleaning: 'Cleaning', mechanical: 'Mechanical',
+        electrical: 'Electrical', safety: 'Safety', outdoor: 'Outdoor',
+        camping: 'Camping', tools: 'Tools', eco: 'Eco', other: 'Other'
+    }
+};
+
+function renderCategories(lang) {
+    const grid = document.getElementById('categoryGrid');
+    grid.innerHTML = categories.map(cat => `
+        <div class="category-card" style="--cat-color: ${cat.color}; --cat-bg: ${cat.bg};">
+            <div class="category-icon" style="background:${cat.bg};">${cat.icon}</div>
+            <h4>${catNames[lang][cat.key]}</h4>
+            <p class="category-count">${cat.count[lang]}</p>
+        </div>
+    `).join('');
+}
+
+/* ── TRANSLATIONS ── */
+const translations = {
+    ar: {
+        logo_tagline: "ساعدني الجزائر",
+        nav_home: "الرئيسية", nav_features: "المزايا", nav_how: "كيف يعمل", nav_categories: "الفئات",
+        btn_login: "تسجيل الدخول", btn_start: "ابدأ مجاناً", btn_how: "شاهد كيف يعمل",
+        hero_badge: "منصة جزائرية 100%",
+        hero_title_1: "معاً نبني", hero_title_2: "مجتمعاً أقوى",
+        hero_desc: "منصة رقمية متطورة تربط الجيران والأصدقاء لتبادل الأدوات والخدمات. شارك ما لديك، احصل على ما تحتاجه، وساهم في بناء مستقبل تعاوني.",
+        stat_users: "مستخدم نشط", stat_ads: "إعلان مشاركة", stat_exchanges: "تبادل ناجح", stat_satisfaction: "رضا المستخدمين",
+        features_badge: "✨ المزايا", features_title: "لماذا تختار Sa3dni DZ؟",
+        features_subtitle: "نوفر لك جميع الأدوات والميزات اللازمة لتجربة تعاون سلسة وآمنة",
+        feat1_title: "مشاركة الأدوات", feat1_desc: "شارك أدواتك مع جيرانك وقلل النفقات. احصل على ما تحتاجه دون الحاجة للشراء.",
+        feat2_title: "تواصل آمن", feat2_desc: "نظام رسائل مشفر لحماية خصوصيتك وضمان التواصل الآمن.",
+        feat3_title: "تقييمات موثوقة", feat3_desc: "نظام تقييمات شفاف لبناء الثقة والمصداقية داخل المجتمع.",
+        how_badge: "🚀 العملية", how_title: "كيف تعمل المنصة؟",
+        how_subtitle: "ثلاث خطوات بسيطة تفصلك عن بناء مجتمع أفضل",
+        step1_title: "أنشئ حسابك المجاني", step1_desc: "سجل في دقائق معدودة باستخدام بريدك الإلكتروني. أكمل ملفك الشخصي وابدأ رحلتك في المساعدة المجتمعية.",
+        step2_title: "انشر إعلانك أو ابحث", step2_desc: "اطلب المساعدة التي تحتاجها أو أعلن عن الأدوات والخدمات المتاحة لديك. استخدم البحث الذكي للعثور على ما تريد.",
+        step3_title: "تواصل وابدأ التعاون", step3_desc: "تواصل مع الأعضاء بشكل آمن، نسق التفاصيل، وابدأ في بناء علاقات مجتمعية قوية ومستدامة.",
+        cat_badge: "📂 الفئات", cat_title: "استكشف الفئات المتنوعة",
+        cat_subtitle: "مجموعة واسعة من الخدمات والأدوات لتلبية جميع احتياجاتك",
+        cta_title: "جاهز للانضمام لمجتمعنا؟",
+        cta_subtitle: "ابدأ رحلتك اليوم وكن جزءاً من التغيير الإيجابي",
+        cta_btn: "سجل الآن مجاناً",
+        footer_brand_desc: "منصة جزائرية رائدة للتعاون المجتمعي وتبادل الأدوات والخدمات. نبني معاً مستقبلاً أفضل.",
+        footer_links: "روابط سريعة", footer_support: "الدعم",
+        footer_help: "مركز المساعدة", footer_safety: "إرشادات الأمان",
+        footer_faq: "الأسئلة الشائعة", footer_contact: "اتصل بنا",
+        footer_legal: "قانوني", footer_privacy: "سياسة الخصوصية",
+        footer_terms: "شروط الاستخدام", footer_cookies: "سياسة الكوكيز",
+        footer_copy: "© 2025 Sa3dni DZ - جميع الحقوق محفوظة"
+    },
+    fr: {
+        logo_tagline: "Aide-moi Algérie",
+        nav_home: "Accueil", nav_features: "Fonctionnalités", nav_how: "Comment ça marche", nav_categories: "Catégories",
+        btn_login: "Se connecter", btn_start: "Commencer gratuitement", btn_how: "Voir comment ça marche",
+        hero_badge: "Plateforme 100% algérienne",
+        hero_title_1: "Ensemble, construisons", hero_title_2: "une communauté plus forte",
+        hero_desc: "Une plateforme numérique avancée qui connecte voisins et amis pour partager outils et services. Partagez ce que vous avez, obtenez ce dont vous avez besoin.",
+        stat_users: "Utilisateurs actifs", stat_ads: "Annonces publiées", stat_exchanges: "Échanges réussis", stat_satisfaction: "Satisfaction utilisateurs",
+        features_badge: "✨ Fonctionnalités", features_title: "Pourquoi choisir Sa3dni DZ ?",
+        features_subtitle: "Nous vous offrons tous les outils nécessaires pour une expérience de collaboration fluide et sécurisée.",
+        feat1_title: "Partage d'outils", feat1_desc: "Partagez vos outils avec vos voisins et réduisez vos dépenses. Obtenez ce dont vous avez besoin sans acheter.",
+        feat2_title: "Communication sécurisée", feat2_desc: "Messagerie chiffrée pour protéger votre vie privée et garantir des échanges sûrs.",
+        feat3_title: "Avis fiables", feat3_desc: "Système d'évaluation transparent pour bâtir la confiance et la crédibilité au sein de la communauté.",
+        how_badge: "🚀 Le processus", how_title: "Comment fonctionne la plateforme ?",
+        how_subtitle: "Trois étapes simples pour contribuer à une meilleure communauté.",
+        step1_title: "Créez votre compte gratuit", step1_desc: "Inscrivez-vous en quelques minutes avec votre e-mail. Complétez votre profil et commencez votre aventure communautaire.",
+        step2_title: "Publiez ou recherchez", step2_desc: "Demandez de l'aide ou proposez vos outils et services. Utilisez la recherche intelligente pour trouver ce que vous voulez.",
+        step3_title: "Connectez-vous et collaborez", step3_desc: "Échangez en toute sécurité, coordonnez les détails et commencez à bâtir des liens communautaires durables.",
+        cat_badge: "📂 Catégories", cat_title: "Explorez les catégories variées",
+        cat_subtitle: "Une large gamme de services et d'outils pour répondre à tous vos besoins.",
+        cta_title: "Prêt à rejoindre notre communauté ?",
+        cta_subtitle: "Commencez votre aventure aujourd'hui et faites partie du changement positif.",
+        cta_btn: "S'inscrire gratuitement",
+        footer_brand_desc: "Plateforme algérienne pionnière de collaboration communautaire et d'échange d'outils et services. Construisons ensemble un meilleur avenir.",
+        footer_links: "Liens rapides", footer_support: "Support",
+        footer_help: "Centre d'aide", footer_safety: "Consignes de sécurité",
+        footer_faq: "FAQ", footer_contact: "Contactez-nous",
+        footer_legal: "Légal", footer_privacy: "Politique de confidentialité",
+        footer_terms: "Conditions d'utilisation", footer_cookies: "Politique de cookies",
+        footer_copy: "© 2025 Sa3dni DZ - Tous droits réservés"
+    },
+    en: {
+        logo_tagline: "Help Me Algeria",
+        nav_home: "Home", nav_features: "Features", nav_how: "How it works", nav_categories: "Categories",
+        btn_login: "Log in", btn_start: "Start for free", btn_how: "See how it works",
+        hero_badge: "100% Algerian platform",
+        hero_title_1: "Together we build", hero_title_2: "a stronger community",
+        hero_desc: "An advanced digital platform connecting neighbors and friends to share tools and services. Share what you have, get what you need, and help build a collaborative future.",
+        stat_users: "Active users", stat_ads: "Listings posted", stat_exchanges: "Successful exchanges", stat_satisfaction: "User satisfaction",
+        features_badge: "✨ Features", features_title: "Why choose Sa3dni DZ?",
+        features_subtitle: "We provide all the tools and features you need for a smooth and secure collaboration experience.",
+        feat1_title: "Tool sharing", feat1_desc: "Share your tools with neighbors and cut costs. Get what you need without buying.",
+        feat2_title: "Secure messaging", feat2_desc: "Encrypted messaging system to protect your privacy and ensure safe communication.",
+        feat3_title: "Trusted reviews", feat3_desc: "Transparent rating system to build trust and credibility within the community.",
+        how_badge: "🚀 The process", how_title: "How does the platform work?",
+        how_subtitle: "Three simple steps separate you from building a better community.",
+        step1_title: "Create your free account", step1_desc: "Register in minutes using your email. Complete your profile and start your community journey.",
+        step2_title: "Post or search", step2_desc: "Request the help you need or advertise your available tools and services. Use smart search to find what you want.",
+        step3_title: "Connect and collaborate", step3_desc: "Communicate safely with members, coordinate the details, and start building strong, sustainable community relationships.",
+        cat_badge: "📂 Categories", cat_title: "Explore diverse categories",
+        cat_subtitle: "A wide range of services and tools to meet all your needs.",
+        cta_title: "Ready to join our community?",
+        cta_subtitle: "Start your journey today and be part of positive change.",
+        cta_btn: "Sign up for free",
+        footer_brand_desc: "Algeria's leading platform for community collaboration and exchange of tools and services. Together we build a better future.",
+        footer_links: "Quick links", footer_support: "Support",
+        footer_help: "Help center", footer_safety: "Safety guidelines",
+        footer_faq: "FAQ", footer_contact: "Contact us",
+        footer_legal: "Legal", footer_privacy: "Privacy policy",
+        footer_terms: "Terms of service", footer_cookies: "Cookie policy",
+        footer_copy: "© 2025 Sa3dni DZ - All rights reserved"
+    }
+};
+
+const langMeta = {
+    ar: { flag: '🇩🇿', label: 'عربي' },
+    fr: { flag: '🇫🇷', label: 'Français' },
+    en: { flag: '🇬🇧', label: 'English' }
+};
+
+/* ── DROPDOWN TOGGLE ── */
+function toggleLangDropdown() {
+    const dd = document.getElementById('langDropdown');
+    const btn = document.getElementById('langDropdownBtn');
+    const isOpen = dd.classList.toggle('open');
+    btn.setAttribute('aria-expanded', isOpen);
+}
+
+// Close on outside click
+document.addEventListener('click', function(e) {
+    const dd = document.getElementById('langDropdown');
+    if (!dd.contains(e.target)) {
+        dd.classList.remove('open');
+        document.getElementById('langDropdownBtn').setAttribute('aria-expanded', 'false');
+    }
+});
+
+/* ── SET LANGUAGE ── */
+function setLang(lang) {
+    const html = document.documentElement;
+    const t = translations[lang];
+
+    html.setAttribute('lang', lang);
+    html.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key] !== undefined) el.textContent = t[key];
+    });
+
+    // Update dropdown button display
+    const meta = langMeta[lang];
+    document.getElementById('activeLangFlag').textContent = meta.flag;
+    document.getElementById('activeLangLabel').textContent = meta.label;
+
+    // Update active state on options
+    document.querySelectorAll('.lang-option').forEach(opt => {
+        opt.classList.toggle('active', opt.getAttribute('data-lang') === lang);
+    });
+
+    // Re-render categories in new language
+    renderCategories(lang);
+
+    // Close dropdown
+    document.getElementById('langDropdown').classList.remove('open');
+    document.getElementById('langDropdownBtn').setAttribute('aria-expanded', 'false');
+
+    localStorage.setItem('sa3dni_lang', lang);
+}
+
+/* ── SCROLL REVEAL ── */
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -100px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+/* ── SMOOTH SCROLL ── */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', function(e) {
+        e.preventDefault();
+        const t = document.querySelector(this.getAttribute('href'));
+        if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+});
+
+/* ── LOGO DOUBLE-CLICK ── */
+const logo = document.querySelector('.logo');
+let clickTimer = null;
+logo.addEventListener('click', function() {
+    if (clickTimer) {
+        clearTimeout(clickTimer); clickTimer = null;
+        window.location.href = "index.html";
+    } else {
+        clickTimer = setTimeout(function() {
+            clickTimer = null;
+            window.location.href = "Dashboard.html";
+        }, 250);
+    }
+});
+
+/* ── INIT ── */
+const saved = localStorage.getItem('sa3dni_lang') || 'ar';
+setLang(saved);
+</script>
+</body>
+</html>

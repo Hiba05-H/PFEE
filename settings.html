@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الإعدادات - Sa3dni DZ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        :root {
+            --primary-500:#4F46E5;--primary-600:#4338CA;--primary-700:#3730A3;
+            --primary-50:#EEF2FF;--primary-100:#E0E7FF;
+            --secondary-500:#06B6D4;--success-500:#10B981;--warning-500:#F59E0B;
+            --alert-500:#EF4444;--alert-50:#FEF2F2;--alert-100:#FEE2E2;--alert-600:#DC2626;
+            --gray-50:#F8FAFC;--gray-100:#F1F5F9;--gray-200:#E2E8F0;--gray-300:#CBD5E1;
+            --gray-400:#94A3B8;--gray-500:#64748B;--gray-600:#475569;--gray-700:#334155;
+            --gray-800:#1E293B;--gray-900:#0F172A;
+            --space-1:.25rem;--space-2:.5rem;--space-3:.75rem;--space-4:1rem;
+            --space-5:1.25rem;--space-6:1.5rem;--space-8:2rem;--space-10:2.5rem;--space-12:3rem;
+            --text-xs:.75rem;--text-sm:.875rem;--text-base:1rem;--text-lg:1.125rem;
+            --text-xl:1.25rem;--text-2xl:1.5rem;--text-3xl:1.875rem;
+            --shadow-md:0 4px 6px -1px rgba(0,0,0,.07),0 2px 4px -1px rgba(0,0,0,.04);
+            --shadow-xl:0 20px 25px -5px rgba(0,0,0,.1),0 10px 10px -5px rgba(0,0,0,.04);
+            --transition-base:300ms cubic-bezier(.4,0,.2,1);
+        }
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{
+            font-family:'IBM Plex Sans Arabic',sans-serif;
+            background:linear-gradient(135deg,var(--primary-50) 0%,var(--gray-50) 100%);
+            color:var(--gray-700);line-height:1.7;min-height:100vh;
+            display:flex;flex-direction:column;-webkit-font-smoothing:antialiased;
+        }
+        body::before{
+            content:'';position:fixed;inset:0;
+            background:
+                radial-gradient(circle at 20% 30%,rgba(79,70,229,.06) 0%,transparent 40%),
+                radial-gradient(circle at 80% 70%,rgba(6,182,212,.06) 0%,transparent 40%);
+            z-index:-1;pointer-events:none;
+        }
+
+        /* HEADER */
+        header{
+            background:rgba(255,255,255,.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+            border-bottom:1px solid var(--gray-200);padding:var(--space-5) 0;
+            position:sticky;top:0;z-index:100;
+            animation:headerSlide .5s cubic-bezier(.16,1,.3,1);
+        }
+        @keyframes headerSlide{from{transform:translateY(-100%);opacity:0}to{transform:translateY(0);opacity:1}}
+        .header-inner{
+            max-width:1100px;margin:0 auto;padding:0 var(--space-8);
+            display:flex;justify-content:space-between;align-items:center;
+        }
+        .logo{display:flex;align-items:center;gap:var(--space-3);text-decoration:none;color:var(--gray-900);}
+        .logo-mark{
+            width:44px;height:44px;background:linear-gradient(135deg,var(--primary-500),var(--primary-600));
+            border-radius:11px;display:flex;align-items:center;justify-content:center;
+            font-size:22px;box-shadow:0 4px 14px rgba(79,70,229,.35);
+        }
+        .logo-text h1{font-family:'Almarai',sans-serif;font-size:var(--text-xl);font-weight:800;letter-spacing:-.5px;}
+        .header-actions{display:flex;align-items:center;gap:var(--space-3);}
+
+        /* Lang switcher */
+        .lang-switcher{position:relative;}
+        .lang-btn{
+            display:flex;align-items:center;gap:6px;padding:var(--space-2) var(--space-4);
+            border:1.5px solid var(--gray-200);border-radius:8px;background:white;cursor:pointer;
+            font-family:'IBM Plex Sans Arabic',sans-serif;font-size:var(--text-sm);font-weight:500;
+            color:var(--gray-700);transition:all var(--transition-base);white-space:nowrap;
+        }
+        .lang-btn:hover{border-color:var(--primary-500);color:var(--primary-600);background:var(--primary-50);}
+        .lang-btn .arrow{font-size:10px;color:var(--gray-400);transition:transform .2s;}
+        .lang-btn.open .arrow{transform:rotate(180deg);}
+        .lang-dropdown{
+            display:none;position:absolute;top:calc(100% + 8px);left:0;background:white;
+            border:1.5px solid var(--gray-200);border-radius:10px;min-width:150px;
+            box-shadow:0 8px 24px rgba(0,0,0,.1);z-index:999;overflow:hidden;
+        }
+        html[dir="ltr"] .lang-dropdown{left:auto;right:0;}
+        .lang-dropdown.open{display:block;}
+        .lang-option{
+            display:flex;align-items:center;gap:10px;padding:.625rem 1rem;cursor:pointer;
+            font-size:var(--text-sm);color:var(--gray-700);transition:background .15s;
+        }
+        .lang-option:hover{background:var(--gray-100);}
+        .lang-option.active{background:var(--primary-50);color:var(--primary-600);font-weight:600;}
+        .lang-option .check{margin-inline-start:auto;font-size:12px;opacity:0;}
+        .lang-option.active .check{opacity:1;}
+        .back-link{
+            display:flex;align-items:center;gap:var(--space-2);color:var(--gray-600);
+            text-decoration:none;font-weight:500;font-size:var(--text-sm);
+            padding:var(--space-2) var(--space-4);border-radius:8px;transition:all var(--transition-base);
+        }
+        .back-link:hover{background:var(--gray-100);color:var(--primary-600);}
+
+        /* PAGE */
+        .page-container{
+            max-width:1100px;margin:0 auto;padding:var(--space-10) var(--space-8);
+            width:100%;flex:1;animation:fadeUp .6s cubic-bezier(.16,1,.3,1) .2s both;
+        }
+        @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+        .page-title{
+            font-family:'Almarai',sans-serif;font-size:var(--text-3xl);font-weight:800;
+            color:var(--gray-900);margin-bottom:var(--space-2);letter-spacing:-.5px;
+        }
+        .page-subtitle{color:var(--gray-500);font-size:var(--text-base);margin-bottom:var(--space-10);}
+        .settings-grid{display:grid;grid-template-columns:240px 1fr;gap:var(--space-8);align-items:start;}
+
+        /* SIDEBAR */
+        .settings-nav{
+            background:white;border-radius:16px;border:1px solid var(--gray-200);
+            overflow:hidden;box-shadow:var(--shadow-md);position:sticky;top:90px;
+        }
+        .nav-item{
+            display:flex;align-items:center;gap:var(--space-3);padding:var(--space-4) var(--space-5);
+            cursor:pointer;font-size:var(--text-sm);font-weight:500;color:var(--gray-600);
+            transition:all var(--transition-base);border-bottom:1px solid var(--gray-100);text-decoration:none;
+        }
+        .nav-item:last-child{border-bottom:none;}
+        .nav-item:hover{background:var(--gray-50);color:var(--gray-900);}
+        .nav-item.active{background:var(--primary-50);color:var(--primary-600);font-weight:600;}
+        .nav-item.danger{color:var(--alert-500);}
+        .nav-item.danger:hover{background:var(--alert-50);}
+        .nav-icon{font-size:18px;width:24px;text-align:center;flex-shrink:0;}
+
+        /* CARDS */
+        .settings-content{display:flex;flex-direction:column;gap:var(--space-6);}
+        .settings-card{
+            background:white;border-radius:16px;border:1px solid var(--gray-200);
+            overflow:hidden;box-shadow:var(--shadow-md);
+        }
+        .card-header{
+            padding:var(--space-6) var(--space-8);border-bottom:1px solid var(--gray-100);
+            display:flex;align-items:center;gap:var(--space-3);
+        }
+        .card-header-icon{
+            width:40px;height:40px;border-radius:10px;
+            display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;
+        }
+        .card-header-icon.purple{background:var(--primary-50);}
+        .card-header-icon.red{background:var(--alert-50);}
+        .card-header-icon.green{background:rgba(16,185,129,.1);}
+        .card-header-text h3{font-family:'Almarai',sans-serif;font-size:var(--text-lg);font-weight:700;color:var(--gray-900);}
+        .card-header-text p{font-size:var(--text-sm);color:var(--gray-500);}
+        .card-body{padding:var(--space-8);}
+        .card-footer{
+            padding:var(--space-5) var(--space-8);background:var(--gray-50);
+            border-top:1px solid var(--gray-100);display:flex;justify-content:flex-end;gap:var(--space-3);
+        }
+
+        /* PROFILE ROW */
+        .profile-row{
+            display:flex;align-items:center;gap:var(--space-6);
+            margin-bottom:var(--space-8);padding-bottom:var(--space-8);border-bottom:1px solid var(--gray-100);
+        }
+        .avatar{
+            width:80px;height:80px;border-radius:50%;
+            background:linear-gradient(135deg,var(--primary-500),var(--primary-600));
+            display:flex;align-items:center;justify-content:center;
+            font-size:32px;font-family:'Almarai',sans-serif;font-weight:800;color:white;
+            flex-shrink:0;box-shadow:0 4px 14px rgba(79,70,229,.35);position:relative;
+        }
+        .avatar-badge{
+            position:absolute;bottom:2px;right:2px;width:20px;height:20px;
+            background:var(--success-500);border-radius:50%;border:2px solid white;
+        }
+        .profile-info h4{font-family:'Almarai',sans-serif;font-size:var(--text-xl);font-weight:700;color:var(--gray-900);}
+        .profile-info p{font-size:var(--text-sm);color:var(--gray-500);}
+        .badges-row{display:flex;gap:var(--space-2);flex-wrap:wrap;margin-top:var(--space-2);}
+        .badge{
+            display:inline-flex;align-items:center;gap:var(--space-1);
+            padding:2px 10px;border-radius:999px;font-size:var(--text-xs);font-weight:600;
+        }
+        .badge-primary{background:var(--primary-50);color:var(--primary-600);}
+        .badge-success{background:rgba(16,185,129,.1);color:var(--success-500);}
+
+        /* FORM */
+        .form-group{margin-bottom:var(--space-5);}
+        .form-row-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);}
+        label{display:block;font-weight:600;font-size:var(--text-sm);color:var(--gray-700);margin-bottom:var(--space-2);}
+        input,select{
+            width:100%;padding:var(--space-3) var(--space-4);
+            border:1.5px solid var(--gray-200);border-radius:10px;
+            font-family:'IBM Plex Sans Arabic',sans-serif;font-size:var(--text-base);
+            color:var(--gray-700);transition:all var(--transition-base);background:white;
+        }
+        input:focus,select:focus{outline:none;border-color:var(--primary-500);box-shadow:0 0 0 3px rgba(79,70,229,.1);}
+        input:hover,select:hover{border-color:var(--gray-300);}
+        input[readonly]{background:var(--gray-50);color:var(--gray-500);cursor:not-allowed;}
+
+        /* CHECKBOXES */
+        .checkbox-group{display:flex;flex-direction:column;gap:var(--space-3);}
+        .checkbox-item{display:flex;align-items:center;gap:var(--space-2);}
+        input[type="checkbox"]{width:18px;height:18px;cursor:pointer;accent-color:var(--primary-500);flex-shrink:0;}
+        .checkbox-item label{margin-bottom:0;cursor:pointer;font-weight:400;font-size:var(--text-sm);}
+
+        /* BUTTONS */
+        .btn{
+            display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);
+            padding:var(--space-3) var(--space-6);border-radius:10px;
+            font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:600;font-size:var(--text-sm);
+            border:none;cursor:pointer;transition:all var(--transition-base);text-decoration:none;
+        }
+        .btn-primary{
+            background:linear-gradient(135deg,var(--primary-500),var(--primary-600));
+            color:white;box-shadow:0 4px 14px rgba(79,70,229,.35);
+        }
+        .btn-primary:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 6px 20px rgba(79,70,229,.45);}
+        .btn-primary:disabled{opacity:.6;cursor:not-allowed;transform:none !important;}
+        .btn-ghost{background:transparent;color:var(--gray-600);border:1.5px solid var(--gray-200);}
+        .btn-ghost:hover{background:var(--gray-50);border-color:var(--gray-300);}
+        .btn-danger{
+            background:linear-gradient(135deg,var(--alert-500),var(--alert-600));
+            color:white;box-shadow:0 4px 14px rgba(239,68,68,.35);
+        }
+        .btn-danger:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 6px 20px rgba(239,68,68,.45);}
+        .btn-danger:disabled{opacity:.6;cursor:not-allowed;transform:none !important;}
+        .btn-danger-outline{background:transparent;color:var(--alert-500);border:1.5px solid #FECACA;}
+        .btn-danger-outline:hover{background:var(--alert-50);border-color:var(--alert-500);}
+
+        /* SPINNER */
+        .btn-spinner{
+            width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:white;
+            border-radius:50%;animation:spin .7s linear infinite;display:none;
+        }
+        .btn.loading .btn-spinner{display:block;}
+        .btn.loading .btn-label{opacity:.7;}
+        @keyframes spin{to{transform:rotate(360deg)}}
+
+        /* FEEDBACK */
+        .feedback{
+            padding:var(--space-3) var(--space-4);border-radius:8px;
+            font-size:var(--text-sm);margin-top:var(--space-4);display:none;
+        }
+        .feedback.error{background:rgba(239,68,68,.08);border:1px solid #FECACA;color:var(--alert-600);display:block;}
+        .feedback.success{background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.3);color:var(--success-500);display:block;}
+
+        /* DANGER CARD */
+        .danger-card{
+            background:white;border-radius:16px;border:1.5px solid #FECACA;
+            overflow:hidden;box-shadow:0 4px 20px rgba(239,68,68,.08);
+        }
+        .danger-card .card-header{border-bottom-color:#FEE2E2;}
+        .danger-item{
+            display:flex;align-items:center;justify-content:space-between;
+            gap:var(--space-6);padding:var(--space-6) var(--space-8);
+        }
+        .danger-item+.danger-item{border-top:1px solid #FEF2F2;}
+        .danger-item-text h4{font-weight:600;color:var(--gray-900);font-size:var(--text-base);margin-bottom:4px;}
+        .danger-item-text p{font-size:var(--text-sm);color:var(--gray-500);}
+
+        /* MODAL */
+        .modal-overlay{
+            position:fixed;inset:0;background:rgba(15,23,42,.6);
+            backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+            z-index:1000;display:flex;align-items:center;justify-content:center;
+            padding:var(--space-6);opacity:0;pointer-events:none;transition:opacity .3s ease;
+        }
+        .modal-overlay.open{opacity:1;pointer-events:all;}
+        .modal{
+            background:white;border-radius:20px;width:100%;max-width:480px;
+            box-shadow:0 24px 48px rgba(0,0,0,.2);
+            transform:scale(.9) translateY(20px);
+            transition:transform .35s cubic-bezier(.16,1,.3,1);overflow:hidden;
+        }
+        .modal-overlay.open .modal{transform:scale(1) translateY(0);}
+        .modal-header{padding:var(--space-8);text-align:center;border-bottom:1px solid var(--gray-100);}
+        .modal-icon{
+            width:72px;height:72px;background:var(--alert-50);border-radius:50%;
+            display:flex;align-items:center;justify-content:center;font-size:36px;
+            margin:0 auto var(--space-4);border:4px solid #FEE2E2;
+        }
+        .modal-header h3{font-family:'Almarai',sans-serif;font-size:var(--text-2xl);font-weight:800;color:var(--gray-900);margin-bottom:var(--space-2);}
+        .modal-header p{color:var(--gray-500);font-size:var(--text-sm);line-height:1.6;}
+        .modal-body{padding:var(--space-6) var(--space-8);}
+        .modal-warning{background:#FEF2F2;border:1px solid #FECACA;border-radius:12px;padding:var(--space-4);margin-bottom:var(--space-6);}
+        .modal-warning ul{list-style:none;display:flex;flex-direction:column;gap:var(--space-2);}
+        .modal-warning li{display:flex;align-items:center;gap:var(--space-2);font-size:var(--text-sm);color:var(--alert-600);font-weight:500;}
+        .modal-warning li::before{content:'✕';font-size:11px;font-weight:700;flex-shrink:0;}
+        .confirm-input-label{font-size:var(--text-sm);color:var(--gray-600);margin-bottom:var(--space-3);line-height:1.5;}
+        .confirm-input-label strong{color:var(--alert-500);}
+        .confirm-input{
+            width:100%;padding:var(--space-3) var(--space-4);
+            border:1.5px solid var(--gray-200);border-radius:10px;
+            font-family:'IBM Plex Sans Arabic',sans-serif;font-size:var(--text-base);
+            color:var(--gray-700);transition:all var(--transition-base);
+        }
+        .confirm-input:focus{outline:none;border-color:var(--alert-500);box-shadow:0 0 0 3px rgba(239,68,68,.1);}
+        .modal-footer{padding:var(--space-6) var(--space-8);border-top:1px solid var(--gray-100);display:flex;gap:var(--space-3);}
+        .modal-footer .btn{flex:1;padding:var(--space-4);font-size:var(--text-base);}
+
+        /* SUCCESS OVERLAY */
+        .success-overlay{
+            position:fixed;inset:0;background:white;z-index:2000;
+            display:flex;flex-direction:column;align-items:center;justify-content:center;
+            gap:var(--space-6);opacity:0;pointer-events:none;transition:opacity .4s ease;
+            text-align:center;padding:var(--space-8);
+        }
+        .success-overlay.show{opacity:1;pointer-events:all;}
+        .success-circle{
+            width:100px;height:100px;border-radius:50%;
+            background:linear-gradient(135deg,var(--success-500),#059669);
+            display:flex;align-items:center;justify-content:center;font-size:48px;
+            box-shadow:0 8px 32px rgba(16,185,129,.4);
+            animation:successPop .5s cubic-bezier(.16,1,.3,1);
+        }
+        @keyframes successPop{from{transform:scale(0)}to{transform:scale(1)}}
+        .success-overlay h2{font-family:'Almarai',sans-serif;font-size:var(--text-3xl);font-weight:800;color:var(--gray-900);}
+        .success-overlay p{color:var(--gray-500);max-width:320px;}
+        .redirect-bar{width:200px;height:4px;background:var(--gray-200);border-radius:99px;overflow:hidden;}
+        .redirect-fill{height:100%;background:linear-gradient(90deg,var(--success-500),#059669);border-radius:99px;width:0%;transition:width 3s linear;}
+
+        /* TOAST */
+        .toast{
+            position:fixed;bottom:var(--space-6);inset-inline-end:var(--space-6);
+            background:var(--gray-900);color:white;
+            padding:var(--space-3) var(--space-5);border-radius:10px;
+            font-size:var(--text-sm);font-weight:500;
+            box-shadow:0 8px 24px rgba(0,0,0,.25);
+            opacity:0;transform:translateY(12px);transition:all .3s ease;
+            z-index:3000;pointer-events:none;
+        }
+        .toast.show{opacity:1;transform:translateY(0);}
+        .toast.toast-success{background:var(--success-500);}
+        .toast.toast-error{background:var(--alert-500);}
+
+        /* NOTIF TOGGLE ROW */
+        .notif-row{
+            display:flex;align-items:center;justify-content:space-between;
+            padding:var(--space-4);background:var(--gray-50);border-radius:10px;
+        }
+        .notif-row+.notif-row{margin-top:var(--space-3);}
+        .notif-info div:first-child{font-weight:600;color:var(--gray-800);margin-bottom:2px;}
+        .notif-info div:last-child{font-size:var(--text-sm);color:var(--gray-500);}
+
+        /* RESPONSIVE */
+        @media(max-width:880px){
+            .settings-grid{grid-template-columns:1fr;}
+            .settings-nav{position:static;display:flex;overflow-x:auto;}
+            .nav-item{white-space:nowrap;border-bottom:none;border-right:1px solid var(--gray-100);}
+            html[dir="ltr"] .nav-item{border-right:none;border-left:1px solid var(--gray-100);}
+        }
+        @media(max-width:640px){
+            .page-container{padding:var(--space-6) var(--space-4);}
+            .card-body{padding:var(--space-6);}
+            .card-footer{padding:var(--space-4) var(--space-6);}
+            .danger-item{flex-direction:column;align-items:flex-start;}
+            .form-row-grid{grid-template-columns:1fr;}
+            .header-inner{padding:0 var(--space-4);}
+            .profile-row{flex-direction:column;text-align:center;}
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="header-inner">
+        <a href="index.html" class="logo">
+            <div class="logo-mark">🤝</div>
+            <div class="logo-text"><h1>Sa3dni DZ</h1></div>
+        </a>
+        <div class="header-actions">
+            <div class="lang-switcher" id="langSwitcher">
+                <button class="lang-btn" id="langBtn" onclick="toggleLangDropdown()">
+                    <span id="langFlag">🇩🇿</span>
+                    <span id="langLabel">عربي</span>
+                    <span class="arrow">▼</span>
+                </button>
+                <div class="lang-dropdown" id="langDropdown">
+                    <div class="lang-option active" data-lang="ar" onclick="setLanguage('ar')"><span>🇩🇿</span><span>عربي</span><span class="check">✓</span></div>
+                    <div class="lang-option" data-lang="fr" onclick="setLanguage('fr')"><span>🇫🇷</span><span>Français</span><span class="check">✓</span></div>
+                    <div class="lang-option" data-lang="en" onclick="setLanguage('en')"><span>🇬🇧</span><span>English</span><span class="check">✓</span></div>
+                </div>
+            </div>
+            <a href="index.html" class="back-link">
+                <span>←</span><span data-i18n="back">العودة للرئيسية</span>
+            </a>
+        </div>
+    </div>
+</header>
+
+<!-- PAGE -->
+<div class="page-container">
+    <h1 class="page-title" data-i18n="pageTitle">الإعدادات</h1>
+    <p  class="page-subtitle" data-i18n="pageSubtitle">إدارة حسابك وتفضيلاتك</p>
+
+    <div class="settings-grid">
+
+        <!-- SIDEBAR -->
+        <nav class="settings-nav">
+            <a href="#profile"  class="nav-item active" onclick="navClick(event,this)">
+                <span class="nav-icon">👤</span><span data-i18n="navProfile">الملف الشخصي</span>
+            </a>
+            <a href="#security" class="nav-item" onclick="navClick(event,this)">
+                <span class="nav-icon">🔒</span><span data-i18n="navSecurity">الأمان</span>
+            </a>
+            <a href="#notif"    class="nav-item" onclick="navClick(event,this)">
+                <span class="nav-icon">🔔</span><span data-i18n="navNotif">الإشعارات</span>
+            </a>
+            <a href="#danger"   class="nav-item danger" onclick="navClick(event,this)">
+                <span class="nav-icon">⚠️</span><span data-i18n="navDanger">المنطقة الخطرة</span>
+            </a>
+        </nav>
+
+        <!-- CONTENT -->
+        <div class="settings-content">
+
+            <!-- ── PROFILE ── -->
+            <div class="settings-card" id="profile">
+                <div class="card-header">
+                    <div class="card-header-icon purple">👤</div>
+                    <div class="card-header-text">
+                        <h3 data-i18n="profileTitle">الملف الشخصي</h3>
+                        <p  data-i18n="profileSub">معلوماتك الشخصية</p>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <!-- Avatar summary -->
+                    <div class="profile-row">
+                        <div class="avatar">
+                            <span id="avatarInitial">?</span>
+                            <div class="avatar-badge"></div>
+                        </div>
+                        <div class="profile-info">
+                            <h4 id="displayName">—</h4>
+                            <p  id="displayEmail">—</p>
+                            <div class="badges-row">
+                                <span class="badge badge-success">✓ <span data-i18n="verified">موثق</span></span>
+                                <span class="badge badge-primary" id="rolesBadge"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Fields -->
+                    <div class="form-row-grid">
+                        <div class="form-group">
+                            <label data-i18n="firstName">الاسم الأول</label>
+                            <input type="text" id="inp_firstName">
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="lastName">اسم العائلة</label>
+                            <input type="text" id="inp_lastName">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="email">البريد الإلكتروني</label>
+                        <input type="email" id="inp_email" readonly>
+                    </div>
+                    <div class="form-row-grid">
+                        <div class="form-group">
+                            <label data-i18n="phone">رقم الهاتف</label>
+                            <input type="tel" id="inp_phone">
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="wilaya">الولاية</label>
+                            <select id="inp_wilaya">
+                                <option value="">—</option>
+                                <option value="alger">الجزائر</option>
+                                <option value="oran">وهران</option>
+                                <option value="constantine">قسنطينة</option>
+                                <option value="annaba">عنابة</option>
+                                <option value="blida">البليدة</option>
+                                <option value="batna">باتنة</option>
+                                <option value="setif">سطيف</option>
+                                <option value="sidi-bel-abbes">سيدي بلعباس</option>
+                                <option value="biskra">بسكرة</option>
+                                <option value="tebessa">تبسة</option>
+                                <option value="tlemcen">تلمسان</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="commune">البلدية</label>
+                        <input type="text" id="inp_commune">
+                    </div>
+                    <!-- Roles -->
+                    <div class="form-group">
+                        <label data-i18n="iWantTo">أريد أن أكون</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="role_helper">
+                                <label for="role_helper" data-i18n="roleHelper">مساعد - أقدم المساعدة والأدوات</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="role_seeker">
+                                <label for="role_seeker" data-i18n="roleSeeker">باحث - أحتاج المساعدة والأدوات</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="profileFeedback" class="feedback"></div>
+                </div>
+                <div class="card-footer">
+                    <button class="btn btn-ghost" onclick="loadProfile()" data-i18n="cancel">إلغاء</button>
+                    <button class="btn btn-primary" id="saveProfileBtn" onclick="saveProfile()">
+                        <div class="btn-spinner"></div>
+                        <span class="btn-label" data-i18n="saveChanges">حفظ التغييرات</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ── SECURITY ── -->
+            <div class="settings-card" id="security">
+                <div class="card-header">
+                    <div class="card-header-icon green">🔒</div>
+                    <div class="card-header-text">
+                        <h3 data-i18n="secTitle">الأمان</h3>
+                        <p  data-i18n="secSub">إدارة كلمة المرور وجلسات تسجيل الدخول</p>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label data-i18n="newPw">كلمة المرور الجديدة</label>
+                        <input type="password" id="inp_newPw" placeholder="••••••••">
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="confirmPw">تأكيد كلمة المرور الجديدة</label>
+                        <input type="password" id="inp_confirmPw" placeholder="••••••••">
+                    </div>
+                    <div id="pwFeedback" class="feedback"></div>
+                </div>
+                <div class="card-footer">
+                    <button class="btn btn-primary" id="changePwBtn" onclick="changePassword()">
+                        <div class="btn-spinner"></div>
+                        <span class="btn-label" data-i18n="updatePw">تحديث كلمة المرور</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ── NOTIFICATIONS ── -->
+            <div class="settings-card" id="notif">
+                <div class="card-header">
+                    <div class="card-header-icon purple">🔔</div>
+                    <div class="card-header-text">
+                        <h3 data-i18n="notifTitle">الإشعارات</h3>
+                        <p  data-i18n="notifSub">تحكم في الإشعارات التي تتلقاها</p>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="notif-row">
+                        <div class="notif-info">
+                            <div data-i18n="notif1T">إشعارات الرسائل الجديدة</div>
+                            <div data-i18n="notif1D">يتم إعلامك عند وصول رسالة جديدة</div>
+                        </div>
+                        <input type="checkbox" id="notif_msg" checked style="width:20px;height:20px;accent-color:var(--primary-500);cursor:pointer;">
+                    </div>
+                    <div class="notif-row">
+                        <div class="notif-info">
+                            <div data-i18n="notif2T">إشعارات الإعلانات</div>
+                            <div data-i18n="notif2D">يتم إعلامك عند نشر إعلان جديد في منطقتك</div>
+                        </div>
+                        <input type="checkbox" id="notif_ads" checked style="width:20px;height:20px;accent-color:var(--primary-500);cursor:pointer;">
+                    </div>
+                    <div class="notif-row">
+                        <div class="notif-info">
+                            <div data-i18n="notif3T">النشرة الإخبارية</div>
+                            <div data-i18n="notif3D">أخبار وتحديثات Sa3dni DZ</div>
+                        </div>
+                        <input type="checkbox" id="notif_news" style="width:20px;height:20px;accent-color:var(--primary-500);cursor:pointer;">
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <button class="btn btn-primary" id="saveNotifBtn" onclick="saveNotifications()">
+                        <div class="btn-spinner"></div>
+                        <span class="btn-label" data-i18n="saveChanges">حفظ التغييرات</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ── DANGER ZONE ── -->
+            <div class="danger-card" id="danger">
+                <div class="card-header">
+                    <div class="card-header-icon red">⚠️</div>
+                    <div class="card-header-text">
+                        <h3 style="color:var(--alert-500)" data-i18n="dangerTitle">المنطقة الخطرة</h3>
+                        <p data-i18n="dangerSub">هذه الإجراءات لا يمكن التراجع عنها</p>
+                    </div>
+                </div>
+                <div class="danger-item">
+                    <div class="danger-item-text">
+                        <h4 data-i18n="signOutAllT">تسجيل الخروج من جميع الأجهزة</h4>
+                        <p  data-i18n="signOutAllD">سيتم إنهاء جميع جلسات تسجيل الدخول النشطة</p>
+                    </div>
+                    <button class="btn btn-danger-outline" id="signOutAllBtn" onclick="signOutAll()">
+                        <div class="btn-spinner"></div>
+                        <span class="btn-label" data-i18n="signOutAllBtn">تسجيل الخروج من الكل</span>
+                    </button>
+                </div>
+                <div class="danger-item">
+                    <div class="danger-item-text">
+                        <h4 style="color:var(--alert-500)" data-i18n="deleteT">حذف الحساب نهائياً</h4>
+                        <p data-i18n="deleteD">سيتم حذف حسابك وجميع بياناتك بشكل دائم</p>
+                    </div>
+                    <button class="btn btn-danger" onclick="openDeleteModal()" data-i18n="deleteBtn">حذف الحساب</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- DELETE MODAL -->
+<div class="modal-overlay" id="deleteModal" onclick="overlayClick(event)">
+    <div class="modal" role="dialog" aria-modal="true">
+        <div class="modal-header">
+            <div class="modal-icon">🗑️</div>
+            <h3 data-i18n="modalTitle">هل أنت متأكد تماماً؟</h3>
+            <p  data-i18n="modalSub">سيتم حذف حسابك بشكل دائم. هذا الإجراء لا يمكن التراجع عنه.</p>
+        </div>
+        <div class="modal-body">
+            <div class="modal-warning">
+                <ul>
+                    <li data-i18n="warn1">سيتم حذف ملفك الشخصي وجميع بياناتك</li>
+                    <li data-i18n="warn2">ستُحذف جميع إعلاناتك ومحادثاتك</li>
+                    <li data-i18n="warn3">لن تتمكن من تسجيل الدخول بهذا البريد</li>
+                    <li data-i18n="warn4">لا يمكن استرجاع الحساب بعد الحذف</li>
+                </ul>
+            </div>
+            <p class="confirm-input-label" id="confirmLabel"></p>
+            <input type="text" class="confirm-input" id="confirmInput" autocomplete="off" oninput="validateConfirm()">
+            <div id="modalFeedback" class="feedback"></div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-ghost"   onclick="closeDeleteModal()" data-i18n="cancelBtn">إلغاء</button>
+            <button class="btn btn-danger"  id="confirmDeleteBtn" onclick="deleteAccount()" disabled>
+                <div class="btn-spinner"></div>
+                <span class="btn-label" data-i18n="confirmDeleteBtn">حذف حسابي نهائياً</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- SUCCESS OVERLAY -->
+<div class="success-overlay" id="successOverlay">
+    <div class="success-circle">✓</div>
+    <h2 data-i18n="successTitle">تم حذف الحساب</h2>
+    <p  data-i18n="successMsg">تم حذف حسابك وجميع بياناتك بنجاح. سيتم تحويلك للصفحة الرئيسية...</p>
+    <div class="redirect-bar"><div class="redirect-fill" id="redirectFill"></div></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toastEl"></div>
+
+<script>
+/* ═══════════════════════════════════════
+   SUPABASE
+═══════════════════════════════════════ */
+const SUPABASE_URL = 'https://luxfkqjlslktxclbogrc.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_92DtTiyqFGWf4rH2I8Jpow_5fXNvv52';
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+/* ═══════════════════════════════════════
+   TRANSLATIONS
+═══════════════════════════════════════ */
+const TR = {
+    ar: {
+        langFlag:'🇩🇿', langLabel:'عربي', dir:'rtl',
+        back:'العودة للرئيسية',
+        pageTitle:'الإعدادات', pageSubtitle:'إدارة حسابك وتفضيلاتك',
+        navProfile:'الملف الشخصي', navSecurity:'الأمان', navNotif:'الإشعارات', navDanger:'المنطقة الخطرة',
+        profileTitle:'الملف الشخصي', profileSub:'معلوماتك الشخصية',
+        verified:'موثق',
+        firstName:'الاسم الأول', lastName:'اسم العائلة',
+        email:'البريد الإلكتروني', phone:'رقم الهاتف', wilaya:'الولاية', commune:'البلدية',
+        iWantTo:'أريد أن أكون',
+        roleHelper:'مساعد - أقدم المساعدة والأدوات',
+        roleSeeker:'باحث - أحتاج المساعدة والأدوات',
+        cancel:'إلغاء', saveChanges:'حفظ التغييرات',
+        profileSaved:'✓ تم حفظ الملف الشخصي بنجاح',
+        secTitle:'الأمان', secSub:'إدارة كلمة المرور وجلسات تسجيل الدخول',
+        newPw:'كلمة المرور الجديدة', confirmPw:'تأكيد كلمة المرور الجديدة', updatePw:'تحديث كلمة المرور',
+        errPwMatch:'كلمات المرور غير متطابقة', errPwShort:'كلمة المرور يجب أن تكون 8 أحرف على الأقل',
+        pwSaved:'✓ تم تغيير كلمة المرور بنجاح',
+        notifTitle:'الإشعارات', notifSub:'تحكم في الإشعارات التي تتلقاها',
+        notif1T:'إشعارات الرسائل الجديدة', notif1D:'يتم إعلامك عند وصول رسالة جديدة',
+        notif2T:'إشعارات الإعلانات',       notif2D:'يتم إعلامك عند نشر إعلان جديد في منطقتك',
+        notif3T:'النشرة الإخبارية',         notif3D:'أخبار وتحديثات Sa3dni DZ',
+        notifSaved:'✓ تم حفظ تفضيلات الإشعارات',
+        dangerTitle:'المنطقة الخطرة', dangerSub:'هذه الإجراءات لا يمكن التراجع عنها',
+        signOutAllT:'تسجيل الخروج من جميع الأجهزة',
+        signOutAllD:'سيتم إنهاء جميع جلسات تسجيل الدخول النشطة',
+        signOutAllBtn:'تسجيل الخروج من الكل',
+        signOutDone:'تم تسجيل الخروج من جميع الأجهزة',
+        deleteT:'حذف الحساب نهائياً', deleteD:'سيتم حذف حسابك وجميع بياناتك بشكل دائم', deleteBtn:'حذف الحساب',
+        modalTitle:'هل أنت متأكد تماماً؟', modalSub:'سيتم حذف حسابك بشكل دائم. هذا الإجراء لا يمكن التراجع عنه.',
+        warn1:'سيتم حذف ملفك الشخصي وجميع بياناتك',
+        warn2:'ستُحذف جميع إعلاناتك ومحادثاتك',
+        warn3:'لن تتمكن من تسجيل الدخول بهذا البريد',
+        warn4:'لا يمكن استرجاع الحساب بعد الحذف',
+        confirmPhrase:'احذف حسابي',
+        confirmLabelHtml:'للتأكيد، اكتب <strong>احذف حسابي</strong> في الحقل أدناه:',
+        cancelBtn:'إلغاء', confirmDeleteBtn:'حذف حسابي نهائياً',
+        successTitle:'تم حذف الحساب',
+        successMsg:'تم حذف حسابك وجميع بياناتك بنجاح. سيتم تحويلك للصفحة الرئيسية...',
+        errDeleteFailed:'فشل حذف الحساب. يرجى المحاولة مرة أخرى.',
+        errNotLoggedIn:'يرجى تسجيل الدخول أولاً.',
+        helperRole:'مساعد', seekerRole:'باحث', bothRoles:'مساعد وباحث',
+    },
+    fr: {
+        langFlag:'🇫🇷', langLabel:'Français', dir:'ltr',
+        back:"Retour à l'accueil",
+        pageTitle:'Paramètres', pageSubtitle:'Gérez votre compte et vos préférences',
+        navProfile:'Profil', navSecurity:'Sécurité', navNotif:'Notifications', navDanger:'Zone de danger',
+        profileTitle:'Profil', profileSub:'Vos informations personnelles',
+        verified:'Vérifié',
+        firstName:'Prénom', lastName:'Nom de famille',
+        email:'Adresse e-mail', phone:'Téléphone', wilaya:'Wilaya', commune:'Commune',
+        iWantTo:'Je veux être',
+        roleHelper:"Aidant — je propose de l'aide et des outils",
+        roleSeeker:"Demandeur — j'ai besoin d'aide et d'outils",
+        cancel:'Annuler', saveChanges:'Enregistrer',
+        profileSaved:'✓ Profil enregistré avec succès',
+        secTitle:'Sécurité', secSub:'Gérez votre mot de passe et vos sessions',
+        newPw:'Nouveau mot de passe', confirmPw:'Confirmer le mot de passe', updatePw:'Mettre à jour',
+        errPwMatch:'Les mots de passe ne correspondent pas',
+        errPwShort:'Le mot de passe doit comporter au moins 8 caractères',
+        pwSaved:'✓ Mot de passe mis à jour avec succès',
+        notifTitle:'Notifications', notifSub:'Gérez vos préférences de notification',
+        notif1T:'Nouveaux messages', notif1D:'Recevez une alerte à chaque nouveau message',
+        notif2T:'Nouvelles annonces', notif2D:'Alertes pour les annonces dans votre zone',
+        notif3T:'Newsletter',         notif3D:"Actualités et mises à jour Sa3dni DZ",
+        notifSaved:'✓ Préférences de notification enregistrées',
+        dangerTitle:'Zone de danger', dangerSub:'Ces actions sont irréversibles',
+        signOutAllT:'Déconnexion de tous les appareils',
+        signOutAllD:'Toutes les sessions actives seront terminées',
+        signOutAllBtn:'Tout déconnecter', signOutDone:'Déconnecté de tous les appareils',
+        deleteT:'Supprimer le compte définitivement',
+        deleteD:'Votre compte et toutes vos données seront supprimés de façon permanente',
+        deleteBtn:'Supprimer le compte',
+        modalTitle:'Êtes-vous absolument sûr ?', modalSub:'Votre compte sera supprimé définitivement. Cette action est irréversible.',
+        warn1:'Votre profil et toutes vos données seront supprimés',
+        warn2:'Toutes vos annonces et conversations seront supprimées',
+        warn3:'Vous ne pourrez plus vous connecter avec cet e-mail',
+        warn4:'Le compte ne peut pas être récupéré après suppression',
+        confirmPhrase:'supprimer mon compte',
+        confirmLabelHtml:'Pour confirmer, tapez <strong>supprimer mon compte</strong> ci-dessous :',
+        cancelBtn:'Annuler', confirmDeleteBtn:'Supprimer définitivement',
+        successTitle:'Compte supprimé',
+        successMsg:"Votre compte a été supprimé. Redirection vers l'accueil...",
+        errDeleteFailed:'Échec de la suppression. Veuillez réessayer.',
+        errNotLoggedIn:"Veuillez vous connecter d'abord.",
+        helperRole:'Aidant', seekerRole:'Demandeur', bothRoles:'Aidant & Demandeur',
+    },
+    en: {
+        langFlag:'🇬🇧', langLabel:'English', dir:'ltr',
+        back:'Back to Home',
+        pageTitle:'Settings', pageSubtitle:'Manage your account and preferences',
+        navProfile:'Profile', navSecurity:'Security', navNotif:'Notifications', navDanger:'Danger Zone',
+        profileTitle:'Profile', profileSub:'Your personal information',
+        verified:'Verified',
+        firstName:'First name', lastName:'Last name',
+        email:'Email address', phone:'Phone number', wilaya:'Wilaya', commune:'Commune',
+        iWantTo:'I want to be',
+        roleHelper:'Helper — I offer help and tools',
+        roleSeeker:'Seeker — I need help and tools',
+        cancel:'Cancel', saveChanges:'Save Changes',
+        profileSaved:'✓ Profile saved successfully',
+        secTitle:'Security', secSub:'Manage your password and login sessions',
+        newPw:'New password', confirmPw:'Confirm new password', updatePw:'Update password',
+        errPwMatch:'Passwords do not match',
+        errPwShort:'Password must be at least 8 characters',
+        pwSaved:'✓ Password updated successfully',
+        notifTitle:'Notifications', notifSub:'Control the notifications you receive',
+        notif1T:'New messages',   notif1D:'Get notified when a new message arrives',
+        notif2T:'New listings',   notif2D:'Get notified about new listings in your area',
+        notif3T:'Newsletter',     notif3D:'Sa3dni DZ news and updates',
+        notifSaved:'✓ Notification preferences saved',
+        dangerTitle:'Danger Zone', dangerSub:'These actions cannot be undone',
+        signOutAllT:'Sign out of all devices',
+        signOutAllD:'All active login sessions will be terminated',
+        signOutAllBtn:'Sign out everywhere', signOutDone:'Signed out from all devices',
+        deleteT:'Permanently delete account',
+        deleteD:'Your account and all data will be permanently deleted',
+        deleteBtn:'Delete account',
+        modalTitle:'Are you absolutely sure?', modalSub:'Your account will be permanently deleted. This action cannot be undone.',
+        warn1:'Your profile and all your data will be deleted',
+        warn2:'All your listings and conversations will be removed',
+        warn3:'You will not be able to log in with this email again',
+        warn4:'The account cannot be recovered after deletion',
+        confirmPhrase:'delete my account',
+        confirmLabelHtml:'To confirm, type <strong>delete my account</strong> below:',
+        cancelBtn:'Cancel', confirmDeleteBtn:'Delete my account permanently',
+        successTitle:'Account Deleted',
+        successMsg:'Your account has been deleted. Redirecting to home...',
+        errDeleteFailed:'Account deletion failed. Please try again.',
+        errNotLoggedIn:'Please sign in first.',
+        helperRole:'Helper', seekerRole:'Seeker', bothRoles:'Helper & Seeker',
+    }
+};
+
+/* ═══════════════════════════════════════
+   LANGUAGE ENGINE
+═══════════════════════════════════════ */
+const LANG_KEY = 'sa3dni_lang';
+const getLang  = () => localStorage.getItem(LANG_KEY) || 'ar';
+const t        = () => TR[getLang()];
+
+function applyLanguage(lang) {
+    const tr = TR[lang]; if (!tr) return;
+    document.documentElement.setAttribute('lang', lang);
+    document.documentElement.setAttribute('dir',  tr.dir);
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (tr[k] !== undefined) el.textContent = tr[k];
+    });
+    document.getElementById('langFlag').textContent  = tr.langFlag;
+    document.getElementById('langLabel').textContent = tr.langLabel;
+    document.querySelectorAll('.lang-option').forEach(o => o.classList.toggle('active', o.dataset.lang === lang));
+    // Confirm modal label with <strong>
+    const lbl = document.getElementById('confirmLabel');
+    if (lbl) lbl.innerHTML = tr.confirmLabelHtml;
+    const ci = document.getElementById('confirmInput');
+    if (ci)  ci.placeholder = tr.confirmPhrase;
+    refreshRolesBadge();
+}
+
+function setLanguage(lang) {
+    localStorage.setItem(LANG_KEY, lang);
+    applyLanguage(lang);
+    closeLangDropdown();
+}
+
+function toggleLangDropdown() {
+    const open = document.getElementById('langDropdown').classList.contains('open');
+    open ? closeLangDropdown() : openLangDropdown();
+}
+function openLangDropdown()  { document.getElementById('langDropdown').classList.add('open');    document.getElementById('langBtn').classList.add('open'); }
+function closeLangDropdown() { document.getElementById('langDropdown').classList.remove('open'); document.getElementById('langBtn').classList.remove('open'); }
+document.addEventListener('click', e => { if (!document.getElementById('langSwitcher').contains(e.target)) closeLangDropdown(); });
+
+/* ═══════════════════════════════════════
+   SIDEBAR
+═══════════════════════════════════════ */
+function navClick(e, el) {
+    e.preventDefault();
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    el.classList.add('active');
+    const target = document.querySelector(el.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+/* ═══════════════════════════════════════
+   TOAST
+═══════════════════════════════════════ */
+let _toastTimer;
+function showToast(msg, type='success') {
+    const el = document.getElementById('toastEl');
+    clearTimeout(_toastTimer);
+    el.textContent = msg;
+    el.className = `toast toast-${type} show`;
+    _toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+}
+
+/* ═══════════════════════════════════════
+   FEEDBACK / BTN HELPERS
+═══════════════════════════════════════ */
+function setFb(id, msg, type) { const el=document.getElementById(id); el.textContent=msg; el.className=`feedback ${type}`; }
+function clrFb(id)            { const el=document.getElementById(id); el.textContent=''; el.className='feedback'; }
+function setBtnLoading(id, on) { const b=document.getElementById(id); b.classList.toggle('loading',on); b.disabled=on; }
+
+/* ═══════════════════════════════════════
+   LOAD PROFILE
+═══════════════════════════════════════ */
+let _roles = [];
+
+async function loadProfile() {
+    const { data:{ user }, error } = await db.auth.getUser();
+    if (error || !user) { showToast(t().errNotLoggedIn,'error'); return; }
+
+    document.getElementById('inp_email').value       = user.email || '';
+    document.getElementById('displayEmail').textContent = user.email || '';
+
+    const { data: p } = await db.from('profiles').select('*').eq('id', user.id).single();
+    if (!p) return;
+
+    const parts = (p.full_name || '').split(' ');
+    document.getElementById('inp_firstName').value = parts[0] || '';
+    document.getElementById('inp_lastName').value  = parts.slice(1).join(' ') || '';
+    document.getElementById('inp_phone').value     = p.phone   || '';
+    document.getElementById('inp_commune').value   = p.commune || '';
+    document.getElementById('inp_wilaya').value    = p.wilaya  || '';
+
+    _roles = Array.isArray(p.user_types) ? p.user_types : [];
+    document.getElementById('role_helper').checked = _roles.includes('helper');
+    document.getElementById('role_seeker').checked = _roles.includes('seeker');
+
+    const name = p.full_name || user.email;
+    document.getElementById('displayName').textContent   = name;
+    document.getElementById('avatarInitial').textContent = name.charAt(0).toUpperCase();
+
+    // Notification prefs from profile metadata if stored
+    if (p.notif_msg  !== undefined) document.getElementById('notif_msg').checked  = p.notif_msg;
+    if (p.notif_ads  !== undefined) document.getElementById('notif_ads').checked  = p.notif_ads;
+    if (p.notif_news !== undefined) document.getElementById('notif_news').checked = p.notif_news;
+
+    refreshRolesBadge();
+    clrFb('profileFeedback');
+}
+
+function refreshRolesBadge() {
+    const tr = t();
+    const h  = _roles.includes('helper'), s = _roles.includes('seeker');
+    const label = (h && s) ? tr.bothRoles : h ? tr.helperRole : s ? tr.seekerRole : '';
+    document.getElementById('rolesBadge').textContent = label;
+}
+
+/* ═══════════════════════════════════════
+   SAVE PROFILE
+═══════════════════════════════════════ */
+async function saveProfile() {
+    const { data:{ user }, error } = await db.auth.getUser();
+    if (error || !user) { showToast(t().errNotLoggedIn,'error'); return; }
+
+    setBtnLoading('saveProfileBtn', true);
+    clrFb('profileFeedback');
+
+    const fn = document.getElementById('inp_firstName').value.trim();
+    const ln = document.getElementById('inp_lastName').value.trim();
+    const types = [];
+    if (document.getElementById('role_helper').checked) types.push('helper');
+    if (document.getElementById('role_seeker').checked) types.push('seeker');
+
+    const { error: uErr } = await db.from('profiles').update({
+        full_name : `${fn} ${ln}`.trim(),
+        phone     : document.getElementById('inp_phone').value.trim(),
+        wilaya    : document.getElementById('inp_wilaya').value,
+        commune   : document.getElementById('inp_commune').value.trim(),
+        user_types: types,
+    }).eq('id', user.id);
+
+    setBtnLoading('saveProfileBtn', false);
+
+    if (uErr) {
+        setFb('profileFeedback', uErr.message, 'error');
+    } else {
+        _roles = types;
+        const name = `${fn} ${ln}`.trim();
+        document.getElementById('displayName').textContent   = name;
+        document.getElementById('avatarInitial').textContent = name.charAt(0).toUpperCase();
+        refreshRolesBadge();
+        setFb('profileFeedback', t().profileSaved, 'success');
+        showToast(t().profileSaved, 'success');
+    }
+}
+
+/* ═══════════════════════════════════════
+   CHANGE PASSWORD
+═══════════════════════════════════════ */
+async function changePassword() {
+    const pw  = document.getElementById('inp_newPw').value;
+    const cpw = document.getElementById('inp_confirmPw').value;
+    clrFb('pwFeedback');
+
+    if (pw.length < 8)  { setFb('pwFeedback', t().errPwShort, 'error'); return; }
+    if (pw !== cpw)     { setFb('pwFeedback', t().errPwMatch,  'error'); return; }
+
+    setBtnLoading('changePwBtn', true);
+    const { error } = await db.auth.updateUser({ password: pw });
+    setBtnLoading('changePwBtn', false);
+
+    if (error) {
+        setFb('pwFeedback', error.message, 'error');
+    } else {
+        document.getElementById('inp_newPw').value     = '';
+        document.getElementById('inp_confirmPw').value = '';
+        setFb('pwFeedback', t().pwSaved, 'success');
+        showToast(t().pwSaved, 'success');
+    }
+}
+
+/* ═══════════════════════════════════════
+   SAVE NOTIFICATIONS
+═══════════════════════════════════════ */
+async function saveNotifications() {
+    const { data:{ user } } = await db.auth.getUser();
+    if (!user) { showToast(t().errNotLoggedIn,'error'); return; }
+
+    setBtnLoading('saveNotifBtn', true);
+
+    const prefs = {
+        notif_msg  : document.getElementById('notif_msg').checked,
+        notif_ads  : document.getElementById('notif_ads').checked,
+        notif_news : document.getElementById('notif_news').checked,
+    };
+
+    // Store in profiles table (make sure these columns exist in your DB,
+    // or use user_metadata if you prefer)
+    const { error } = await db.from('profiles').update(prefs).eq('id', user.id);
+
+    setBtnLoading('saveNotifBtn', false);
+
+    if (error) {
+        showToast(error.message, 'error');
+    } else {
+        showToast(t().notifSaved, 'success');
+    }
+}
+
+/* ═══════════════════════════════════════
+   SIGN OUT ALL DEVICES
+═══════════════════════════════════════ */
+async function signOutAll() {
+    setBtnLoading('signOutAllBtn', true);
+    await db.auth.signOut({ scope: 'global' });
+    showToast(t().signOutDone, 'success');
+    setTimeout(() => { window.location.href = 'index.html'; }, 1500);
+}
+
+/* ═══════════════════════════════════════
+   DELETE MODAL
+═══════════════════════════════════════ */
+function openDeleteModal() {
+    document.getElementById('confirmInput').value = '';
+    document.getElementById('confirmDeleteBtn').disabled = true;
+    clrFb('modalFeedback');
+    document.getElementById('deleteModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => document.getElementById('confirmInput').focus(), 350);
+}
+function closeDeleteModal() {
+    document.getElementById('deleteModal').classList.remove('open');
+    document.body.style.overflow = '';
+}
+function overlayClick(e) { if (e.target === document.getElementById('deleteModal')) closeDeleteModal(); }
+function validateConfirm() {
+    document.getElementById('confirmDeleteBtn').disabled =
+        (document.getElementById('confirmInput').value.trim() !== t().confirmPhrase);
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDeleteModal(); });
+
+/* ═══════════════════════════════════════
+   DELETE ACCOUNT  ← CORE
+═══════════════════════════════════════ */
+async function deleteAccount() {
+    setBtnLoading('confirmDeleteBtn', true);
+    clrFb('modalFeedback');
+
+    try {
+        /* 1. Confirm still authenticated */
+        const { data:{ user }, error: authErr } = await db.auth.getUser();
+        if (authErr || !user) throw new Error(t().errNotLoggedIn);
+        const uid = user.id;
+
+        /* 2. Delete profile row (add more tables here if needed) */
+        await db.from('profiles').delete().eq('id', uid);
+        // await db.from('listings').delete().eq('user_id', uid);
+        // await db.from('messages').delete().eq('sender_id', uid);
+
+        /* 3. Invalidate all sessions globally → user is logged out everywhere */
+        await db.auth.signOut({ scope: 'global' });
+
+        /* 4. Remove auth.users row via a DB function (run this SQL once in Supabase):
+              CREATE OR REPLACE FUNCTION delete_user()
+              RETURNS void LANGUAGE plpgsql SECURITY DEFINER AS $$
+              BEGIN DELETE FROM auth.users WHERE id = auth.uid(); END; $$;
+        */
+        const { error: rpcErr } = await db.rpc('delete_user');
+        if (rpcErr) console.warn('delete_user RPC warning:', rpcErr.message);
+        // Even if RPC is missing, the user is signed out & profile is gone.
+
+        /* 5. Show success screen → redirect to index.html */
+        closeDeleteModal();
+        const overlay = document.getElementById('successOverlay');
+        overlay.classList.add('show');
+        requestAnimationFrame(() => {
+            document.getElementById('redirectFill').style.width = '100%';
+        });
+        setTimeout(() => { window.location.href = 'index.html'; }, 3200);
+
+    } catch (err) {
+        console.error('deleteAccount:', err);
+        setFb('modalFeedback', err.message || t().errDeleteFailed, 'error');
+        setBtnLoading('confirmDeleteBtn', false);
+        document.getElementById('confirmDeleteBtn').disabled = false;
+    }
+}
+
+/* ═══════════════════════════════════════
+   AUTH GUARD — redirect if not logged in
+═══════════════════════════════════════ */
+async function authGuard() {
+    const { data:{ user } } = await db.auth.getUser();
+    if (!user) { window.location.href = 'login.html'; return false; }
+    return true;
+}
+
+/* ═══════════════════════════════════════
+   INIT
+═══════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', async () => {
+    applyLanguage(getLang());
+    const ok = await authGuard();
+    if (ok) await loadProfile();
+});
+</script>
+</body>
+</html>

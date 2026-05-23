@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sa3dni DZ - طالب المساعدة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --amber: #F59E0B;
+            --amber-dark: #D97706;
+            --amber-light: #FEF3C7;
+            --amber-border: #FDE68A;
+            --surface: #ffffff;
+            --bg: #FFF9F0;
+            --text: #1E293B;
+            --text-muted: #64748B;
+            --text-light: #94A3B8;
+            --border: #E2E8F0;
+            --green: #059669;
+            --green-bg: #DCFCE7;
+            --red: #EF4444;
+            --red-light: #FEF2F2;
+            --red-border: #FECACA;
+            --blue: #3B82F6;
+            --shadow-sm: 0 1px 8px rgba(245,158,11,.08);
+            --shadow-md: 0 4px 20px rgba(245,158,11,.12);
+            --shadow-lg: 0 12px 40px rgba(0,0,0,.12);
+            --radius: 14px;
+            --radius-sm: 8px;
+            --radius-full: 9999px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'IBM Plex Sans Arabic', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh; }
+
+        /* ══════ REALTIME PULSE INDICATOR ══════ */
+        .realtime-indicator {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 5px 10px; border-radius: var(--radius-full);
+            background: #ECFDF5; border: 1px solid #6EE7B7;
+            font-size: 11px; font-weight: 700; color: #065F46;
+        }
+        .realtime-dot {
+            width: 7px; height: 7px; border-radius: 50%;
+            background: #10B981; animation: realtimePulse 1.4s ease infinite;
+        }
+        @keyframes realtimePulse {
+            0%,100%{opacity:1;transform:scale(1);box-shadow:0 0 0 0 rgba(16,185,129,.4)}
+            50%{opacity:.8;transform:scale(1.2);box-shadow:0 0 0 5px rgba(16,185,129,0)}
+        }
+
+        /* ══════ LIVE TOAST BANNER ══════ */
+        .live-banner {
+            position: fixed; top: 70px;
+            left: 50%; transform: translateX(-50%) translateY(-120px);
+            background: var(--surface); border: 1.5px solid var(--amber-border);
+            border-radius: 14px; padding: 12px 18px;
+            box-shadow: 0 8px 30px rgba(0,0,0,.12);
+            display: flex; align-items: center; gap: 12px;
+            z-index: 8000; min-width: 300px; max-width: 480px;
+            transition: transform .4s cubic-bezier(.34,1.56,.64,1);
+            cursor: pointer;
+        }
+        .live-banner.show { transform: translateX(-50%) translateY(0); }
+        .live-banner-icon { font-size: 26px; flex-shrink: 0; }
+        .live-banner-content { flex: 1; min-width: 0; }
+        .live-banner-title { font-size: 13px; font-weight: 700; color: var(--text); }
+        .live-banner-sub { font-size: 11px; color: var(--text-muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .live-banner-close { width: 24px; height: 24px; border-radius: 50%; background: #F1F5F9; border: none; color: var(--text-muted); font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: background .15s; }
+        .live-banner-close:hover { background: var(--red-light); color: var(--red); }
+        .live-banner.type-offer { border-color: #A7F3D0; }
+        .live-banner.type-message { border-color: #BFDBFE; }
+        .live-banner.type-post { border-color: var(--amber-border); }
+
+        /* ══════ HEADER ══════ */
+        header { background: var(--surface); border-bottom: 1px solid var(--amber-border); padding: 1rem 2rem; position: sticky; top: 0; z-index: 50; box-shadow: var(--shadow-sm); backdrop-filter: blur(8px); }
+        .header-inner { max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; gap: .75rem; text-decoration: none; color: var(--text); }
+        .logo-mark { width: 40px; height: 40px; background: linear-gradient(135deg, var(--amber), var(--amber-dark)); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 20px; box-shadow: 0 2px 8px rgba(245,158,11,.3); }
+        .logo h1 { font-family: 'Almarai', sans-serif; font-size: 1.25rem; font-weight: 800; }
+        .header-right { display: flex; align-items: center; gap: .65rem; flex-wrap: wrap; }
+        .role-badge { display: flex; align-items: center; gap: 6px; padding: 7px 13px; background: var(--amber-light); border: 1px solid var(--amber-border); border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; color: #92400E; }
+        .role-badge-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); animation: pulse 2s infinite; }
+        @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.6;transform:scale(1.3)} }
+        .icon-btn { width: 40px; height: 40px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--surface); color: var(--text-muted); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 18px; text-decoration: none; transition: all .2s; position: relative; }
+        .icon-btn:hover { background: var(--amber-light); border-color: var(--amber-border); transform: translateY(-1px); }
+        .icon-btn.has-new { animation: bellShake .6s ease; border-color: var(--amber); background: var(--amber-light); }
+        @keyframes bellShake { 0%,100%{transform:rotate(0)} 20%{transform:rotate(-15deg)} 40%{transform:rotate(12deg)} 60%{transform:rotate(-8deg)} 80%{transform:rotate(5deg)} }
+        .user-avatar { width: 40px; height: 40px; border-radius: var(--radius-sm); background: linear-gradient(135deg, var(--amber), var(--amber-dark)); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; cursor: pointer; text-decoration: none; font-size: 16px; overflow: hidden; border: 2px solid var(--amber-border); transition: all .2s; }
+        .user-avatar:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(245,158,11,.3); }
+        .user-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .badge-dot { position: absolute; top: -4px; right: -4px; background: var(--red); color: white; border-radius: 50%; font-size: 10px; padding: 2px 5px; font-weight: 700; min-width: 18px; text-align: center; line-height: 14px; border: 2px solid var(--surface); display: none; animation: badgePop .3s cubic-bezier(.34,1.56,.64,1); }
+        @keyframes badgePop { from{transform:scale(0)} to{transform:scale(1)} }
+        .dropdown-wrapper { position: relative; }
+        .dropdown-btn { display: flex; align-items: center; gap: 6px; padding: 7px 13px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); cursor: pointer; font-size: 13px; font-weight: 500; font-family: inherit; transition: all .2s; white-space: nowrap; }
+        .dropdown-btn:hover { border-color: var(--amber-border); background: var(--amber-light); }
+        .chevron { width: 14px; height: 14px; transition: transform .2s; }
+        .dropdown-btn.open .chevron { transform: rotate(180deg); }
+        .dropdown-menu { display: none; position: absolute; top: calc(100% + 6px); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; min-width: 160px; z-index: 200; box-shadow: var(--shadow-lg); }
+        [dir="rtl"] .dropdown-menu { right: 0; }
+        [dir="ltr"] .dropdown-menu { left: 0; }
+        .dropdown-menu.open { display: block; animation: dropIn .15s ease; }
+        @keyframes dropIn { from{opacity:0;transform:translateY(-6px)} to{opacity:1;transform:translateY(0)} }
+        .dropdown-option { display: flex; align-items: center; gap: 8px; padding: 10px 14px; cursor: pointer; font-size: 13px; color: var(--text); transition: background .15s; }
+        .dropdown-option:hover { background: #F8FAFC; }
+        .dropdown-option.active { color: var(--amber-dark); font-weight: 700; background: var(--amber-light); }
+
+        /* ══════ NOTIFICATION DROPDOWN ══════ */
+        .notif-dropdown { display: none; position: absolute; top: calc(100% + 8px); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); min-width: 360px; max-height: 460px; overflow-y: auto; z-index: 300; box-shadow: var(--shadow-lg); }
+        [dir="rtl"] .notif-dropdown { right: 0; }
+        [dir="ltr"] .notif-dropdown { left: 0; }
+        .notif-dropdown.open { display: block; animation: dropIn .15s ease; }
+        .notif-header { padding: 14px 18px; border-bottom: 1px solid #F1F5F9; font-size: 13px; font-weight: 700; color: var(--text); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; background: var(--surface); }
+        .notif-header-left { display: flex; align-items: center; gap: 8px; }
+        .notif-live-pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; background: #ECFDF5; border: 1px solid #6EE7B7; border-radius: var(--radius-full); font-size: 10px; font-weight: 700; color: #065F46; }
+        .notif-live-dot { width: 5px; height: 5px; border-radius: 50%; background: #10B981; animation: realtimePulse 1.4s ease infinite; }
+        .notif-mark-all { font-size: 11px; color: var(--amber); cursor: pointer; font-weight: 700; padding: 3px 8px; border-radius: 6px; transition: background .15s; }
+        .notif-mark-all:hover { background: var(--amber-light); }
+        .notif-tabs { display: flex; border-bottom: 1px solid var(--border); padding: 0 12px; gap: 4px; }
+        .notif-tab { padding: 8px 12px; font-size: 12px; font-weight: 600; color: var(--text-muted); cursor: pointer; border-bottom: 2px solid transparent; transition: all .15s; white-space: nowrap; }
+        .notif-tab.active { color: var(--amber-dark); border-bottom-color: var(--amber); }
+        .notif-tab .tab-count { display: inline-block; background: var(--amber-light); color: #92400E; border-radius: var(--radius-full); font-size: 10px; font-weight: 700; padding: 1px 6px; margin-inline-start: 4px; }
+        .notif-item { padding: 12px 18px; border-bottom: 1px solid #F9FAFB; cursor: pointer; transition: all .15s; display: flex; gap: 12px; align-items: flex-start; }
+        .notif-item:last-child { border-bottom: none; }
+        .notif-item:hover { background: #FFFBEB; }
+        .notif-item.unread { background: #FFFDE7; }
+        .notif-item.new-flash { animation: notifFlash .6s ease; }
+        @keyframes notifFlash { 0%,100%{background:#FFFDE7} 50%{background:#FEF3C7} }
+        [dir="rtl"] .notif-item.unread { border-right: 3px solid var(--amber); }
+        [dir="ltr"] .notif-item.unread { border-left: 3px solid var(--amber); }
+        .notif-dot-indicator { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); margin-top: 5px; flex-shrink: 0; }
+        .notif-dot-indicator.read { background: transparent; }
+        .notif-content { flex: 1; }
+        .notif-icon-type { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+        .notif-msg { font-size: 13px; color: var(--text); font-weight: 500; line-height: 1.4; }
+        .notif-time { font-size: 11px; color: var(--text-light); margin-top: 3px; }
+        .notif-empty { padding: 40px 16px; text-align: center; color: var(--text-muted); font-size: 13px; }
+        .notif-empty-icon { font-size: 32px; margin-bottom: 8px; opacity: .4; }
+
+        /* ══════ PAGE LAYOUT ══════ */
+        .page { max-width: 1280px; margin: 0 auto; padding: 2rem; display: grid; grid-template-columns: 240px 1fr; gap: 2rem; }
+        .sidebar { background: var(--surface); border-radius: var(--radius); padding: 1.5rem; height: fit-content; position: sticky; top: 80px; box-shadow: var(--shadow-sm); border: 1px solid var(--amber-border); }
+        .nav-list { list-style: none; }
+        .nav-item { margin-bottom: .3rem; }
+        .nav-link { display: flex; align-items: center; gap: .75rem; padding: .7rem 1rem; border-radius: var(--radius-sm); text-decoration: none; color: var(--text-muted); font-weight: 500; transition: all .2s; font-size: .9rem; position: relative; }
+        .nav-link:hover { background: var(--amber-light); color: var(--text); }
+        .nav-link.active { background: var(--amber-light); color: #92400E; font-weight: 700; }
+        .nav-icon { font-size: 18px; }
+        .nav-badge { position: absolute; background: var(--red); color: white; border-radius: var(--radius-full); font-size: 10px; font-weight: 700; padding: 1px 6px; min-width: 16px; text-align: center; animation: badgePop .3s cubic-bezier(.34,1.56,.64,1); }
+        [dir="rtl"] .nav-badge { left: 10px; }
+        [dir="ltr"] .nav-badge { right: 10px; }
+        .nav-divider { border-top: 1px solid var(--amber-border); margin: .75rem 0; }
+        .main { display: flex; flex-direction: column; gap: 1.5rem; }
+
+        /* ══════ HERO ══════ */
+        .hero { background: linear-gradient(135deg, #F59E0B 0%, #D97706 50%, #B45309 100%); border-radius: var(--radius); padding: 2.5rem; color: white; position: relative; overflow: hidden; }
+        .hero::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+        .hero-emoji { position: absolute; right: 2rem; top: 50%; transform: translateY(-50%); font-size: 80px; opacity: .15; }
+        [dir="ltr"] .hero-emoji { right: auto; left: 2rem; }
+        .hero h2 { font-family: 'Almarai', sans-serif; font-size: 1.9rem; font-weight: 800; margin-bottom: .5rem; position: relative; }
+        .hero p { opacity: .9; font-size: 1rem; position: relative; }
+        .hero-realtime { position: absolute; top: 1rem; left: 1rem; }
+        [dir="ltr"] .hero-realtime { left: auto; right: 1rem; }
+
+        /* ══════ LIVE ACTIVITY STRIP ══════ */
+        .live-activity-strip {
+            background: var(--surface); border-radius: var(--radius);
+            border: 1.5px solid #A7F3D0;
+            padding: 1rem 1.25rem;
+            display: flex; align-items: center; gap: 1rem;
+            box-shadow: 0 2px 12px rgba(16,185,129,.08);
+            overflow: hidden;
+        }
+        .live-activity-label { font-size: 12px; font-weight: 700; color: #065F46; white-space: nowrap; display: flex; align-items: center; gap: 6px; }
+        .live-activity-scroll { flex: 1; overflow: hidden; position: relative; height: 22px; }
+        .live-activity-inner { display: flex; flex-direction: column; transition: transform .4s ease; }
+        .live-activity-msg { font-size: 12px; color: var(--text-muted); height: 22px; display: flex; align-items: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .live-activity-count { font-size: 11px; font-weight: 700; background: #ECFDF5; color: #065F46; padding: 3px 10px; border-radius: var(--radius-full); border: 1px solid #6EE7B7; white-space: nowrap; }
+
+        /* ══════ STATS ══════ */
+        .stats-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .stat-card { flex: 1; min-width: 130px; background: var(--surface); border-radius: var(--radius); padding: 1.25rem; text-align: center; border: 1px solid var(--amber-border); box-shadow: var(--shadow-sm); transition: transform .2s; }
+        .stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+        .stat-num { font-family: 'Almarai', sans-serif; font-size: 2rem; font-weight: 800; color: var(--amber); transition: transform .3s; }
+        .stat-num.bump { animation: numBump .4s cubic-bezier(.34,1.56,.64,1); }
+        @keyframes numBump { 0%,100%{transform:scale(1)} 50%{transform:scale(1.25)} }
+        .stat-label { font-size: .82rem; color: var(--text-muted); margin-top: .2rem; }
+
+        /* ══════ RECEIVED OFFERS SECTION ══════ */
+        .received-offers-section { background: var(--surface); border-radius: var(--radius); border: 1.5px solid #BFDBFE; box-shadow: 0 2px 12px rgba(59,130,246,.07); overflow: hidden; }
+        .received-offers-header { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.25rem; border-bottom: 1px solid #EFF6FF; background: linear-gradient(90deg,#EFF6FF,#fff); }
+        .received-offers-title { font-family: 'Almarai', sans-serif; font-size: 1rem; font-weight: 700; color: #1D4ED8; display: flex; align-items: center; gap: .5rem; }
+        .received-offers-list { display: flex; flex-direction: column; }
+        .received-offer-item { display: flex; align-items: center; gap: 1rem; padding: .9rem 1.25rem; border-bottom: 1px solid #F9FAFB; transition: background .15s; cursor: pointer; }
+        .received-offer-item:last-child { border-bottom: none; }
+        .received-offer-item:hover { background: #EFF6FF; }
+        .received-offer-item.new-item { animation: slideInNew .4s ease; }
+        @keyframes slideInNew { from{opacity:0;transform:translateX(20px)} to{opacity:1;transform:translateX(0)} }
+        .ro-icon { width: 40px; height: 40px; border-radius: 10px; background: #EFF6FF; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; border: 1px solid #BFDBFE; }
+        .ro-body { flex: 1; min-width: 0; }
+        .ro-title { font-size: 13px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .ro-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+        .ro-meta { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+        .ro-time { font-size: 11px; color: var(--text-light); }
+        .ro-new-badge { background: #DCFCE7; color: #065F46; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: var(--radius-full); border: 1px solid #6EE7B7; }
+        .received-offers-empty { padding: 2rem; text-align: center; color: var(--text-muted); font-size: 13px; }
+
+        /* ══════ FILTER BARS ══════ */
+        .filter-section { background: var(--surface); border-radius: var(--radius); padding: 1.25rem 1.5rem; box-shadow: var(--shadow-sm); border: 1px solid var(--amber-border); display: flex; flex-direction: column; gap: 1rem; }
+        .filter-row { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; }
+        .search-wrap { position: relative; flex: 1; min-width: 200px; }
+        .search-wrap::before { content: '🔍'; position: absolute; top: 50%; transform: translateY(-50%); font-size: 14px; opacity: .5; }
+        [dir="rtl"] .search-wrap::before { right: 12px; }
+        [dir="ltr"] .search-wrap::before { left: 12px; }
+        .filter-bar input[type="text"], .filter-bar input[type="number"], .filter-select { padding: 9px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-family: inherit; font-size: 13px; color: var(--text); background: #FAFAFA; outline: none; transition: all .2s; }
+        .filter-bar input[type="text"]:focus, .filter-bar input[type="number"]:focus, .filter-select:focus { border-color: var(--amber); background: var(--surface); box-shadow: 0 0 0 3px rgba(245,158,11,.1); }
+        [dir="rtl"] .search-wrap input { padding-right: 34px; width: 100%; }
+        [dir="ltr"] .search-wrap input { padding-left: 34px; width: 100%; }
+        .filter-select { cursor: pointer; min-width: 140px; }
+        .price-range-group { display: flex; align-items: center; gap: 6px; }
+        .price-range-group input[type="number"] { width: 90px; -moz-appearance: textfield; }
+        .price-range-group input[type="number"]::-webkit-inner-spin-button, .price-range-group input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
+        .active-filters { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+        .filter-chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; background: var(--amber-light); border: 1px solid var(--amber-border); border-radius: var(--radius-full); font-size: 12px; font-weight: 600; color: #92400E; animation: chipIn .2s ease; }
+        @keyframes chipIn { from{opacity:0;transform:scale(.9)} to{opacity:1;transform:scale(1)} }
+        .filter-chip button { background: none; border: none; cursor: pointer; font-size: 14px; color: var(--amber-dark); line-height: 1; padding: 0; transition: color .15s; }
+        .filter-chip button:hover { color: #92400E; }
+        .clear-all-btn { font-size: 12px; font-weight: 700; color: var(--amber-dark); cursor: pointer; background: none; border: 1px solid var(--amber-border); font-family: inherit; padding: 4px 10px; border-radius: var(--radius-full); transition: all .15s; }
+        .clear-all-btn:hover { background: var(--amber-light); }
+
+        /* ══════ OFFER CARDS ══════ */
+        .offers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.25rem; }
+        .offer-card { background: var(--surface); border-radius: var(--radius); border: 1px solid var(--amber-border); overflow: hidden; box-shadow: var(--shadow-sm); transition: all .25s cubic-bezier(.34,1.56,.64,1); display: flex; flex-direction: column; position: relative; }
+        .offer-card:hover { transform: translateY(-4px) scale(1.01); border-color: var(--amber); box-shadow: 0 16px 40px rgba(245,158,11,.18); }
+        .offer-card.card-new { animation: cardNewSlide .5s cubic-bezier(.34,1.56,.64,1); }
+        @keyframes cardNewSlide { from{opacity:0;transform:translateY(-20px) scale(.95)} to{opacity:1;transform:translateY(0) scale(1)} }
+        .offer-card-accent { height: 4px; background: linear-gradient(90deg, var(--amber), var(--amber-dark)); }
+        .offer-card-accent.paid { background: linear-gradient(90deg, #3B82F6, #6366F1); }
+        .new-offer-ribbon { position: absolute; top: 8px; z-index: 2; background: #10B981; color: white; font-size: 10px; font-weight: 700; padding: 2px 10px; border-radius: var(--radius-full); }
+        [dir="rtl"] .new-offer-ribbon { left: 8px; }
+        [dir="ltr"] .new-offer-ribbon { right: 8px; }
+        .offer-card-body { padding: 1.25rem; flex: 1; display: flex; flex-direction: column; gap: .85rem; }
+        .offer-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: .75rem; }
+        .offer-icon-wrap { display: flex; align-items: center; gap: .6rem; }
+        .offer-icon-badge { width: 44px; height: 44px; border-radius: 12px; background: var(--amber-light); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; border: 1px solid var(--amber-border); }
+        .offer-icon-badge.paid-icon { background: #EFF6FF; border-color: #BFDBFE; }
+        .offer-title-wrap { flex: 1; }
+        .offer-title { font-family: 'Almarai', sans-serif; font-size: .98rem; font-weight: 700; color: var(--text); line-height: 1.35; margin-bottom: 2px; }
+        .offer-cat-label { font-size: 11px; color: var(--text-muted); font-weight: 500; }
+        .type-chip { padding: 3px 9px; border-radius: var(--radius-full); font-size: 11px; font-weight: 700; flex-shrink: 0; }
+        .type-free { background: var(--green-bg); color: #065F46; }
+        .type-paid { background: #EFF6FF; color: #1D4ED8; }
+        .offer-desc { font-size: .84rem; color: var(--text-muted); line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .info-pills { display: flex; flex-wrap: wrap; gap: .4rem; }
+        .pill { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: var(--radius-full); font-size: 11px; font-weight: 600; }
+        .pill-loc { background: #F0FDF4; color: #166534; border: 1px solid #BBF7D0; }
+        .pill-time { background: #FFF7ED; color: #C2410C; border: 1px solid #FED7AA; }
+        .pill-dur { background: #F5F3FF; color: #5B21B6; border: 1px solid #DDD6FE; }
+        .pill-qty { background: #F0F9FF; color: #0369A1; border: 1px solid #BAE6FD; }
+        .pill-cond { background: #FAFAF9; color: #44403C; border: 1px solid #D6D3D1; }
+        .pill-neg { background: #FFF1F2; color: #9F1239; border: 1px solid #FECDD3; }
+        .offer-helper-row { display: flex; align-items: center; justify-content: space-between; padding: .85rem 1.25rem; border-top: 1px solid #FEF3C7; background: #FFFDF5; gap: .5rem; }
+        .helper-left { display: flex; align-items: center; gap: .5rem; flex: 1; min-width: 0; }
+        .helper-info { display: flex; align-items: center; gap: .5rem; cursor: pointer; transition: opacity .15s; min-width: 0; }
+        .helper-info:hover { opacity: .8; }
+        .helper-avatar-sm { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, var(--amber), var(--amber-dark)); color: white; display: flex; align-items: center; justify-content: center; font-size: .7rem; font-weight: 800; overflow: hidden; flex-shrink: 0; border: 2px solid var(--amber-border); }
+        .helper-avatar-sm img { width: 100%; height: 100%; object-fit: cover; }
+        .helper-name { font-size: .82rem; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100px; }
+        .helper-stars { font-size: 10px; color: var(--amber); line-height: 1; }
+        .helper-no-rating { font-size: 10px; color: var(--text-light); }
+
+        /* ══════ REPORT BUTTON — minimized inline flag ══════ */
+        .btn-report-card {
+            width: 20px; height: 20px; border-radius: 4px;
+            border: 1px solid transparent; background: transparent;
+            color: var(--red); font-size: 10px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: all .2s; flex-shrink: 0;
+            opacity: 0.35; margin-inline-start: 2px;
+        }
+        .btn-report-card:hover { background: var(--red-light); border-color: var(--red-border); opacity: 1; transform: scale(1.15); }
+
+        .offer-actions { display: flex; align-items: center; gap: .4rem; flex-shrink: 0; }
+        .price-display { font-size: .82rem; font-weight: 700; }
+        .price-free { color: var(--green); }
+        .price-paid { color: #1D4ED8; }
+        .btn-contact { padding: .45rem 1rem; border-radius: var(--radius-sm); background: linear-gradient(135deg, var(--amber), var(--amber-dark)); color: white; font-size: 12px; font-weight: 700; border: none; cursor: pointer; font-family: inherit; transition: all .2s; white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; box-shadow: 0 2px 8px rgba(245,158,11,.3); }
+        .btn-contact:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(245,158,11,.45); }
+        .btn-msg { padding: .45rem .75rem; border-radius: var(--radius-sm); background: var(--surface); border: 1px solid var(--border); color: var(--text-muted); font-size: 12px; cursor: pointer; font-family: inherit; transition: all .2s; display: inline-flex; align-items: center; gap: 4px; text-decoration: none; }
+        .btn-msg:hover { background: var(--amber-light); border-color: var(--amber-border); color: #92400E; }
+
+        /* ══════ MODALS ══════ */
+        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(15,23,42,.5); backdrop-filter: blur(4px); z-index: 9000; align-items: center; justify-content: center; padding: 1rem; }
+        .modal-overlay.open { display: flex; animation: fadeIn .2s ease; }
+        @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+        .profile-modal { background: var(--surface); border-radius: 20px; width: 100%; max-width: 440px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.18); animation: slideUp .25s cubic-bezier(.34,1.56,.64,1); position: relative; }
+        @keyframes slideUp { from{opacity:0;transform:translateY(30px) scale(.95)} to{opacity:1;transform:translateY(0) scale(1)} }
+        .modal-close { position: absolute; top: 12px; z-index: 1; width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,.2); border: none; color: white; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .2s; }
+        [dir="rtl"] .modal-close { left: 12px; }
+        [dir="ltr"] .modal-close { right: 12px; }
+        .modal-close:hover { background: rgba(255,255,255,.35); }
+        .modal-hero { background: linear-gradient(135deg, #059669, #10B981, #34D399); padding: 2.5rem 1.5rem 1.5rem; text-align: center; position: relative; }
+        .modal-avatar { width: 80px; height: 80px; border-radius: 50%; background: rgba(255,255,255,.2); border: 3px solid rgba(255,255,255,.5); display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 800; color: white; margin: 0 auto 1rem; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,.15); }
+        .modal-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .modal-name { font-family: 'Almarai', sans-serif; font-size: 1.3rem; font-weight: 800; color: white; margin-bottom: .25rem; }
+        .modal-stars { font-size: 18px; color: #FCD34D; margin-bottom: .15rem; letter-spacing: 2px; }
+        .modal-rating-text { font-size: 12px; color: rgba(255,255,255,.8); }
+        .modal-body { padding: 1.5rem; display: flex; flex-direction: column; gap: .75rem; }
+        .modal-info-item { display: flex; align-items: center; gap: .75rem; padding: .7rem 1rem; background: #F8FAFC; border-radius: var(--radius-sm); }
+        .modal-info-icon { font-size: 18px; flex-shrink: 0; }
+        .modal-info-label { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+        .modal-info-value { font-size: .9rem; font-weight: 700; color: var(--text); }
+        .modal-actions { display: flex; gap: .75rem; padding: 0 1.5rem 1rem; }
+        .modal-btn { flex: 1; padding: .75rem; border-radius: var(--radius-sm); font-size: .875rem; font-weight: 700; font-family: inherit; cursor: pointer; border: none; transition: all .2s; display: flex; align-items: center; justify-content: center; gap: .5rem; text-decoration: none; }
+        .modal-btn-secondary { background: #F1F5F9; color: var(--text); }
+        .modal-btn-secondary:hover { background: var(--amber-light); color: #92400E; }
+        .modal-btn-primary { background: linear-gradient(135deg, #059669, #10B981); color: white; box-shadow: 0 4px 12px rgba(16,185,129,.3); }
+        .modal-btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(16,185,129,.4); }
+        .modal-report-row { padding: 0 1.5rem 1.5rem; }
+        .btn-report-modal { width: 100%; padding: .65rem; border-radius: var(--radius-sm); border: 1.5px solid var(--red-border); background: var(--red-light); color: var(--red); font-size: .82rem; font-weight: 700; font-family: inherit; cursor: pointer; transition: all .2s; display: flex; align-items: center; justify-content: center; gap: .5rem; }
+        .btn-report-modal:hover { background: var(--red); color: white; }
+
+        /* ══════ REPORT MODAL ══════ */
+        .report-modal-overlay { display: none; position: fixed; inset: 0; background: rgba(15,23,42,.6); backdrop-filter: blur(6px); z-index: 9100; align-items: center; justify-content: center; padding: 1rem; }
+        .report-modal-overlay.open { display: flex; animation: fadeIn .2s ease; }
+        .report-modal { background: var(--surface); border-radius: 20px; width: 100%; max-width: 350px; overflow: hidden; box-shadow: 0 28px 64px rgba(0,0,0,.2); animation: slideUp .25s cubic-bezier(.34,1.56,.64,1); }
+        .report-modal-header { background: linear-gradient(135deg, #DC2626, #EF4444); padding: 1rem; position: relative; }
+        .report-modal-header h3 { font-family: 'Almarai', sans-serif; font-size: 1.1rem; font-weight: 800; color: white; margin-bottom: .25rem; display: flex; align-items: center; gap: .5rem; }
+        .report-modal-header p { font-size: 12px; color: rgba(255,255,255,.85); }
+        .report-close { position: absolute; top: 12px; width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,.2); border: none; color: white; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .2s; }
+        [dir="rtl"] .report-close { left: 12px; }
+        [dir="ltr"] .report-close { right: 12px; }
+        .report-close:hover { background: rgba(255,255,255,.35); }
+        .report-modal-body { padding: 1rem; }
+        .report-target-info { display: flex; align-items: center; gap: .75rem; padding: .85rem 1rem; background: var(--red-light); border: 1px solid var(--red-border); border-radius: var(--radius-sm); margin-bottom: 1.25rem; }
+        .report-target-avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--red), #DC2626); color: white; display: flex; align-items: center; justify-content: center; font-size: .8rem; font-weight: 800; overflow: hidden; flex-shrink: 0; }
+        .report-target-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+        .report-target-name { font-size: .88rem; font-weight: 700; color: var(--red); }
+        .report-target-label { font-size: 11px; color: #9F1239; }
+        .report-section-label { font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: .6rem; text-transform: uppercase; letter-spacing: .04em; }
+        .report-reasons { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 1.25rem; }
+        .report-reason-option { display: flex; align-items: center; gap: 0.3rem; padding: 0.3rem 0.5rem; border: 1.5px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; transition: all .15s; }
+        .report-reason-option:hover { border-color: var(--red-border); background: var(--red-light); }
+        .report-reason-option.selected { border-color: var(--red); background: var(--red-light); }
+        .report-reason-option input[type="radio"] { accent-color: var(--red); width: 16px; height: 16px; flex-shrink: 0; cursor: pointer; }
+        .report-reason-option label { font-size: 0.75rem; color: var(--text); cursor: pointer; font-weight: 500; line-height: 1.3; }
+        .report-reason-option.selected label { color: var(--red); font-weight: 700; }
+        .report-details-label { font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: .4rem; text-transform: uppercase; letter-spacing: .04em; }
+        .report-textarea { width: 100%; padding: .75rem 1rem; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-family: inherit; font-size: .875rem; color: var(--text); background: #FAFAFA; resize: vertical; min-height: 80px; outline: none; transition: all .2s; }
+        .report-textarea:focus { border-color: var(--red); background: var(--surface); box-shadow: 0 0 0 3px rgba(239,68,68,.1); }
+        .report-char-count { font-size: 11px; color: var(--text-light); text-align: end; margin-top: .25rem; }
+        .report-modal-actions { display: flex; gap: .75rem; padding: 0 1.5rem 1.5rem; }
+        .btn-report-cancel { flex: 1; padding: .75rem; border-radius: var(--radius-sm); border: 1.5px solid var(--border); background: var(--surface); color: var(--text-muted); font-size: .875rem; font-weight: 700; font-family: inherit; cursor: pointer; transition: all .2s; }
+        .btn-report-cancel:hover { background: #F1F5F9; }
+        .btn-report-submit { flex: 2; padding: .75rem; border-radius: var(--radius-sm); border: none; background: linear-gradient(135deg, #DC2626, #EF4444); color: white; font-size: .875rem; font-weight: 700; font-family: inherit; cursor: pointer; transition: all .2s; box-shadow: 0 4px 12px rgba(220,38,38,.25); display: flex; align-items: center; justify-content: center; gap: .5rem; }
+        .btn-report-submit:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(220,38,38,.35); }
+        .btn-report-submit:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+        .report-success-state { padding: 2.5rem 1.5rem; text-align: center; }
+        .report-success-icon { font-size: 48px; margin-bottom: 1rem; }
+        .report-success-title { font-family: 'Almarai', sans-serif; font-size: 1.1rem; font-weight: 800; color: var(--text); margin-bottom: .5rem; }
+        .report-success-desc { font-size: .875rem; color: var(--text-muted); }
+
+        /* ══════ SKELETON ══════ */
+        .skeleton-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.25rem; }
+        .skeleton-card { background: var(--surface); border-radius: var(--radius); padding: 1.5rem; border: 1px solid var(--amber-border); display: flex; flex-direction: column; gap: .75rem; min-height: 220px; }
+        .skeleton-line { height: 14px; border-radius: 6px; background: linear-gradient(90deg, #F1F5F9 25%, #E2E8F0 50%, #F1F5F9 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; }
+        .skeleton-line.tall { height: 44px; border-radius: 12px; width: 44px; }
+        .skeleton-line.medium { width: 70%; }
+        .skeleton-line.short { width: 40%; }
+        .skeleton-line.full { width: 100%; }
+        @keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
+        /* ══════ SECTION HEADER ══════ */
+        .section-header { display: flex; justify-content: space-between; align-items: center; }
+        .section-title { font-family: 'Almarai', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: .5rem; }
+        .count-badge { background: var(--amber-light); color: #92400E; padding: 2px 10px; border-radius: var(--radius-full); font-size: 12px; font-weight: 700; border: 1px solid var(--amber-border); }
+
+        /* ══════ EMPTY STATE ══════ */
+        .empty-state { background: var(--surface); border-radius: var(--radius); padding: 5rem 2rem; text-align: center; border: 2px dashed var(--amber-border); }
+        .empty-icon { font-size: 72px; margin-bottom: 1rem; opacity: .25; }
+        .empty-title { font-family: 'Almarai', sans-serif; font-size: 1.4rem; font-weight: 800; color: var(--text); margin-bottom: .5rem; }
+        .empty-desc { font-size: .9rem; color: var(--text-muted); max-width: 380px; margin: 0 auto; }
+
+        /* ══════ TOAST ══════ */
+        .toast { position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--text); color: white; padding: .75rem 1.5rem; border-radius: 10px; font-size: .875rem; font-weight: 600; z-index: 9999; transition: transform .3s ease; pointer-events: none; white-space: nowrap; }
+        .toast.show { transform: translateX(-50%) translateY(0); }
+        .toast.success { background: #059669; }
+        .toast.error { background: #DC2626; }
+        .toast.info { background: #3B82F6; }
+        .toast.offer { background: #7C3AED; }
+
+        /* ══════ RESPONSIVE ══════ */
+        @media(max-width:900px) { .page { grid-template-columns: 1fr; } .sidebar { position: static; } }
+        @media(max-width:640px) { header { padding: 1rem; } .page { padding: 1rem; } .hero { padding: 1.75rem 1.25rem; } .hero h2 { font-size: 1.4rem; } .offers-grid, .skeleton-grid { grid-template-columns: 1fr; } .filter-row { flex-direction: column; align-items: stretch; } .filter-select { min-width: unset; } .live-banner { min-width: 260px; } }
+    </style>
+<!-- FIX 4: Removed duplicate <base target="_blank"> tag (only one allowed per document) -->
+<base target="_blank">
+</head>
+<body>
+
+<!-- ══════ LIVE NOTIFICATION BANNER ══════ -->
+<div class="live-banner" id="liveBanner" onclick="handleBannerClick()">
+    <div class="live-banner-icon" id="liveBannerIcon">📩</div>
+    <div class="live-banner-content">
+        <div class="live-banner-title" id="liveBannerTitle">عرض جديد!</div>
+        <div class="live-banner-sub" id="liveBannerSub">متطوع أرسل لك عرضاً</div>
+    </div>
+    <button class="live-banner-close" onclick="event.stopPropagation();hideBanner()">×</button>
+</div>
+
+<!-- ══════ HEADER ══════ -->
+<header>
+    <div class="header-inner">
+        <a href="dashboard.html" class="logo">
+            <div class="logo-mark">🤝</div>
+            <h1>Sa3dni DZ</h1>
+        </a>
+        <div class="header-right">
+            <!-- REALTIME INDICATOR -->
+            <div class="realtime-indicator" id="realtimeIndicator" title="متصل مباشرة">
+                <div class="realtime-dot"></div>
+                <span id="realtimeLabel">مباشر</span>
+            </div>
+
+            <!-- NOTIFICATIONS -->
+            <div class="dropdown-wrapper" id="notifWrapper">
+                <button class="icon-btn" id="notifBell" onclick="toggleNotifDropdown()" aria-label="Notifications">
+                    🔔
+                    <span class="badge-dot" id="notifBadge">0</span>
+                </button>
+                <div class="notif-dropdown" id="notifDropdown">
+                    <div class="notif-header">
+                        <div class="notif-header-left">
+                            <span>🔔 <span id="notifTitle">الإشعارات</span></span>
+                            <div class="notif-live-pill"><div class="notif-live-dot"></div><span id="notifLiveLabel">مباشر</span></div>
+                        </div>
+                        <span class="notif-mark-all" onclick="markAllRead()" id="markAllBtn">تعليم الكل كمقروء</span>
+                    </div>
+                    <!-- Tabs -->
+                    <div class="notif-tabs">
+                        <div class="notif-tab active" id="tab-all" onclick="setNotifTab('all')">
+                            <span id="tabAllLabel">الكل</span>
+                            <span class="tab-count" id="tabAllCount">0</span>
+                        </div>
+                        <div class="notif-tab" id="tab-offer" onclick="setNotifTab('offer')">
+                            <span id="tabOfferLabel">عروض</span>
+                            <span class="tab-count" id="tabOfferCount">0</span>
+                        </div>
+                        <div class="notif-tab" id="tab-message" onclick="setNotifTab('message')">
+                            <span id="tabMsgLabel">رسائل</span>
+                            <span class="tab-count" id="tabMsgCount">0</span>
+                        </div>
+                        <div class="notif-tab" id="tab-post" onclick="setNotifTab('post')">
+                            <span id="tabPostLabel">طلبات</span>
+                            <span class="tab-count" id="tabPostCount">0</span>
+                        </div>
+                    </div>
+                    <div id="notifList">
+                        <div class="notif-empty"><div class="notif-empty-icon">🔔</div><div id="noNotifsMsg">لا إشعارات</div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MESSAGES -->
+            <a href="messages.html" class="icon-btn" aria-label="Messages" style="position:relative;" id="msgIconBtn">
+                💬
+                <span class="badge-dot" id="messagesBadge">0</span>
+            </a>
+
+            <!-- ROLE BADGE -->
+            <div class="role-badge"><span class="role-badge-dot"></span><span id="roleBadgeLabel">أطلب مساعدة</span></div>
+
+            <!-- LANGUAGE DROPDOWN -->
+            <div class="dropdown-wrapper">
+                <button class="dropdown-btn" id="langBtn" onclick="toggleLang()">
+                    <span id="langFlag">🇩🇿</span>
+                    <span id="langLabel">العربية</span>
+                    <svg class="chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7l5 5 5-5"/></svg>
+                </button>
+                <div class="dropdown-menu" id="langDropdown">
+                    <div class="dropdown-option" id="langOpt-ar" onclick="setLang('ar')">🇩🇿 العربية</div>
+                    <div class="dropdown-option" id="langOpt-fr" onclick="setLang('fr')">🇫🇷 Français</div>
+                    <div class="dropdown-option" id="langOpt-en" onclick="setLang('en')">🇬🇧 English</div>
+                </div>
+            </div>
+
+            <!-- PROFILE AVATAR -->
+            <a href="profile.html" class="user-avatar" id="userAvatarBtn">
+                <span id="userAvatarInitial">؟</span>
+            </a>
+        </div>
+    </div>
+</header>
+
+<!-- ══════ PAGE ══════ -->
+<div class="page">
+    <aside class="sidebar">
+        <nav>
+            <ul class="nav-list">
+                <li class="nav-item"><a href="seeker-home.html" class="nav-link active"><span class="nav-icon">🏠</span><span id="nav_home">الرئيسية</span></a></li>
+                <li class="nav-item"><a href="seeker.html" class="nav-link"><span class="nav-icon">➕</span><span id="nav_create">طلب مساعدة</span></a></li>
+                <li class="nav-item"><a href="my-posts.html?role=seeker" class="nav-link"><span class="nav-icon">📋</span><span data-t="nav_my_requests">طلباتي</span></a></li>
+                <li class="nav-item">
+                    <a href="offers.html" class="nav-link" style="position:relative">
+                        <span class="nav-icon">📩</span>
+                        <span id="nav_my_offers">عروضي المستلمة</span>
+                        <span class="nav-badge" id="navOffersBadge" style="display:none">0</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="messages.html" class="nav-link" style="position:relative">
+                        <span class="nav-icon">💬</span>
+                        <span id="nav_messages">الرسائل</span>
+                        <span class="nav-badge" id="navMsgBadge" style="display:none">0</span>
+                    </a>
+                </li>
+                <li class="nav-item"><a href="profile.html" class="nav-link"><span class="nav-icon">👤</span><span id="nav_profile">ملفي الشخصي</span></a></li>
+                <li class="nav-item"><a href="Settings.html" class="nav-link"><span class="nav-icon">⚙️</span><span id="nav_settings">الإعدادات</span></a></li>
+                <li class="nav-item"><div class="nav-divider"></div></li>
+                <li class="nav-item"><a href="index.html" class="nav-link" onclick="return confirmLogout()"><span class="nav-icon">🚪</span><span id="nav_logout">تسجيل الخروج</span></a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="main">
+        <!-- HERO -->
+        <div class="hero">
+            <div class="hero-realtime">
+                <div class="realtime-indicator" style="background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.3);color:white;">
+                    <div class="realtime-dot" style="background:white;"></div>
+                    <span id="heroLiveLabel">متصل مباشرة</span>
+                </div>
+            </div>
+            <div class="hero-emoji">🛠️</div>
+            <h2 id="pageTitle">عروض الأدوات المتاحة 🛠️</h2>
+            <p id="pageSub">تصفّح جميع الأدوات والمعدات المتاحة من المتطوعين في منطقتك</p>
+        </div>
+
+        <!-- LIVE ACTIVITY STRIP -->
+        <div class="live-activity-strip" id="liveActivityStrip" style="display:none">
+            <div class="live-activity-label">
+                <div class="realtime-dot"></div>
+                <span id="liveActivityLabel">نشاط مباشر</span>
+            </div>
+            <div class="live-activity-scroll">
+                <div class="live-activity-inner" id="liveActivityInner">
+                    <div class="live-activity-msg" id="liveActivityMsg">—</div>
+                </div>
+            </div>
+            <div class="live-activity-count" id="liveActivityCount">0 جديد</div>
+        </div>
+
+        <!-- STATS -->
+        <div class="stats-row">
+            <div class="stat-card"><div class="stat-num" id="statTotal">—</div><div class="stat-label" id="statTotalLabel">أداة متاحة</div></div>
+            <div class="stat-card"><div class="stat-num" id="statFree">—</div><div class="stat-label" id="statFreeLabel">مجاني تماماً</div></div>
+            <div class="stat-card"><div class="stat-num" id="statCities">—</div><div class="stat-label" id="statCitiesLabel">ولاية مغطاة</div></div>
+            <div class="stat-card"><div class="stat-num" id="statNewToday" style="color:#10B981">0</div><div class="stat-label" id="statNewTodayLabel">جديد اليوم</div></div>
+        </div>
+
+        <!-- RECEIVED OFFERS PANEL -->
+        <div class="received-offers-section" id="receivedOffersSection" style="display:none">
+            <div class="received-offers-header">
+                <div class="received-offers-title">📩 <span id="receivedOffersTitle">عروض استلمتها</span></div>
+                <span class="count-badge" id="receivedOffersCount" style="background:#EFF6FF;color:#1D4ED8;border-color:#BFDBFE;">0</span>
+            </div>
+            <div class="received-offers-list" id="receivedOffersList">
+                <div class="received-offers-empty" id="receivedOffersEmpty">لا توجد عروض بعد</div>
+            </div>
+        </div>
+
+        <!-- FILTERS -->
+        <div class="filter-section">
+            <div class="filter-row">
+                <div class="search-wrap" style="flex:2;min-width:200px;">
+                    <input type="text" id="searchInput" placeholder="ابحث في الأدوات..." oninput="applyFilters()">
+                </div>
+                <select class="filter-select" id="categoryFilter" onchange="applyFilters()"></select>
+                <select class="filter-select" id="wilayaFilter" onchange="onWilayaChange()"></select>
+                <select class="filter-select" id="communeFilter" onchange="applyFilters()"></select>
+            </div>
+            <div class="filter-row">
+                <select class="filter-select" id="priceFilter" onchange="applyFilters()"></select>
+                <select class="filter-select" id="availabilityFilter" onchange="applyFilters()"></select>
+                <select class="filter-select" id="ratingFilter" onchange="applyFilters()"></select>
+                <select class="filter-select" id="durationFilter" onchange="applyFilters()"></select>
+                <div class="price-range-group">
+                    <input type="number" id="priceMin" min="0" placeholder="0 دج" oninput="applyFilters()">
+                    <span class="price-range-sep" id="priceRangeSep">—</span>
+                    <input type="number" id="priceMax" min="0" placeholder="∞ دج" oninput="applyFilters()">
+                </div>
+            </div>
+            <div class="active-filters" id="activeFilters"></div>
+        </div>
+
+        <!-- OFFERS SECTION -->
+        <div class="skeleton-grid" id="skeletonGrid">
+            <div class="skeleton-card"><div style="display:flex;gap:.75rem;align-items:center"><div class="skeleton-line tall"></div><div style="flex:1"><div class="skeleton-line medium" style="margin-bottom:8px"></div><div class="skeleton-line short"></div></div></div><div class="skeleton-line full"></div><div class="skeleton-line medium"></div><div style="display:flex;gap:.5rem"><div class="skeleton-line" style="width:70px"></div><div class="skeleton-line" style="width:90px"></div></div></div>
+            <div class="skeleton-card"><div style="display:flex;gap:.75rem;align-items:center"><div class="skeleton-line tall"></div><div style="flex:1"><div class="skeleton-line medium" style="margin-bottom:8px"></div><div class="skeleton-line short"></div></div></div><div class="skeleton-line full"></div><div class="skeleton-line medium"></div><div style="display:flex;gap:.5rem"><div class="skeleton-line" style="width:70px"></div><div class="skeleton-line" style="width:90px"></div></div></div>
+            <div class="skeleton-card"><div style="display:flex;gap:.75rem;align-items:center"><div class="skeleton-line tall"></div><div style="flex:1"><div class="skeleton-line medium" style="margin-bottom:8px"></div><div class="skeleton-line short"></div></div></div><div class="skeleton-line full"></div><div class="skeleton-line medium"></div><div style="display:flex;gap:.5rem"><div class="skeleton-line" style="width:70px"></div><div class="skeleton-line" style="width:90px"></div></div></div>
+        </div>
+
+        <div id="offersSection" style="display:none">
+            <div class="section-header" style="margin-bottom:1rem">
+                <div class="section-title">🛠️ <span id="sectionTitle">عروض الأدوات</span></div>
+                <span class="count-badge" id="offersCount"></span>
+            </div>
+            <div class="offers-grid" id="offersGrid"></div>
+        </div>
+
+        <div class="empty-state" id="emptyState" style="display:none">
+            <div class="empty-icon">🔍</div>
+            <h3 class="empty-title" id="emptyTitle">لا توجد أدوات بعد</h3>
+            <p class="empty-desc" id="emptyDesc">لم يتم نشر أي أدوات حتى الآن. تحقق لاحقاً!</p>
+        </div>
+    </main>
+</div>
+
+<!-- ══════ PROFILE MODAL ══════ -->
+<div class="modal-overlay" id="profileModal" onclick="closeProfileModal(event)">
+    <div class="profile-modal" id="profileModalContent">
+        <button class="modal-close" onclick="closeModal()">×</button>
+        <div class="modal-hero" id="modalHero">
+            <div class="modal-avatar" id="modalAvatar"><span id="modalAvatarInitial">?</span></div>
+            <div class="modal-name" id="modalName">—</div>
+            <div class="modal-stars" id="modalStars">☆☆☆☆☆</div>
+            <div class="modal-rating-text" id="modalRatingText"></div>
+        </div>
+        <div class="modal-body">
+            <div class="modal-info-item"><span class="modal-info-icon">📅</span><div><div class="modal-info-label" id="modalJoinedLabel">انضم في</div><div class="modal-info-value" id="modalJoined">—</div></div></div>
+            <div class="modal-info-item"><span class="modal-info-icon">📋</span><div><div class="modal-info-label" id="modalOffersLabel">إجمالي العروض</div><div class="modal-info-value" id="modalOffersCount">—</div></div></div>
+            <div class="modal-info-item" id="modalLocationItem" style="display:none"><span class="modal-info-icon">📍</span><div><div class="modal-info-label" id="modalLocationLabel">الموقع</div><div class="modal-info-value" id="modalLocation">—</div></div></div>
+        </div>
+        <div class="modal-actions">
+            <button class="modal-btn modal-btn-secondary" id="modalMsgBtn" onclick="goToMessage()">💬 <span id="modalMsgLabel">رسالة</span></button>
+            <a class="modal-btn modal-btn-primary" id="modalProfileLink" href="#">👤 <span id="modalProfileLabel">عرض الملف</span></a>
+        </div>
+        <div class="modal-report-row">
+            <button class="btn-report-modal" id="modalReportBtn" onclick="openReportFromModal()">
+                🚩 <span id="modalReportLabel">الإبلاغ عن هذا المستخدم</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ══════ REPORT MODAL ══════ -->
+<div class="report-modal-overlay" id="reportModal" onclick="closeReportModalOutside(event)">
+    <div class="report-modal">
+        <div class="report-modal-header">
+            <button class="report-close" onclick="closeReportModal()">×</button>
+            <h3>🚩 <span id="reportModalTitle">الإبلاغ عن مستخدم</span></h3>
+            <p id="reportModalSubtitle">ساعدنا في الحفاظ على أمان المجتمع</p>
+        </div>
+        <div id="reportFormState">
+            <div class="report-modal-body">
+                <div class="report-target-info">
+                    <div class="report-target-avatar" id="reportTargetAvatar">?</div>
+                    <div>
+                        <div class="report-target-name" id="reportTargetName">—</div>
+                        <div class="report-target-label" id="reportTargetLabel">المستخدم المُبلَّغ عنه</div>
+                    </div>
+                </div>
+                <div class="report-section-label" id="reportReasonLabel">سبب الإبلاغ</div>
+                <div class="report-reasons" id="reportReasonsList"></div>
+                <div class="report-details-label" id="reportDetailsLabel">تفاصيل إضافية (اختياري)</div>
+                <textarea class="report-textarea" id="reportDetails" maxlength="500" oninput="updateCharCount()"></textarea>
+                <div class="report-char-count"><span id="reportCharCount">0</span>/500</div>
+            </div>
+            <div class="report-modal-actions">
+                <button class="btn-report-cancel" onclick="closeReportModal()" id="reportCancelBtn">إلغاء</button>
+                <button class="btn-report-submit" id="reportSubmitBtn" onclick="submitReport()" disabled>
+                    <span id="reportSubmitLabel">🚩 إرسال البلاغ</span>
+                </button>
+            </div>
+        </div>
+        <div id="reportSuccessState" style="display:none">
+            <div class="report-success-state">
+                <div class="report-success-icon">✅</div>
+                <div class="report-success-title" id="reportSuccessTitle">تم إرسال البلاغ</div>
+                <div class="report-success-desc" id="reportSuccessDesc">شكراً لمساعدتك. سيقوم فريقنا بمراجعة البلاغ.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// ══════════════════════════════════════════════════════
+// CONFIG & GLOBALS
+// ══════════════════════════════════════════════════════
+const SUPABASE_URL = 'https://luxfkqjlslktxclbogrc.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx1eGZrcWpsc2xrdHhjbGJvZ3JjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY2MzAwNjAsImV4cCI6MjA5MjIwNjA2MH0._DIPhex_2XFBzfy_5m63Ql-F9zumZCVoGwwgXjtmAGU';
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let unreadMessageCount = 0;
+let unseenReceivedOfferCount = 0;
+let allOffers = [];
+let allNotifs = [];
+let receivedOffers = [];
+let currentUserId = null;
+let currentUserProfileId = null;
+let currentLang = localStorage.getItem('sa3dni_lang') || 'ar';
+let activeNotifTab = 'all';
+let liveActivityMessages = [];
+let liveNewCount = 0;
+let bannerTimeout = null;
+let bannerQueue = [];
+let bannerShowing = false;
+let activeModalHelper = null;
+let reportTarget = { helperAuthId: null, helperProfileId: null, helperName: '', helperAvatar: '', offerId: null };
+let selectedReportReason = null;
+
+// Track post IDs owned by the current seeker to prevent double-firing in realtime
+let seekerPostIds = new Set();
+
+let channels = {};
+
+// ══════════════════════════════════════════════════════
+// AUTH
+// ══════════════════════════════════════════════════════
+async function checkAuth() {
+    const { data: { user } } = await db.auth.getUser();
+    if (!user) { window.location.href = 'index.html'; return null; }
+    const { data: profile } = await db.from('profiles').select('id,auth_user_id,full_name,role,is_banned,avatar_url').eq('auth_user_id', user.id).maybeSingle();
+    if (!profile) { window.location.href = 'index.html'; return null; }
+    if (profile.is_banned) { await db.auth.signOut(); window.location.href = 'banned.html'; return null; }
+    return { user, profile };
+}
+
+function watchBanStatus(authUserId) {
+    channels['ban'] = db.channel('ban-watch-' + authUserId)
+        .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'profiles', filter: `auth_user_id=eq.${authUserId}` },
+            async (payload) => { if (payload.new.is_banned) { await db.auth.signOut(); window.location.href = 'banned.html'; } })
+        .subscribe();
+}
+
+// ══════════════════════════════════════════════════════
+// CONSTANTS
+// ══════════════════════════════════════════════════════
+const WILAYAS = ["أدرار","الشلف","الأغواط","أم البواقي","باتنة","بجاية","بسكرة","بشار","البليدة","البويرة","تمنراست","تبسة","تلمسان","تيارت","تيزي وزو","الجزائر","الجلفة","جيجل","سطيف","سعيدة","سكيكدة","سيدي بلعباس","عنابة","قالمة","قسنطينة","المدية","مستغانم","المسيلة","معسكر","ورقلة","وهران","البيض","إليزي","برج بوعريريج","بومرداس","الطارف","تندوف","تيسمسيلت","الوادي","خنشلة","سوق أهراس","تيبازة","ميلة","عين الدفلى","النعامة","عين تموشنت","غرداية","غليزان","المغير","المنيعة","أولاد جلال","برج باجي مختار","بني عباس","تيميمون","تقرت","جانت","عين صالح","عين قزام"];
+const COMMUNES_BY_WILAYA = {"تلمسان":["تلمسان","وهران","سيدي بوسعيد","مغنية","غزاوت","بني صاف","رمشي","فلاوسن","سبدو","بني سنوس","عين فزة","الغزوات","حمام بوغرارة","الفحول"],"وهران":["وهران","عين الترك","مرسى الكبير","أرزيو","بطيوة","سيق","خميستي","تاوغريت","حاسي مفسوخ","بوتليليس"],"الجزائر":["باب الوادي","الحراش","الأبيار","بئر مراد رايس","درارية","بوزريعة","المحمدية","القبة","بلكور","الكاليتوس","رويبة","دالي إبراهيم"],"قسنطينة":["قسنطينة","الخروب","عين سمارة","حامة بوزيان","ابن باديس","زيغود يوسف","ديدوش مراد","هير مرزوق"],"عنابة":["عنابة","سرايدي","البوني","برحال","الشط","عين الباردة"],"بجاية":["بجاية","تيشي","خربة","أوقاس","شمسة","فرقان","سيدي عيش"],"سطيف":["سطيف","عين الكبيرة","الأربعاء","عين ولمان","أيت نواث","قجال","بئر العرش"]};
+
+const TRANSLATIONS = {
+    ar: {
+        dir:'rtl',lang:'ar',flag:'🇩🇿',label:'العربية',role_seeker:'أطلب مساعدة',
+        nav_home:'الرئيسية',nav_create:'طلب مساعدة',nav_my_requests:'طلباتي',
+        nav_my_offers:'عروضي المستلمة',nav_messages:'الرسائل',nav_profile:'ملفي الشخصي',
+        nav_settings:'الإعدادات',nav_logout:'تسجيل الخروج',logout_confirm:'هل تريد تسجيل الخروج؟',
+        page_title:'عروض الأدوات المتاحة 🛠️',page_sub:'تصفّح جميع الأدوات والمعدات المتاحة من المتطوعين في منطقتك',
+        stat_total:'أداة متاحة',stat_free:'مجاني تماماً',stat_cities:'ولاية مغطاة',stat_new_today:'جديد اليوم',
+        section_title:'عروض الأدوات',label_free:'مجاني 🎁',label_paid:'بمقابل رمزي',
+        btn_contact:'📞 تواصل',btn_msg:'💬 رسالة',
+        empty_title:'لا توجد أدوات بعد',empty_desc:'لم يتم نشر أي أدوات حتى الآن. تحقق لاحقاً!',
+        offers_count:'أداة',notif_title:'الإشعارات',mark_all:'تعليم الكل كمقروء',no_notifs:'لا إشعارات',
+        ago_min:'د',ago_hr:'س',ago_day:'ي',no_phone:'لا يوجد رقم هاتف',
+        helper_unknown:'غير معروف',no_rating:'بدون تقييم',free_word:'مجاني',
+        search_ph:'ابحث في الأدوات...',all_cats:'كل التصنيفات',all_wilayas:'كل الولايات',
+        all_communes:'كل البلديات',all_prices:'كل الأنواع',free_only:'مجاني فقط',paid_only:'بمقابل فقط',
+        all_avail:'كل التوافر',avail_morning:'🌅 الصباح',avail_afternoon:'☀️ بعد الظهر',
+        avail_evening:'🌙 المساء',avail_weekend:'📅 نهاية الأسبوع',avail_flexible:'🔄 مرن',
+        all_ratings:'كل التقييمات',rating_4plus:'★ 4+ نجوم',rating_3plus:'★ 3+ نجوم',rating_any:'بتقييم فقط',
+        all_durations:'كل المدد',dur_day:'يومي',dur_week:'أسبوعي',dur_month:'شهري',dur_hour:'بالساعة',dur_short:'قصير المدة',
+        clear_all:'مسح الكل',
+        active_filter_cat:'التصنيف',active_filter_wilaya:'الولاية',active_filter_commune:'البلدية',
+        active_filter_price:'النوع',active_filter_avail:'التوافر',active_filter_rating:'التقييم',
+        active_filter_price_range:'السعر',active_filter_duration:'المدة',
+        cat_repair:'صيانة',cat_transport:'نقل',cat_tutoring:'تعليم',cat_health:'صحة',cat_food:'طعام',
+        cat_tech:'تقنية',cat_manual:'أعمال يدوية',cat_construction:'معدات بناء',cat_farming:'معدات فلاحية',
+        cat_animals:'مستلزمات حيوانات',cat_sports:'معدات رياضية',cat_cleaning:'أدوات تنظيف',
+        cat_mechanical:'أدوات ميكانيكية',cat_electrical:'أدوات كهربائية',cat_safety:'معدات سلامة',
+        cat_outdoor:'معدات خارجية',cat_camping:'معدات تخييم',cat_tools:'أدوات إصلاح',cat_eco:'أدوات صديقة للبيئة',cat_other:'أخرى',
+        modal_joined:'انضم في',modal_offers_count:'إجمالي العروض',modal_location:'الموقع',
+        modal_msg:'رسالة',modal_profile:'عرض الملف',modal_report:'الإبلاغ عن هذا المستخدم',
+        label_negotiable:'قابل للتفاوض',label_new:'جديد',
+        realtime_live:'مباشر',live_activity_label:'نشاط مباشر',hero_live:'متصل مباشرة',
+        tab_all:'الكل',tab_offers:'عروض',tab_messages:'رسائل',tab_posts:'طلبات',
+        received_offers_title:'عروض استلمتها',received_offers_empty:'لا توجد عروض بعد',
+        banner_new_offer:'عرض جديد وصلك!',banner_new_message:'رسالة جديدة!',banner_new_post:'طلب جديد نُشر',
+        live_new_count:'جديد',
+        report_modal_title:'الإبلاغ عن مستخدم',report_modal_subtitle:'ساعدنا في الحفاظ على أمان المجتمع',
+        report_target_label:'المستخدم المُبلَّغ عنه',report_reason_label:'سبب الإبلاغ',
+        report_details_label:'تفاصيل إضافية (اختياري)',report_cancel:'إلغاء',report_submit:'🚩 إرسال البلاغ',
+        report_submitting:'جارٍ الإرسال...',report_success_title:'تم إرسال البلاغ',
+        report_success_desc:'شكراً لمساعدتك في الحفاظ على أمان المجتمع. سيقوم فريقنا بمراجعة البلاغ.',
+        report_err_login:'يجب تسجيل الدخول أولاً',report_err_self:'لا يمكنك الإبلاغ عن نفسك',
+        report_err_reason:'يرجى اختيار سبب الإبلاغ',report_err_failed:'فشل إرسال البلاغ، حاول مرة أخرى',
+        report_err_duplicate:'لقد أبلغت عن هذا المستخدم من قبل',
+        report_reason_fraud:'احتيال أو نصب',report_reason_harassment:'مضايقة أو تحرش',
+        report_reason_fake:'حساب مزيف أو معلومات كاذبة',report_reason_inappropriate:'محتوى غير لائق',
+        report_reason_scam:'عرض احتيالي أو مزيف',report_reason_spam:'إرسال رسائل مزعجة',report_reason_other:'سبب آخر',
+    },
+    fr: {
+        dir:'ltr',lang:'fr',flag:'🇫🇷',label:'Français',role_seeker:"Demande d'aide",
+        nav_home:'Accueil',nav_create:'Demander',nav_my_requests:'Mes demandes',
+        nav_my_offers:'Offres reçues',nav_messages:'Messages',nav_profile:'Mon profil',
+        nav_settings:'Paramètres',nav_logout:'Se déconnecter',logout_confirm:'Voulez-vous vous déconnecter ?',
+        page_title:'Outils disponibles 🛠️',page_sub:'Parcourez tous les outils proposés par les bénévoles de votre région',
+        stat_total:'outil disponible',stat_free:'gratuit',stat_cities:'wilaya couverte',stat_new_today:'nouveaux today',
+        section_title:"Offres d'outils",label_free:'Gratuit 🎁',label_paid:'Contribution symbolique',
+        btn_contact:'📞 Contacter',btn_msg:'💬 Message',
+        empty_title:'Aucun outil disponible',empty_desc:"Aucun outil publié pour l'instant. Revenez plus tard !",
+        offers_count:'outil',notif_title:'Notifications',mark_all:'Tout marquer lu',no_notifs:'Aucune notification',
+        ago_min:'m',ago_hr:'h',ago_day:'j',no_phone:'Pas de numéro',
+        helper_unknown:'Inconnu',no_rating:'Pas de note',free_word:'Gratuit',
+        search_ph:'Rechercher un outil...',all_cats:'Toutes les catégories',all_wilayas:'Toutes les wilayas',
+        all_communes:'Toutes les communes',all_prices:'Tous les types',free_only:'Gratuit seulement',paid_only:'Payant seulement',
+        all_avail:'Toute disponibilité',avail_morning:'🌅 Matin',avail_afternoon:'☀️ Après-midi',
+        avail_evening:'🌙 Soir',avail_weekend:'📅 Week-end',avail_flexible:'🔄 Flexible',
+        all_ratings:'Toutes les notes',rating_4plus:'★ 4+ étoiles',rating_3plus:'★ 3+ étoiles',rating_any:'Avec note seulement',
+        all_durations:'Toutes les durées',dur_day:'Par jour',dur_week:'Par semaine',dur_month:'Par mois',dur_hour:'Par heure',dur_short:'Courte durée',
+        clear_all:'Effacer tout',
+        active_filter_cat:'Catégorie',active_filter_wilaya:'Wilaya',active_filter_commune:'Commune',
+        active_filter_price:'Type',active_filter_avail:'Disponibilité',active_filter_rating:'Note',
+        active_filter_price_range:'Prix',active_filter_duration:'Durée',
+        cat_repair:'Réparation',cat_transport:'Transport',cat_tutoring:'Éducation',cat_health:'Santé',cat_food:'Nourriture',
+        cat_tech:'Technologie',cat_manual:'Travaux manuels',cat_construction:'Construction',cat_farming:'Agriculture',
+        cat_animals:'Animaux',cat_sports:'Sport',cat_cleaning:'Nettoyage',cat_mechanical:'Mécanique',
+        cat_electrical:'Électrique',cat_safety:'Sécurité',cat_outdoor:'Extérieur',cat_camping:'Camping',
+        cat_tools:'Outils',cat_eco:'Écologique',cat_other:'Autre',
+        modal_joined:'Inscrit en',modal_offers_count:'Total des offres',modal_location:'Localisation',
+        modal_msg:'Message',modal_profile:'Voir profil',modal_report:'Signaler cet utilisateur',
+        label_negotiable:'Négociable',label_new:'Nouveau',
+        realtime_live:'En direct',live_activity_label:'Activité en direct',hero_live:'Connecté en direct',
+        tab_all:'Tout',tab_offers:'Offres',tab_messages:'Messages',tab_posts:'Demandes',
+        received_offers_title:'Offres reçues',received_offers_empty:'Aucune offre pour l\'instant',
+        banner_new_offer:'Nouvelle offre reçue!',banner_new_message:'Nouveau message!',banner_new_post:'Nouvelle demande publiée',
+        live_new_count:'nouveau',
+        report_modal_title:'Signaler un utilisateur',report_modal_subtitle:'Aidez-nous à maintenir la sécurité de la communauté',
+        report_target_label:'Utilisateur signalé',report_reason_label:'Motif du signalement',
+        report_details_label:'Détails supplémentaires (optionnel)',report_cancel:'Annuler',report_submit:'🚩 Envoyer le signalement',
+        report_submitting:'Envoi en cours...',report_success_title:'Signalement envoyé',
+        report_success_desc:"Merci d'avoir aidé à maintenir la sécurité. Notre équipe examinera le signalement.",
+        report_err_login:'Veuillez vous connecter',report_err_self:'Vous ne pouvez pas vous signaler vous-même',
+        report_err_reason:'Veuillez choisir un motif',report_err_failed:"Échec de l'envoi, réessayez",
+        report_err_duplicate:'Vous avez déjà signalé cet utilisateur',
+        report_reason_fraud:'Fraude ou arnaque',report_reason_harassment:'Harcèlement ou abus',
+        report_reason_fake:'Faux profil ou fausses informations',report_reason_inappropriate:'Contenu inapproprié',
+        report_reason_scam:'Offre frauduleuse',report_reason_spam:'Spam ou messages non sollicités',report_reason_other:'Autre motif',
+    },
+    en: {
+        dir:'ltr',lang:'en',flag:'🇬🇧',label:'English',role_seeker:'Seeking Help',
+        nav_home:'Home',nav_create:'Request Help',nav_my_requests:'My Requests',
+        nav_my_offers:'Received Offers',nav_messages:'Messages',nav_profile:'My Profile',
+        nav_settings:'Settings',nav_logout:'Log out',logout_confirm:'Do you want to log out?',
+        page_title:'Available Tools 🛠️',page_sub:'Browse all tools and equipment offered by volunteers in your area',
+        stat_total:'tool available',stat_free:'free',stat_cities:'wilaya covered',stat_new_today:'new today',
+        section_title:'Tool Offers',label_free:'Free 🎁',label_paid:'Small contribution',
+        btn_contact:'📞 Contact',btn_msg:'💬 Message',
+        empty_title:'No tools yet',empty_desc:'No tools posted yet. Check back later!',
+        offers_count:'tool',notif_title:'Notifications',mark_all:'Mark all read',no_notifs:'No notifications',
+        ago_min:'m',ago_hr:'h',ago_day:'d',no_phone:'No phone number',
+        helper_unknown:'Unknown',no_rating:'No rating',free_word:'Free',
+        search_ph:'Search tools...',all_cats:'All Categories',all_wilayas:'All Wilayas',
+        all_communes:'All Communes',all_prices:'All Types',free_only:'Free only',paid_only:'Paid only',
+        all_avail:'All Availability',avail_morning:'🌅 Morning',avail_afternoon:'☀️ Afternoon',
+        avail_evening:'🌙 Evening',avail_weekend:'📅 Weekend',avail_flexible:'🔄 Flexible',
+        all_ratings:'All Ratings',rating_4plus:'★ 4+ stars',rating_3plus:'★ 3+ stars',rating_any:'Rated only',
+        all_durations:'All Durations',dur_day:'Per day',dur_week:'Per week',dur_month:'Per month',dur_hour:'Per hour',dur_short:'Short term',
+        clear_all:'Clear all',
+        active_filter_cat:'Category',active_filter_wilaya:'Wilaya',active_filter_commune:'Commune',
+        active_filter_price:'Type',active_filter_avail:'Availability',active_filter_rating:'Rating',
+        active_filter_price_range:'Price',active_filter_duration:'Duration',
+        cat_repair:'Repair',cat_transport:'Transport',cat_tutoring:'Tutoring',cat_health:'Health',cat_food:'Food',
+        cat_tech:'Tech',cat_manual:'Manual Work',cat_construction:'Construction',cat_farming:'Farming',
+        cat_animals:'Animals',cat_sports:'Sports',cat_cleaning:'Cleaning',cat_mechanical:'Mechanical',
+        cat_electrical:'Electrical',cat_safety:'Safety',cat_outdoor:'Outdoor',cat_camping:'Camping',
+        cat_tools:'Tools',cat_eco:'Eco Tools',cat_other:'Other',
+        modal_joined:'Joined',modal_offers_count:'Total offers',modal_location:'Location',
+        modal_msg:'Message',modal_profile:'View Profile',modal_report:'Report this user',
+        label_negotiable:'Negotiable',label_new:'New',
+        realtime_live:'Live',live_activity_label:'Live activity',hero_live:'Connected live',
+        tab_all:'All',tab_offers:'Offers',tab_messages:'Messages',tab_posts:'Requests',
+        received_offers_title:'Received Offers',received_offers_empty:'No offers yet',
+        banner_new_offer:'New offer received!',banner_new_message:'New message!',banner_new_post:'New request posted',
+        live_new_count:'new',
+        report_modal_title:'Report a user',report_modal_subtitle:'Help us keep the community safe',
+        report_target_label:'Reported user',report_reason_label:'Reason for report',
+        report_details_label:'Additional details (optional)',report_cancel:'Cancel',report_submit:'🚩 Submit report',
+        report_submitting:'Submitting...',report_success_title:'Report submitted',
+        report_success_desc:'Thank you for helping keep the community safe. Our team will review the report.',
+        report_err_login:'Please log in first',report_err_self:'You cannot report yourself',
+        report_err_reason:'Please select a reason',report_err_failed:'Failed to submit, please try again',
+        report_err_duplicate:'You have already reported this user',
+        report_reason_fraud:'Fraud or scam',report_reason_harassment:'Harassment or abuse',
+        report_reason_fake:'Fake profile or false information',report_reason_inappropriate:'Inappropriate content',
+        report_reason_scam:'Fraudulent offer',report_reason_spam:'Spam or unsolicited messages',report_reason_other:'Other reason',
+    }
+};
+
+const REPORT_REASONS = ['fraud','harassment','fake','inappropriate','scam','spam','other'];
+
+// ══════════════════════════════════════════════════════
+// SEEN OFFERS HELPERS
+// ══════════════════════════════════════════════════════
+function getSeenReceivedKey() {
+    return 'sa3dni_seen_received_' + (currentUserId || 'guest');
+}
+function saveSeenReceivedIds(idsSet) {
+    localStorage.setItem(getSeenReceivedKey(), JSON.stringify([...idsSet]));
+}
+function getSeenReceivedIds() {
+    try {
+        return new Set(JSON.parse(localStorage.getItem(getSeenReceivedKey()) || '[]'));
+    } catch {
+        return new Set();
+    }
+}
+
+// FIX 3: updateReceivedOffersBadge now correctly computes unseen count
+// by reading the SAVED seen-set (not a newly-built one) and comparing against receivedOffers.
+function updateReceivedOffersBadge() {
+    const seen = getSeenReceivedIds();
+    const unseen = receivedOffers.filter(o => !seen.has(String(o.id))).length;
+    setBadge('navOffersBadge', unseen);
+}
+
+const CATEGORY_ICONS = {repair:'🔧',transport:'🚗',tutoring:'📚',health:'💊',food:'🍽️',tech:'💻',manual:'💪',other:'📦',construction:'🏗️',farming:'🌾',animals:'🐾',sports:'⚽',cleaning:'🧹',mechanical:'⚙️',electrical:'⚡',safety:'🦺',outdoor:'🏕️',camping:'⛺',tools:'🛠️',eco:'♻️'};
+const CATEGORY_KEYS = ['repair','transport','tutoring','health','food','tech','manual','construction','farming','animals','sports','cleaning','mechanical','electrical','safety','outdoor','camping','tools','eco','other'];
+const AVAIL_KEYS = ['morning','afternoon','evening','weekend','flexible'];
+const DURATION_KEYS = ['day','week','month','hour','short'];
+
+function T(k) { return (TRANSLATIONS[currentLang]||TRANSLATIONS.ar)[k] || k; }
+function escapeHTML(v) { return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c])); }
+function escapeAttr(v) { return escapeHTML(v).replace(/`/g,'&#096;'); }
+
+// ══════════════════════════════════════════════════════
+// TOAST
+// ══════════════════════════════════════════════════════
+let _toastTimer;
+function showToast(msg, type='') {
+    const el = document.getElementById('toast');
+    el.textContent = msg; el.className = 'toast show' + (type?' '+type:'');
+    clearTimeout(_toastTimer);
+    _toastTimer = setTimeout(() => { el.className = 'toast'; }, 3500);
+}
+
+// ══════════════════════════════════════════════════════
+// LIVE BANNER
+// ══════════════════════════════════════════════════════
+let _bannerNavTarget = '#';
+function showBanner(icon, title, sub, type='', navTarget='#') {
+    bannerQueue.push({ icon, title, sub, type, navTarget });
+    if (!bannerShowing) processNextBanner();
+}
+function processNextBanner() {
+    if (!bannerQueue.length) { bannerShowing = false; return; }
+    bannerShowing = true;
+    const { icon, title, sub, type, navTarget } = bannerQueue.shift();
+    _bannerNavTarget = navTarget;
+    document.getElementById('liveBannerIcon').textContent = icon;
+    document.getElementById('liveBannerTitle').textContent = title;
+    document.getElementById('liveBannerSub').textContent = sub;
+    const banner = document.getElementById('liveBanner');
+    banner.className = 'live-banner show' + (type?' type-'+type:'');
+    clearTimeout(bannerTimeout);
+    bannerTimeout = setTimeout(() => { hideBanner(); }, 5000);
+}
+function hideBanner() {
+    document.getElementById('liveBanner').classList.remove('show');
+    clearTimeout(bannerTimeout);
+    setTimeout(() => { bannerShowing = false; processNextBanner(); }, 400);
+}
+function handleBannerClick() { hideBanner(); if (_bannerNavTarget&&_bannerNavTarget!=='#') window.location.href = _bannerNavTarget; }
+
+// ══════════════════════════════════════════════════════
+// LIVE ACTIVITY STRIP
+// ══════════════════════════════════════════════════════
+function pushLiveActivity(msg) {
+    liveNewCount++;
+    liveActivityMessages.unshift(msg);
+    if (liveActivityMessages.length > 20) liveActivityMessages.pop();
+    const strip = document.getElementById('liveActivityStrip');
+    strip.style.display = 'flex';
+    document.getElementById('liveActivityMsg').textContent = msg;
+    document.getElementById('liveActivityCount').textContent = liveNewCount + ' ' + T('live_new_count');
+    const inner = document.getElementById('liveActivityInner');
+    inner.style.transform = 'translateY(-100%)';
+    setTimeout(() => { inner.style.transform = 'translateY(0)'; }, 50);
+}
+
+// ══════════════════════════════════════════════════════
+// NOTIFICATION TABS
+// ══════════════════════════════════════════════════════
+function setNotifTab(tab) {
+    activeNotifTab = tab;
+    ['all','offer','message','post'].forEach(t => {
+        document.getElementById('tab-'+t).classList.toggle('active', t === tab);
+    });
+    renderNotifications();
+}
+
+function getNotifType(n) {
+    const msg = String(n.message||'').toLowerCase();
+    if (msg.includes('عرض') || msg.includes('offer') || msg.includes('offre')) return 'offer';
+    if (msg.includes('رسالة') || msg.includes('message')) return 'message';
+    if (msg.includes('طلب') || msg.includes('request') || msg.includes('demande')) return 'post';
+    return n.type || 'other';
+}
+
+function getNotifIcon(type) {
+    if (type === 'offer') return '📩';
+    if (type === 'message') return '💬';
+    if (type === 'post') return '📋';
+    return '🔔';
+}
+
+// ══════════════════════════════════════════════════════
+// NOTIFICATIONS
+// ══════════════════════════════════════════════════════
+function toggleNotifDropdown() { document.getElementById('notifDropdown').classList.toggle('open'); }
+
+function renderNotifications() {
+    const badge = document.getElementById('notifBadge');
+    const listEl = document.getElementById('notifList');
+    const unread = allNotifs.filter(n => !n.is_read).length;
+    badge.style.display = unread > 0 ? 'inline' : 'none';
+    badge.textContent = unread > 9 ? '9+' : unread;
+
+    const offerNotifs = allNotifs.filter(n => getNotifType(n) === 'offer');
+    const msgNotifs = allNotifs.filter(n => getNotifType(n) === 'message');
+    const postNotifs = allNotifs.filter(n => getNotifType(n) === 'post');
+    document.getElementById('tabAllCount').textContent = allNotifs.length;
+    document.getElementById('tabOfferCount').textContent = offerNotifs.length;
+    document.getElementById('tabMsgCount').textContent = msgNotifs.length;
+    document.getElementById('tabPostCount').textContent = postNotifs.length;
+
+    let filtered = allNotifs;
+    if (activeNotifTab === 'offer') filtered = offerNotifs;
+    else if (activeNotifTab === 'message') filtered = msgNotifs;
+    else if (activeNotifTab === 'post') filtered = postNotifs;
+
+    if (!filtered.length) {
+        listEl.innerHTML = `<div class="notif-empty"><div class="notif-empty-icon">🔔</div><div>${T('no_notifs')}</div></div>`;
+        return;
+    }
+    listEl.innerHTML = filtered.map(n => {
+        const type = getNotifType(n);
+        const icon = getNotifIcon(type);
+        return `<div class="notif-item ${n.is_read?'':'unread'} ${n._isNew?'new-flash':''}" onclick="openNotification('${escapeAttr(n.id)}','${escapeAttr(n.post_id||'')}','${type}')">
+            <div class="notif-dot-indicator${n.is_read?' read':''}"></div>
+            <div class="notif-icon-type">${icon}</div>
+            <div class="notif-content">
+                <div class="notif-msg">${escapeHTML(n.message||'')}</div>
+                <div class="notif-time">${timeAgo(n.created_at)}</div>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+async function openNotification(notifId, postId, type) {
+    const notif = allNotifs.find(n => String(n.id) === String(notifId));
+    if (!notif?._local) {
+        await db.from('notifications').update({ is_read: true }).eq('id', notifId);
+    }
+    allNotifs = allNotifs.map(n =>
+        String(n.id) === String(notifId) ? { ...n, is_read: true, _isNew: false } : n
+    );
+    renderNotifications();
+    document.getElementById('notifDropdown').classList.remove('open');
+    if (type === 'message') window.location.href = 'messages.html';
+    else if (postId && postId !== 'null') window.location.href = `offers.html?request=${encodeURIComponent(postId)}`;
+    else window.location.href = 'offers.html';
+}
+
+async function markAllRead() {
+    if (!currentUserId) return;
+    await db.from('notifications').update({ is_read: true }).eq('recipient_id', currentUserId).eq('is_read', false);
+    allNotifs = allNotifs.map(n => ({ ...n, is_read: true, _isNew: false }));
+    renderNotifications();
+}
+
+async function loadNotifications(userId) {
+    const { data, error } = await db.from('notifications').select('id,recipient_id,sender_id,post_id,message,is_read,created_at,type').eq('recipient_id', userId).order('created_at', { ascending: false }).limit(50);
+    if (error) { console.error('Notif:', error.message); return; }
+    allNotifs = (data || []).map(n => ({ ...n, _isNew: false }));
+    renderNotifications();
+}
+
+// ══════════════════════════════════════════════════════
+// REALTIME SUBSCRIPTIONS
+// ══════════════════════════════════════════════════════
+function startRealtimeSubscriptions(userId, profileId) {
+    channels['notif'] = db.channel('notif-seeker-' + userId)
+        .on('postgres_changes', {
+            event: 'INSERT', schema: 'public', table: 'notifications',
+            filter: `recipient_id=eq.${userId}`
+        }, payload => {
+            const notif = { ...payload.new, _isNew: true };
+            allNotifs = [notif, ...allNotifs];
+            renderNotifications();
+            const bell = document.getElementById('notifBell');
+            bell.classList.remove('has-new');
+            void bell.offsetWidth;
+            bell.classList.add('has-new');
+            setTimeout(() => bell.classList.remove('has-new'), 1000);
+            const type = getNotifType(notif);
+            const icon = getNotifIcon(type);
+            let bannerTitle = T('banner_new_offer');
+            // Include post_id in navTarget so offers.html scrolls to the right card
+            let navTarget = notif.post_id ? `offers.html?request=${encodeURIComponent(notif.post_id)}` : 'offers.html';
+            if (type === 'message') { bannerTitle = T('banner_new_message'); navTarget = 'messages.html'; }
+            else if (type === 'post') { bannerTitle = T('banner_new_post'); navTarget = 'my-posts.html?role=seeker'; }
+            showBanner(icon, bannerTitle, String(notif.message||'').slice(0,80), type, navTarget);
+            pushLiveActivity(icon + ' ' + String(notif.message||'').slice(0,60));
+            animateBadgeBump('notifBadge');
+        })
+        .subscribe();
+
+    // FIX 3: channels['offers'] handles NEW public offers (not for the seeker's own posts).
+    // It skips offers that belong to the seeker's own posts to prevent double-firing
+    // with the channels['received'] handler below.
+    channels['offers'] = db.channel('new-offers-live')
+        .on('postgres_changes', {
+            event: 'INSERT', schema: 'public', table: 'help_offers'
+        }, async payload => {
+            const newOffer = payload.new;
+            if (!newOffer || !['tool','service'].includes(newOffer.offer_type||'')) return;
+
+            // FIX 3: Skip offers directed at the seeker's own posts — those are
+            // handled exclusively by channels['received'] to prevent duplicate banners.
+            if (newOffer.post_id && seekerPostIds.has(String(newOffer.post_id))) return;
+
+            let enriched = { ...newOffer, _helperName:'', _helperAvatar:'', _helperProfileId:null, _helperRating:null, _helperRatingCount:0, _isNewCard: true };
+            if (newOffer.helper_id) {
+                const { data: hp } = await db.from('profiles').select('id,full_name,avatar_url').eq('auth_user_id', newOffer.helper_id).maybeSingle();
+                if (hp) { enriched._helperName = hp.full_name||''; enriched._helperAvatar = hp.avatar_url||''; enriched._helperProfileId = hp.id; }
+            }
+            allOffers = [enriched, ...allOffers];
+            updateStats(allOffers);
+            updateNewTodayCount();
+            applyFilters();
+            setTimeout(() => {
+                const firstCard = document.querySelector('.offer-card');
+                if (firstCard) firstCard.classList.add('card-new');
+            }, 100);
+            pushLiveActivity('🛠️ ' + T('section_title') + ': ' + (enriched.title||'').slice(0,40));
+            showToast('🛠️ ' + (enriched.title||T('section_title')), 'offer');
+        })
+        .subscribe();
+
+    if (profileId) {
+        channels['messages'] = db.channel('msg-seeker-' + profileId)
+            .on('postgres_changes', {
+                event: 'INSERT', schema: 'public', table: 'messages'
+            }, async payload => {
+                const msg = payload.new;
+                if (!msg || msg.sender_id === profileId) return;
+                const { data: conv } = await db.from('conversations').select('id').or(`participant_a.eq.${profileId},participant_b.eq.${profileId}`).eq('id', msg.conversation_id).maybeSingle();
+                if (!conv) return;
+                loadMessagesBadge(userId);
+                showBanner('💬', T('banner_new_message'), String(msg.content||'').slice(0,70), 'message', 'messages.html');
+                pushLiveActivity('💬 ' + String(msg.content||'').slice(0,60));
+                animateBadgeBump('messagesBadge');
+                updateNavBadge('navMsgBadge');
+            })
+            .subscribe();
+    }
+
+    // FIX 3: channels['received'] handles offers on the seeker's OWN posts exclusively.
+    // It also adds the new offer to allOffers so the grid stays up to date.
+    channels['received'] = db.channel('received-offers-' + userId)
+        .on('postgres_changes', {
+            event: 'INSERT', schema: 'public', table: 'help_offers'
+        }, async payload => {
+            const offer = payload.new;
+            if (!offer?.post_id) return;
+            // Only process if this offer targets one of the seeker's own posts
+            if (!seekerPostIds.has(String(offer.post_id))) return;
+            // Skip own offers
+            if (offer.helper_id === userId) return;
+
+            let helperName = T('helper_unknown');
+            let helperAvatar = '';
+            let helperProfileId = null;
+            if (offer.helper_id) {
+                const { data: hp } = await db.from('profiles').select('id,full_name,avatar_url').eq('auth_user_id', offer.helper_id).maybeSingle();
+                if (hp?.full_name) helperName = hp.full_name;
+                if (hp?.avatar_url) helperAvatar = hp.avatar_url;
+                if (hp?.id) helperProfileId = hp.id;
+            }
+
+            // Add to received offers panel
+            const postTitle = receivedOffers.find(o => o.post_id === offer.post_id)?._postTitle || '';
+            const enrichedOffer = { ...offer, _postTitle: postTitle, _helperName: helperName, _isNew: true };
+            receivedOffers = [enrichedOffer, ...receivedOffers];
+            renderReceivedOffers();
+
+            // Also add to the main offers grid if it's a tool/service type
+            if (['tool','service'].includes(offer.offer_type||'')) {
+                const gridOffer = {
+                    ...offer,
+                    _helperAuthId: offer.helper_id||null,
+                    _helperName: helperName,
+                    _helperAvatar: helperAvatar,
+                    _helperProfileId: helperProfileId,
+                    _helperRating: null,
+                    _helperRatingCount: 0,
+                    _isNewCard: true
+                };
+                allOffers = [gridOffer, ...allOffers];
+                updateStats(allOffers);
+                updateNewTodayCount();
+                applyFilters();
+            }
+
+            showBanner('📩', T('banner_new_offer'), `${helperName} — ${(postTitle||offer.title||'').slice(0,40)}`, 'offer', 'offers.html?request=' + offer.post_id);
+            pushLiveActivity('📩 ' + helperName + ' → ' + (postTitle||offer.title||'').slice(0,40));
+            updateNavBadge('navOffersBadge');
+            animateBadgeBump('notifBadge');
+        })
+        .subscribe();
+
+    channels['posts'] = db.channel('new-posts-live')
+        .on('postgres_changes', {
+            event: 'INSERT', schema: 'public', table: 'help_requests'
+        }, payload => {
+            const post = payload.new;
+            if (!post) return;
+            pushLiveActivity('📋 ' + (post.title||'').slice(0,60));
+        })
+        .subscribe();
+
+    channels['ratings'] = db.channel('ratings-live-seeker')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'ratings' }, () => {
+            setTimeout(() => loadOffers(), 500);
+        })
+        .subscribe();
+}
+
+function animateBadgeBump(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.style.display = 'inline';
+    el.classList.remove('badgePop');
+    void el.offsetWidth;
+    el.classList.add('badgePop');
+}
+
+let navBadgeCounts = {};
+function updateNavBadge(id) {
+    navBadgeCounts[id] = (navBadgeCounts[id]||0) + 1;
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.style.display = 'inline';
+    el.textContent = navBadgeCounts[id] > 9 ? '9+' : navBadgeCounts[id];
+}
+
+// ══════════════════════════════════════════════════════
+// RECEIVED OFFERS
+// ══════════════════════════════════════════════════════
+async function loadReceivedOffers(userId) {
+    const { data: posts } = await db.from('help_requests').select('id,title').eq('seeker_id', userId).limit(20);
+    if (!posts?.length) { renderReceivedOffers(); updateReceivedOffersBadge(); return; }
+
+    // FIX 3: Populate seekerPostIds so the realtime handler can filter correctly
+    posts.forEach(p => seekerPostIds.add(String(p.id)));
+
+    const postIds = posts.map(p => p.id);
+    const postMap = {};
+    posts.forEach(p => { postMap[p.id] = p.title; });
+    const { data: offers } = await db.from('help_offers').select('id,helper_id,post_id,title,created_at,is_free,price').in('post_id', postIds).order('created_at', { ascending: false }).limit(15);
+    if (!offers?.length) { renderReceivedOffers(); updateReceivedOffersBadge(); return; }
+    const helperIds = [...new Set((offers).map(o => o.helper_id).filter(Boolean))];
+    let helperMap = {};
+    if (helperIds.length) {
+        const { data: helpers } = await db.from('profiles').select('auth_user_id,full_name').in('auth_user_id', helperIds);
+        (helpers||[]).forEach(h => { helperMap[h.auth_user_id] = h.full_name||''; });
+    }
+    receivedOffers = offers.map(o => ({
+        ...o,
+        _postTitle: postMap[o.post_id]||'',
+        _helperName: helperMap[o.helper_id]||T('helper_unknown'),
+        _isNew: false
+    }));
+
+    // FIX 3: Read the existing seen-set BEFORE saving, so updateReceivedOffersBadge
+    // can correctly count unseen offers on first load.
+    const seen = getSeenReceivedIds();
+    // Mark items NOT yet in seen as unseen (keep _isNew=false, badge handles it)
+    // Save seen set only after we've computed the badge
+    renderReceivedOffers();
+    updateReceivedOffersBadge();
+
+    // Now persist the current set as seen (next visit they won't show as new)
+    const updatedSeen = new Set(seen);
+    receivedOffers.forEach(o => updatedSeen.add(String(o.id)));
+    saveSeenReceivedIds(updatedSeen);
+}
+
+function renderReceivedOffers() {
+    const section = document.getElementById('receivedOffersSection');
+    const list = document.getElementById('receivedOffersList');
+    const empty = document.getElementById('receivedOffersEmpty');
+    const countEl = document.getElementById('receivedOffersCount');
+    if (!receivedOffers.length) {
+        section.style.display = 'none';
+        list.innerHTML = '';
+        return;
+    }
+    section.style.display = 'block';
+    countEl.textContent = receivedOffers.length;
+    list.innerHTML = receivedOffers.map(o => `
+        <div class="received-offer-item ${o._isNew?'new-item':''}" onclick="window.location.href='offers.html?request=${encodeURIComponent(o.post_id||'')}'" >
+            <div class="ro-icon">📩</div>
+            <div class="ro-body">
+                <div class="ro-title">${escapeHTML(o._helperName||T('helper_unknown'))} → ${escapeHTML(o._postTitle||'—')}</div>
+                <div class="ro-sub">${escapeHTML(o.title||'—')} · ${o.is_free?T('free_word'):(o.price?escapeHTML(o.price)+' دج':'—')}</div>
+            </div>
+            <div class="ro-meta">
+                <div class="ro-time">${timeAgo(o.created_at)}</div>
+                ${o._isNew?`<div class="ro-new-badge">${T('label_new')}</div>`:''}
+            </div>
+        </div>
+    `).join('');
+    empty.style.display = 'none';
+}
+
+// ══════════════════════════════════════════════════════
+// MESSAGES BADGE
+// ══════════════════════════════════════════════════════
+function setBadge(id, count) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.style.display = count > 0 ? 'inline' : 'none';
+    el.textContent = count > 9 ? '9+' : count;
+}
+
+function renderMessagesBadge(count) {
+    unreadMessageCount = count || 0;
+    setBadge('messagesBadge', unreadMessageCount);
+    setBadge('navMsgBadge', unreadMessageCount);
+}
+
+async function loadMessagesBadge(userId) {
+    const { data: p } = await db.from('profiles').select('id').eq('auth_user_id', userId).maybeSingle();
+    if (!p?.id) { renderMessagesBadge(0); return; }
+    currentUserProfileId = p.id;
+    const { data: convs } = await db.from('conversations').select('id').or(`participant_a.eq.${p.id},participant_b.eq.${p.id}`);
+    if (!(convs||[]).length) { renderMessagesBadge(0); return; }
+    const { count } = await db.from('messages').select('id',{count:'exact',head:true}).in('conversation_id', convs.map(c=>c.id)).neq('sender_id', p.id).is('read_at', null);
+    renderMessagesBadge(count||0);
+}
+
+// ══════════════════════════════════════════════════════
+// FILTERS
+// ══════════════════════════════════════════════════════
+function buildCategoryFilter() {
+    const sel=document.getElementById('categoryFilter'),cur=sel.value;
+    sel.innerHTML=`<option value="">${T('all_cats')}</option>`+CATEGORY_KEYS.map(k=>`<option value="${k}"${k===cur?' selected':''}>${CATEGORY_ICONS[k]} ${T('cat_'+k)}</option>`).join('');
+}
+function buildWilayaFilter() {
+    const sel=document.getElementById('wilayaFilter'),cur=sel.value;
+    sel.innerHTML=`<option value="">${T('all_wilayas')}</option>`+WILAYAS.map(w=>`<option value="${escapeAttr(w)}"${w===cur?' selected':''}>${escapeHTML(w)}</option>`).join('');
+}
+function buildCommuneFilter(wilaya) {
+    const sel=document.getElementById('communeFilter'),cur=sel.value;
+    if(!wilaya||!COMMUNES_BY_WILAYA[wilaya]){sel.innerHTML=`<option value="">${T('all_communes')}</option>`;sel.disabled=true;return;}
+    sel.disabled=false;
+    sel.innerHTML=`<option value="">${T('all_communes')}</option>`+COMMUNES_BY_WILAYA[wilaya].map(c=>`<option value="${escapeAttr(c)}"${c===cur?' selected':''}>${escapeHTML(c)}</option>`).join('');
+}
+function buildPriceFilter() {
+    const sel=document.getElementById('priceFilter'),cur=sel.value;
+    sel.innerHTML=`<option value=""${!cur?' selected':''}>${T('all_prices')}</option><option value="free"${cur==='free'?' selected':''}>${T('free_only')}</option><option value="paid"${cur==='paid'?' selected':''}>${T('paid_only')}</option>`;
+}
+function buildAvailabilityFilter() {
+    const sel=document.getElementById('availabilityFilter'),cur=sel.value;
+    sel.innerHTML=`<option value="">${T('all_avail')}</option>`+AVAIL_KEYS.map(k=>`<option value="${k}"${k===cur?' selected':''}>${T('avail_'+k)}</option>`).join('');
+}
+function buildRatingFilter() {
+    const sel=document.getElementById('ratingFilter'),cur=sel.value;
+    sel.innerHTML=`<option value=""${!cur?' selected':''}>${T('all_ratings')}</option><option value="4"${cur==='4'?' selected':''}>${T('rating_4plus')}</option><option value="3"${cur==='3'?' selected':''}>${T('rating_3plus')}</option><option value="any"${cur==='any'?' selected':''}>${T('rating_any')}</option>`;
+}
+function buildDurationFilter() {
+    const sel=document.getElementById('durationFilter'),cur=sel.value;
+    sel.innerHTML=`<option value="">${T('all_durations')}</option>`+DURATION_KEYS.map(k=>`<option value="${k}"${k===cur?' selected':''}>${T('dur_'+k)}</option>`).join('');
+}
+function onWilayaChange(){buildCommuneFilter(document.getElementById('wilayaFilter').value);applyFilters();}
+
+function filterOffers() {
+    const q=document.getElementById('searchInput').value.toLowerCase();
+    const cat=document.getElementById('categoryFilter').value;
+    const wilaya=document.getElementById('wilayaFilter').value;
+    const commune=document.getElementById('communeFilter').value;
+    const price=document.getElementById('priceFilter').value;
+    const avail=document.getElementById('availabilityFilter').value;
+    const ratingMin=document.getElementById('ratingFilter').value;
+    const duration=document.getElementById('durationFilter').value;
+    const priceMin=parseFloat(document.getElementById('priceMin').value)||null;
+    const priceMax=parseFloat(document.getElementById('priceMax').value)||null;
+    return allOffers.filter(o=>{
+        if(o.offer_type&&!['tool','service'].includes(o.offer_type))return false;
+        if(cat&&o.category!==cat)return false;
+        if(wilaya&&o.wilaya!==wilaya)return false;
+        if(commune&&o.commune!==commune)return false;
+        if(price==='free'&&!o.is_free)return false;
+        if(price==='paid'&&o.is_free)return false;
+        if(avail){
+            const slots=Array.isArray(o.availability)?o.availability:[];
+            const matched=slots.some(s=>{if(!s)return false;const norm=String(s).toLowerCase().trim();if(avail==='morning')return norm.includes('morning')||norm.includes('صباح');if(avail==='afternoon')return norm.includes('afternoon')||norm.includes('ظهر')||norm.includes('بعد الظهر');if(avail==='evening')return norm.includes('evening')||norm.includes('مساء');if(avail==='weekend')return norm.includes('weekend')||norm.includes('نهاية');if(avail==='flexible')return norm.includes('flexible')||norm.includes('مرن');return false;});
+            if(!matched)return false;
+        }
+        if(duration){const du=String(o.duration_unit||'').toLowerCase();if(duration==='day'&&!du.includes('day')&&!du.includes('يوم'))return false;if(duration==='week'&&!du.includes('week')&&!du.includes('أسبوع'))return false;if(duration==='month'&&!du.includes('month')&&!du.includes('شهر'))return false;if(duration==='hour'&&!du.includes('hour')&&!du.includes('ساع'))return false;}
+        if(ratingMin==='any'){if(!o._helperRating||o._helperRating<=0)return false;}
+        else if(ratingMin){const mv=parseFloat(ratingMin);if(!o._helperRating||o._helperRating<mv)return false;}
+        if(!o.is_free){const op=parseFloat(o.price)||0;if(priceMin!==null&&op<priceMin)return false;if(priceMax!==null&&op>priceMax)return false;}else{if(priceMin!==null&&priceMin>0)return false;}
+        if(q){const hay=((o.title||'')+' '+(o.description||'')+' '+(o.location||'')+' '+(o.wilaya||'')+' '+(o.commune||'')).toLowerCase();if(!hay.includes(q))return false;}
+        return true;
+    });
+}
+
+function updateActiveFilterChips() {
+    const container=document.getElementById('activeFilters');
+    const chips=[];
+    const cat=document.getElementById('categoryFilter').value;
+    const wilaya=document.getElementById('wilayaFilter').value;
+    const commune=document.getElementById('communeFilter').value;
+    const price=document.getElementById('priceFilter').value;
+    const avail=document.getElementById('availabilityFilter').value;
+    const rating=document.getElementById('ratingFilter').value;
+    const duration=document.getElementById('durationFilter').value;
+    const pMin=document.getElementById('priceMin').value;
+    const pMax=document.getElementById('priceMax').value;
+    if(cat)chips.push({label:`${T('active_filter_cat')}: ${CATEGORY_ICONS[cat]||''} ${T('cat_'+cat)}`,clear:()=>{document.getElementById('categoryFilter').value='';applyFilters();}});
+    if(wilaya)chips.push({label:`${T('active_filter_wilaya')}: ${wilaya}`,clear:()=>{document.getElementById('wilayaFilter').value='';buildCommuneFilter('');applyFilters();}});
+    if(commune)chips.push({label:`${T('active_filter_commune')}: ${commune}`,clear:()=>{document.getElementById('communeFilter').value='';applyFilters();}});
+    if(price)chips.push({label:`${T('active_filter_price')}: ${T(price==='free'?'free_only':'paid_only')}`,clear:()=>{document.getElementById('priceFilter').value='';applyFilters();}});
+    if(avail)chips.push({label:`${T('active_filter_avail')}: ${T('avail_'+avail)}`,clear:()=>{document.getElementById('availabilityFilter').value='';applyFilters();}});
+    if(rating)chips.push({label:`${T('active_filter_rating')}: ${T(rating==='any'?'rating_any':'rating_'+rating+'plus')}`,clear:()=>{document.getElementById('ratingFilter').value='';applyFilters();}});
+    if(duration)chips.push({label:`${T('active_filter_duration')}: ${T('dur_'+duration)}`,clear:()=>{document.getElementById('durationFilter').value='';applyFilters();}});
+    if(pMin||pMax){const rt=(pMin||'0')+' — '+(pMax||'∞')+' دج';chips.push({label:`${T('active_filter_price_range')}: ${rt}`,clear:()=>{document.getElementById('priceMin').value='';document.getElementById('priceMax').value='';applyFilters();}});}
+    if(!chips.length){container.innerHTML='';return;}
+    container.innerHTML=chips.map((c,i)=>`<span class="filter-chip">${escapeHTML(c.label)}<button onclick="clearChip(${i})">×</button></span>`).join('')+`<button class="clear-all-btn" onclick="clearAllFilters()">${T('clear_all')}</button>`;
+    container._chipClears=chips.map(c=>c.clear);
+}
+function clearChip(i){const c=document.getElementById('activeFilters');if(c._chipClears&&c._chipClears[i])c._chipClears[i]();}
+function clearAllFilters(){
+    document.getElementById('searchInput').value='';
+    ['categoryFilter','wilayaFilter','priceFilter','availabilityFilter','ratingFilter','durationFilter'].forEach(id=>document.getElementById(id).value='');
+    buildCommuneFilter('');document.getElementById('communeFilter').value='';
+    document.getElementById('priceMin').value='';document.getElementById('priceMax').value='';
+    applyFilters();
+}
+function applyFilters(){renderOffers(filterOffers());updateActiveFilterChips();}
+
+// ══════════════════════════════════════════════════════
+// STATS
+// ══════════════════════════════════════════════════════
+function updateStats(offers) {
+    const vis=offers.filter(o=>!o.offer_type||['tool','service'].includes(o.offer_type));
+    animateStatNum('statTotal', vis.length);
+    animateStatNum('statFree', vis.filter(o=>o.is_free).length);
+    animateStatNum('statCities', new Set(vis.map(o=>o.wilaya||o.location).filter(Boolean)).size);
+}
+function updateNewTodayCount() {
+    const today = new Date(); today.setHours(0,0,0,0);
+    const count = allOffers.filter(o => new Date(o.created_at) >= today).length;
+    animateStatNum('statNewToday', count);
+}
+function animateStatNum(id, val) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = val;
+    el.classList.remove('bump');
+    void el.offsetWidth;
+    el.classList.add('bump');
+}
+
+// ══════════════════════════════════════════════════════
+// RENDER CARDS
+// ══════════════════════════════════════════════════════
+function renderOffers(list) {
+    const grid=document.getElementById('offersGrid'),section=document.getElementById('offersSection'),empty=document.getElementById('emptyState'),countEl=document.getElementById('offersCount');
+    if(!list.length){section.style.display='none';empty.style.display='block';return;}
+    section.style.display='block';empty.style.display='none';
+    countEl.textContent=`${list.length} ${T('offers_count')}`;
+    grid.innerHTML=list.map((o,idx)=>{
+        const icon=CATEGORY_ICONS[o.category]||'📦';
+        const isFree=o.is_free;
+        const locationParts=[o.commune,o.wilaya].filter(Boolean);
+        const locationStr=locationParts.length?locationParts.join('، '):(o.location||'');
+        const helperName=(o._helperName||'').trim()||T('helper_unknown');
+        const helperInitial=(helperName||'?').charAt(0).toUpperCase();
+        const helperAvatarHTML=o._helperAvatar
+            ?`<div class="helper-avatar-sm"><img src="${escapeAttr(o._helperAvatar)}" alt="${escapeAttr(helperInitial)}"></div>`
+            :`<div class="helper-avatar-sm">${escapeHTML(helperInitial)}</div>`;
+        const rv=Number(o._helperRating),hasR=Number.isFinite(rv)&&rv>0;
+        const fs=hasR?Math.floor(rv):0,hs=hasR&&(rv-fs)>=.5?1:0,es=hasR?Math.max(0,5-fs-hs):5;
+        const starsVis=hasR?('★'.repeat(fs)+(hs?'½':'')+'☆'.repeat(es)):'☆☆☆☆☆';
+        const ratingLine=hasR?`<div class="helper-stars">${starsVis} ${rv.toFixed(1)}</div>`:`<div class="helper-no-rating">${T('no_rating')}</div>`;
+        const priceDisplay=isFree?`<span class="price-display price-free">${T('free_word')}</span>`:(o.price?`<span class="price-display price-paid">${escapeHTML(o.price)} دج${o.price_unit?'/'+escapeHTML(o.price_unit):''}</span>`:'');
+
+        // FIX 2: contactBtn — when helper has _helperAuthId but no phone,
+        // show a disabled "contact" button with a helpful tooltip instead of empty string ''.
+        let contactBtn;
+        if (o.phone) {
+            contactBtn = `<a href="tel:${escapeAttr(o.phone)}" class="btn-contact">${T('btn_contact')}</a>`;
+        } else {
+            contactBtn = `<button class="btn-contact" style="opacity:.5;cursor:not-allowed;" disabled title="${escapeAttr(T('no_phone'))}">${T('btn_contact')}</button>`;
+        }
+
+        const msgBtn=o._helperAuthId?`<button class="btn-msg" onclick="msgHelper('${escapeAttr(o._helperAuthId)}','${escapeAttr(o._helperName||'مستخدم')}')">${T('btn_msg')}</button>`:`<button class="btn-msg" onclick="showToast('${escapeAttr(T('no_phone'))}','error')">${T('btn_msg')}</button>`;
+        const pills=[];
+        if(locationStr)pills.push(`<span class="pill pill-loc">📍 ${escapeHTML(locationStr)}</span>`);
+        if(o.duration_value&&o.duration_unit)pills.push(`<span class="pill pill-dur">⏳ ${escapeHTML(o.duration_value)} ${escapeHTML(o.duration_unit)}</span>`);
+        if(o.quantity)pills.push(`<span class="pill pill-qty">📦 ×${escapeHTML(o.quantity)}</span>`);
+        if(o.item_condition)pills.push(`<span class="pill pill-cond">🧰 ${escapeHTML(o.item_condition)}</span>`);
+        if(o.negotiable==='yes')pills.push(`<span class="pill pill-neg">🤝 ${T('label_negotiable')}</span>`);
+        const availSlots=Array.isArray(o.availability)&&o.availability.length?`<span class="pill pill-time">🕐 ${escapeHTML(o.availability[0])}</span>`:'';
+        const allPills=[availSlots,...pills].filter(Boolean).slice(0,4);
+        const helperDataStr=`data-hid="${escapeAttr(o.helper_id||'')}" data-hpid="${escapeAttr(o._helperProfileId||'')}" data-hname="${escapeAttr(helperName)}" data-havatar="${escapeAttr(o._helperAvatar||'')}" data-hrating="${escapeAttr(hasR?rv.toFixed(1):'-')}" data-hrcount="${escapeAttr(String(o._helperRatingCount||0))}" data-offerid="${escapeAttr(o.id||'')}"`;
+        const isOwnOffer=o.helper_id&&o.helper_id===currentUserId;
+        const reportBtnHTML=!isOwnOffer?`<button class="btn-report-card" title="${escapeAttr(T('modal_report'))}" onclick="openReportModal('${escapeAttr(o.helper_id||'')}','${escapeAttr(o._helperProfileId||'')}','${escapeAttr(helperName)}','${escapeAttr(o._helperAvatar||'')}','${escapeAttr(o.id||'')}')">🚩</button>`:'';
+        const newRibbon = o._isNewCard ? `<div class="new-offer-ribbon">✨ ${T('label_new')}</div>` : '';
+
+        return `<div class="offer-card">
+            ${newRibbon}
+            <div class="offer-card-accent${isFree?'':' paid'}"></div>
+            <div class="offer-card-body">
+                <div class="offer-card-head">
+                    <div class="offer-icon-wrap">
+                        <div class="offer-icon-badge${isFree?'':' paid-icon'}">${icon}</div>
+                        <div class="offer-title-wrap">
+                            <div class="offer-title">${escapeHTML(o.title||'—')}</div>
+                            <div class="offer-cat-label">${T('cat_'+(o.category||'other'))}</div>
+                        </div>
+                    </div>
+                    <span class="type-chip ${isFree?'type-free':'type-paid'}">${isFree?T('label_free'):T('label_paid')}</span>
+                </div>
+                ${o.description?`<div class="offer-desc">${escapeHTML(o.description)}</div>`:''}
+                ${allPills.length?`<div class="info-pills">${allPills.join('')}</div>`:''}
+            </div>
+            <div class="offer-helper-row">
+                <div class="helper-left">
+                    <div class="helper-info" onclick="openProfileModal(this)" ${helperDataStr}>
+                        ${helperAvatarHTML}
+                        <div>
+                            <div class="helper-name">${escapeHTML(helperName)}</div>
+                            ${ratingLine}
+                        </div>
+                    </div>
+                    ${reportBtnHTML}
+                </div>
+                <div class="offer-actions">
+                    ${priceDisplay}
+                    ${msgBtn}
+                    ${contactBtn}
+                </div>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+// ══════════════════════════════════════════════════════
+// PROFILE MODAL
+// ══════════════════════════════════════════════════════
+function openProfileModal(el) {
+    const hid=el.dataset.hid,hpid=el.dataset.hpid,hname=el.dataset.hname;
+    const havatar=el.dataset.havatar,hrating=el.dataset.hrating,hrcount=el.dataset.hrcount;
+    const offerId=el.dataset.offerid||'';
+    activeModalHelper={hid,hpid,hname,havatar,hrating,hrcount,offerId};
+    const initLetter=(hname||'?').charAt(0).toUpperCase();
+    const avatarEl=document.getElementById('modalAvatar');
+    avatarEl.innerHTML=havatar?`<img src="${escapeAttr(havatar)}" alt="${escapeAttr(initLetter)}">`:`<span>${escapeHTML(initLetter)}</span>`;
+    document.getElementById('modalName').textContent=hname||T('helper_unknown');
+    const rv=parseFloat(hrating),hasR=!isNaN(rv)&&rv>0;
+    const fs=hasR?Math.floor(rv):0,hs=hasR&&(rv-fs)>=.5?1:0,es=hasR?Math.max(0,5-fs-hs):5;
+    document.getElementById('modalStars').textContent=hasR?('★'.repeat(fs)+(hs?'½':'')+'☆'.repeat(es)):'☆☆☆☆☆';
+    document.getElementById('modalRatingText').textContent=hasR?`${rv.toFixed(1)} / 5 (${hrcount||0})`:T('no_rating');
+    document.getElementById('modalJoined').textContent='—';
+    document.getElementById('modalOffersCount').textContent='—';
+    document.getElementById('modalReportBtn').style.display=(hid&&hid===currentUserId)?'none':'flex';
+    if(hpid){
+        db.from('profiles').select('created_at,wilaya,commune').eq('id',hpid).maybeSingle().then(({data})=>{
+            if(data){
+                if(data.created_at){const d=new Date(data.created_at);document.getElementById('modalJoined').textContent=d.toLocaleDateString(currentLang==='ar'?'ar-DZ':currentLang==='fr'?'fr-FR':'en-GB',{year:'numeric',month:'long'});}
+                const loc=[data.commune,data.wilaya].filter(Boolean).join('، ');
+                if(loc){document.getElementById('modalLocation').textContent=loc;document.getElementById('modalLocationItem').style.display='flex';}
+                else{document.getElementById('modalLocationItem').style.display='none';}
+            }
+        });
+        db.from('help_offers').select('id',{count:'exact',head:true}).eq('helper_id',hid).then(({count})=>{document.getElementById('modalOffersCount').textContent=count||0;});
+        document.getElementById('modalProfileLink').href=`profile.html?id=${encodeURIComponent(hid)}`;
+    }
+    document.getElementById('profileModal').classList.add('open');
+}
+function closeModal(){document.getElementById('profileModal').classList.remove('open');}
+function closeProfileModal(e){if(e.target===document.getElementById('profileModal'))closeModal();}
+function msgHelper(authUid,name){
+    if(!authUid){showToast(T('no_phone'),'error');return;}
+    window.location.href=`messages.html?uid=${encodeURIComponent(authUid)}&name=${encodeURIComponent(name||'مستخدم')}`;
+}
+async function goToMessage(){
+    if(!activeModalHelper?.hpid&&!activeModalHelper?.hid){showToast(T('no_phone'),'error');return;}
+    let authUid=activeModalHelper.hid||null;
+    let name=activeModalHelper.hname||'مستخدم';
+    if(!authUid&&activeModalHelper.hpid){
+        const{data:p}=await db.from('profiles').select('auth_user_id,full_name,email').eq('id',activeModalHelper.hpid).maybeSingle();
+        authUid=p?.auth_user_id||null;
+        if(p?.full_name||p?.email) name=(p.full_name||p.email||name).trim();
+    }
+    if(!authUid){showToast(T('no_phone'),'error');return;}
+    window.location.href=`messages.html?uid=${encodeURIComponent(authUid)}&name=${encodeURIComponent(name)}`;
+}
+function openReportFromModal(){
+    if(!activeModalHelper)return; closeModal();
+    setTimeout(()=>{openReportModal(activeModalHelper.hid||'',activeModalHelper.hpid||'',activeModalHelper.hname||'',activeModalHelper.havatar||'',activeModalHelper.offerId||'');},200);
+}
+
+// ══════════════════════════════════════════════════════
+// REPORT MODAL
+// ══════════════════════════════════════════════════════
+function buildReportReasons(){
+    const list=document.getElementById('reportReasonsList');
+    list.innerHTML=REPORT_REASONS.map(r=>`<div class="report-reason-option" id="reason-opt-${r}" onclick="selectReportReason('${r}')"><input type="radio" name="report_reason" value="${r}" id="reason-${r}"><label for="reason-${r}">${T('report_reason_'+r)}</label></div>`).join('');
+}
+function selectReportReason(reason){
+    selectedReportReason=reason;
+    document.querySelectorAll('.report-reason-option').forEach(el=>el.classList.remove('selected'));
+    const opt=document.getElementById('reason-opt-'+reason);
+    if(opt){opt.classList.add('selected');opt.querySelector('input').checked=true;}
+    document.getElementById('reportSubmitBtn').disabled=false;
+}
+function updateCharCount(){document.getElementById('reportCharCount').textContent=document.getElementById('reportDetails').value.length;}
+function openReportModal(helperAuthId,helperProfileId,helperName,helperAvatar,offerId){
+    if(!currentUserId){showToast(T('report_err_login'),'error');return;}
+    if(helperAuthId&&helperAuthId===currentUserId){showToast(T('report_err_self'),'error');return;}
+    reportTarget={helperAuthId,helperProfileId,helperName,helperAvatar,offerId};
+    selectedReportReason=null;
+    document.getElementById('reportFormState').style.display='block';
+    document.getElementById('reportSuccessState').style.display='none';
+    document.getElementById('reportDetails').value='';
+    document.getElementById('reportCharCount').textContent='0';
+    document.getElementById('reportSubmitBtn').disabled=true;
+    document.getElementById('reportSubmitLabel').textContent=T('report_submit');
+    const avatarEl=document.getElementById('reportTargetAvatar');
+    const initLetter=(helperName||'?').charAt(0).toUpperCase();
+    avatarEl.innerHTML=helperAvatar?`<img src="${escapeAttr(helperAvatar)}" alt="${escapeAttr(initLetter)}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`:`${escapeHTML(initLetter)}`;
+    document.getElementById('reportTargetName').textContent=helperName||T('helper_unknown');
+    buildReportReasons();
+    document.getElementById('reportModalTitle').textContent=T('report_modal_title');
+    document.getElementById('reportModalSubtitle').textContent=T('report_modal_subtitle');
+    document.getElementById('reportTargetLabel').textContent=T('report_target_label');
+    document.getElementById('reportReasonLabel').textContent=T('report_reason_label');
+    document.getElementById('reportDetailsLabel').textContent=T('report_details_label');
+    document.getElementById('reportCancelBtn').textContent=T('report_cancel');
+    document.getElementById('reportSubmitLabel').textContent=T('report_submit');
+    document.getElementById('reportModal').classList.add('open');
+}
+function closeReportModal(){document.getElementById('reportModal').classList.remove('open');}
+function closeReportModalOutside(e){if(e.target===document.getElementById('reportModal'))closeReportModal();}
+async function submitReport(){
+    if(!currentUserId){showToast(T('report_err_login'),'error');return;}
+    if(!selectedReportReason){showToast(T('report_err_reason'),'error');return;}
+    const submitBtn=document.getElementById('reportSubmitBtn');
+    submitBtn.disabled=true;
+    document.getElementById('reportSubmitLabel').textContent=T('report_submitting');
+    const details=document.getElementById('reportDetails').value.trim();
+    const{data:existing}=await db.from('reports').select('id').eq('reporter_id',currentUserId).eq('reported_user_id',reportTarget.helperAuthId).maybeSingle();
+    if(existing){showToast(T('report_err_duplicate'),'error');submitBtn.disabled=false;document.getElementById('reportSubmitLabel').textContent=T('report_submit');return;}
+    const{error}=await db.from('reports').insert({reporter_id:currentUserId,reported_user_id:reportTarget.helperAuthId,offer_id:reportTarget.offerId||null,reason:selectedReportReason,details:details||null,status:'pending',created_at:new Date().toISOString()});
+    if(error){console.error('Report:',error.message);showToast(T('report_err_failed'),'error');submitBtn.disabled=false;document.getElementById('reportSubmitLabel').textContent=T('report_submit');return;}
+    document.getElementById('reportFormState').style.display='none';
+    document.getElementById('reportSuccessState').style.display='block';
+    document.getElementById('reportSuccessTitle').textContent=T('report_success_title');
+    document.getElementById('reportSuccessDesc').textContent=T('report_success_desc');
+    setTimeout(()=>closeReportModal(),3000);
+}
+
+// ══════════════════════════════════════════════════════
+// LOAD OFFERS
+// ══════════════════════════════════════════════════════
+async function loadOffers(){
+    document.getElementById('skeletonGrid').style.display='grid';
+    document.getElementById('offersSection').style.display='none';
+    document.getElementById('emptyState').style.display='none';
+    const{data,error}=await db.from('help_offers').select('id,helper_id,title,description,location,wilaya,commune,phone,category,offer_type,availability,is_free,price,price_unit,quantity,duration_value,duration_unit,negotiable,has_deposit,item_condition,terms,created_at').in('offer_type',['tool','service']).order('created_at',{ascending:false});
+    document.getElementById('skeletonGrid').style.display='none';
+    if(error){console.error('Offers:',error.message);document.getElementById('emptyState').style.display='block';return;}
+    allOffers=data||[];
+    const helperIds=[...new Set(allOffers.map(o=>o.helper_id).filter(Boolean))];
+    if(helperIds.length){
+        const{data:helpers}=await db.from('profiles').select('id,auth_user_id,full_name,email,avatar_url').in('auth_user_id',helperIds);
+        const helperProfileIds=(helpers||[]).map(h=>h.id).filter(Boolean);
+        let ratingRows=[];
+        if(helperProfileIds.length){const{data:rd}=await db.from('ratings').select('ratee_id,score').in('ratee_id',helperProfileIds);ratingRows=rd||[];}
+        const ratingsByProfile={};
+        ratingRows.forEach(r=>{if(!r?.ratee_id||r.score==null)return;if(!ratingsByProfile[r.ratee_id])ratingsByProfile[r.ratee_id]=[];ratingsByProfile[r.ratee_id].push(Number(r.score));});
+        const helperMap={};
+        (helpers||[]).forEach(h=>{
+            const name=(h.full_name||'').trim()||(h.email?h.email.split('@')[0]:'');
+            const scores=ratingsByProfile[h.id]||[];
+            const avgRating=scores.length?(scores.reduce((s,v)=>s+v,0)/scores.length):null;
+            if(h.auth_user_id)helperMap[h.auth_user_id]={name,avatar:h.avatar_url||'',profileId:h.id||null,rating:avgRating,ratingCount:scores.length};
+        });
+        allOffers=allOffers.map(o=>({...o,_helperAuthId:o.helper_id||null,_helperName:helperMap[o.helper_id]?.name||'',_helperAvatar:helperMap[o.helper_id]?.avatar||'',_helperProfileId:helperMap[o.helper_id]?.profileId||null,_helperRating:helperMap[o.helper_id]?.rating,_helperRatingCount:helperMap[o.helper_id]?.ratingCount||0}));
+    }
+    updateStats(allOffers);
+    updateNewTodayCount();
+    applyFilters();
+}
+
+// ══════════════════════════════════════════════════════
+// LANGUAGE
+// ══════════════════════════════════════════════════════
+function toggleLang(){const dd=document.getElementById('langDropdown'),btn=document.getElementById('langBtn');const open=dd.classList.toggle('open');btn.classList.toggle('open',open);}
+document.addEventListener('click',function(e){
+    const btn=document.getElementById('langBtn'),dd=document.getElementById('langDropdown');
+    if(btn&&dd&&!btn.contains(e.target)&&!dd.contains(e.target)){dd.classList.remove('open');btn.classList.remove('open');}
+    const nw=document.getElementById('notifWrapper');
+    if(nw&&!nw.contains(e.target))document.getElementById('notifDropdown').classList.remove('open');
+});
+function applyLang(lang){
+    const tr=TRANSLATIONS[lang]||TRANSLATIONS.ar;
+    currentLang=lang;
+    localStorage.setItem('sa3dni_lang',lang);
+    document.documentElement.setAttribute('dir',tr.dir);
+    document.documentElement.setAttribute('lang',tr.lang);
+    document.getElementById('langFlag').textContent=tr.flag;
+    document.getElementById('langLabel').textContent=tr.label;
+    ['ar','fr','en'].forEach(l=>document.getElementById('langOpt-'+l).classList.toggle('active',l===lang));
+    const ids={
+        roleBadgeLabel:'role_seeker',nav_home:'nav_home',nav_create:'nav_create',nav_my_offers:'nav_my_offers',
+        nav_messages:'nav_messages',nav_profile:'nav_profile',nav_settings:'nav_settings',nav_logout:'nav_logout',
+        pageTitle:'page_title',pageSub:'page_sub',statTotalLabel:'stat_total',statFreeLabel:'stat_free',
+        statCitiesLabel:'stat_cities',statNewTodayLabel:'stat_new_today',
+        sectionTitle:'section_title',emptyTitle:'empty_title',emptyDesc:'empty_desc',
+        notifTitle:'notif_title',markAllBtn:'mark_all',
+        modalJoinedLabel:'modal_joined',modalOffersLabel:'modal_offers_count',modalLocationLabel:'modal_location',
+        modalMsgLabel:'modal_msg',modalProfileLabel:'modal_profile',modalReportLabel:'modal_report',
+        realtimeLabel:'realtime_live',heroLiveLabel:'hero_live',notifLiveLabel:'realtime_live',
+        liveActivityLabel:'live_activity_label',
+        receivedOffersTitle:'received_offers_title',receivedOffersEmpty:'received_offers_empty',
+        tabAllLabel:'tab_all',tabOfferLabel:'tab_offers',tabMsgLabel:'tab_messages',tabPostLabel:'tab_posts',
+    };
+    Object.entries(ids).forEach(([id,key])=>{const el=document.getElementById(id);if(el)el.textContent=T(key);});
+    document.getElementById('searchInput').placeholder=T('search_ph');
+    document.querySelectorAll('[data-t]').forEach(el=>{const k=el.getAttribute('data-t');if(tr[k])el.textContent=tr[k];});
+    buildCategoryFilter();buildWilayaFilter();buildPriceFilter();buildAvailabilityFilter();buildRatingFilter();buildDurationFilter();
+    buildCommuneFilter(document.getElementById('wilayaFilter').value);
+    document.getElementById('langDropdown').classList.remove('open');
+    document.getElementById('langBtn').classList.remove('open');
+    renderNotifications();
+    if(allOffers.length)applyFilters();
+}
+function setLang(lang){applyLang(lang);}
+function confirmLogout(){return confirm(T('logout_confirm'));}
+function timeAgo(d){
+    const m=Math.floor((Date.now()-new Date(d))/60000);
+    if(m<1)return currentLang==='ar'?'الآن':currentLang==='fr'?'maintenant':'just now';
+    if(m<60)return m+T('ago_min');
+    if(m<1440)return Math.floor(m/60)+T('ago_hr');
+    return Math.floor(m/1440)+T('ago_day');
+}
+
+// ══════════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════════
+async function loadUser() {
+    const result = await checkAuth();
+    if (!result) return;
+    const { user, profile } = result;
+    currentUserId = user.id;
+    watchBanStatus(user.id);
+
+    const avatarEl = document.getElementById('userAvatarBtn');
+    const initialEl = document.getElementById('userAvatarInitial');
+    const name = (profile?.full_name||'').trim() || user.email.split('@')[0] || '؟';
+    if (profile?.avatar_url) avatarEl.innerHTML = `<img src="${escapeAttr(profile.avatar_url)}" alt="${escapeAttr(name.charAt(0).toUpperCase())}">`;
+    else initialEl.textContent = name.charAt(0).toUpperCase();
+
+    await loadNotifications(user.id);
+    await loadMessagesBadge(user.id);
+    // loadReceivedOffers populates seekerPostIds, must complete before startRealtimeSubscriptions
+    await loadReceivedOffers(user.id);
+
+    startRealtimeSubscriptions(user.id, currentUserProfileId);
+
+    setInterval(() => { if (currentUserId) loadMessagesBadge(currentUserId); }, 15000);
+
+    if (allOffers.length) applyFilters();
+}
+
+async function init() {
+    await loadUser();
+    await loadOffers();
+}
+applyLang(currentLang);
+init();
+</script>
+</body>
+</html>

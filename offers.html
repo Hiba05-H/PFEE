@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sa3dni DZ — العروض المستلمة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --blue: #3B82F6; --blue-dark: #1D4ED8; --blue-light: #EFF6FF; --blue-border: #BFDBFE;
+            --green: #10B981; --green-dark: #059669; --green-light: #DCFCE7; --green-border: #BBF7D0;
+            --red: #EF4444; --red-dark: #DC2626; --red-light: #FEE2E2; --red-border: #FECACA;
+            --yellow: #F59E0B; --yellow-light: #FEF3C7; --yellow-border: #FDE68A;
+            --slate-50: #F8FAFC; --slate-100: #F1F5F9; --slate-200: #E2E8F0;
+            --slate-400: #94A3B8; --slate-500: #64748B; --slate-700: #334155; --slate-900: #0F172A;
+            --bg: #F0F7FF; --radius: 12px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'IBM Plex Sans Arabic', sans-serif; background: var(--bg); color: var(--slate-700); line-height: 1.6; min-height: 100vh; }
+
+        header { background: white; border-bottom: 1px solid var(--blue-border); padding: 1rem 2rem; position: sticky; top: 0; z-index: 50; box-shadow: 0 1px 8px rgba(59,130,246,.08); }
+        .header-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; gap: .75rem; text-decoration: none; color: var(--slate-900); }
+        .logo-mark { width: 40px; height: 40px; background: linear-gradient(135deg,#10B981,#059669); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+        .logo h1 { font-family: 'Almarai', sans-serif; font-size: 1.25rem; font-weight: 800; }
+        .header-right { display: flex; align-items: center; gap: .75rem; }
+        .role-badge { display: flex; align-items: center; gap: 6px; padding: 7px 13px; background: var(--blue-light); border: 1px solid var(--blue-border); border-radius: 8px; font-size: 13px; font-weight: 500; color: var(--blue-dark); }
+        .role-badge-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); }
+        .icon-btn { width: 40px; height: 40px; border-radius: 8px; border: 1px solid var(--slate-200); background: white; color: var(--slate-500); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 18px; text-decoration: none; transition: background .2s; position: relative; }
+        .icon-btn:hover { background: var(--slate-100); }
+        .user-avatar { width: 40px; height: 40px; border-radius: 8px; background: linear-gradient(135deg,#3B82F6,#1D4ED8); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; cursor: pointer; text-decoration: none; font-size: 16px; overflow: hidden; }
+
+        .dropdown-wrapper { position: relative; }
+        .notif-dropdown { display: none; position: absolute; top: calc(100% + 8px); background: white; border: 1px solid var(--slate-200); border-radius: var(--radius); min-width: 320px; max-height: 400px; overflow-y: auto; z-index: 300; box-shadow: 0 8px 30px rgba(0,0,0,.12); right: 0; }
+        .notif-dropdown.open { display: block; }
+        .notif-header { padding: 12px 16px; border-bottom: 1px solid var(--slate-100); font-size: 13px; font-weight: 700; color: var(--slate-900); display: flex; justify-content: space-between; align-items: center; }
+        .notif-mark-all { font-size: 11px; color: var(--blue); cursor: pointer; font-weight: 600; }
+        .notif-item { padding: 12px 16px; border-bottom: 1px solid #F9FAFB; cursor: pointer; transition: background .15s; display: flex; flex-direction: column; gap: 4px; }
+        .notif-item.unread { background: #EFF6FF; border-inline-start: 3px solid var(--blue); }
+        .notif-item:hover { background: var(--blue-light); }
+        .notif-msg { font-size: 13px; color: #1E293B; font-weight: 500; line-height: 1.4; }
+        .notif-time { font-size: 11px; color: var(--slate-400); }
+        .notif-empty { padding: 32px 16px; text-align: center; color: var(--slate-400); font-size: 13px; }
+
+        .dropdown-btn { display: flex; align-items: center; gap: 6px; padding: 7px 13px; border: 1px solid var(--slate-200); border-radius: 8px; background: white; color: var(--slate-700); cursor: pointer; font-size: 13px; font-weight: 500; font-family: inherit; transition: border-color .2s; white-space: nowrap; }
+        .dropdown-btn .chevron { margin-inline-start: 4px; width: 14px; height: 14px; color: var(--slate-400); transition: transform .2s; }
+        .dropdown-btn.open .chevron { transform: rotate(180deg); }
+        .dropdown-menu { display: none; position: absolute; top: calc(100% + 6px); background: white; border: 1px solid var(--slate-200); border-radius: 10px; overflow: hidden; min-width: 160px; z-index: 200; box-shadow: 0 4px 20px rgba(0,0,0,.1); right: 0; }
+        .dropdown-menu.open { display: block; }
+        .dropdown-option { display: flex; align-items: center; gap: 8px; padding: 10px 14px; cursor: pointer; font-size: 13px; color: var(--slate-700); transition: background .15s; }
+        .dropdown-option:hover { background: var(--slate-100); }
+        .dropdown-option.active { color: var(--blue-dark); font-weight: 600; }
+
+        .page { max-width: 1200px; margin: 0 auto; padding: 2rem; display: grid; grid-template-columns: 220px 1fr; gap: 2rem; }
+
+        .sidebar { background: white; border-radius: var(--radius); padding: 1.5rem 1rem; height: fit-content; position: sticky; top: 80px; box-shadow: 0 1px 8px rgba(59,130,246,.08); border: 1px solid var(--blue-border); }
+        .nav-list { list-style: none; }
+        .nav-item { margin-bottom: .3rem; }
+        .nav-link { display: flex; align-items: center; gap: .65rem; padding: .65rem .9rem; border-radius: 8px; text-decoration: none; color: var(--slate-500); font-weight: 500; font-size: .9rem; transition: all .2s; }
+        .nav-link:hover { background: var(--blue-light); color: var(--slate-700); }
+        .nav-link.active { background: var(--blue-light); color: var(--blue-dark); font-weight: 600; }
+        .nav-icon { font-size: 18px; }
+        .nav-divider { border-top: 1px solid var(--blue-border); margin: .75rem 0; }
+
+        .main { display: flex; flex-direction: column; gap: 1.25rem; }
+
+        .hero { background: linear-gradient(135deg,#3B82F6,#1D4ED8); border-radius: 16px; padding: 1.75rem 2rem; color: white; }
+        .hero h2 { font-family:'Almarai',sans-serif; font-size:1.5rem; font-weight:800; margin-bottom:.3rem; }
+        .hero p { opacity:.9; font-size:.95rem; }
+
+        .filter-bar { background:white; border-radius:var(--radius); padding:.85rem 1.1rem; display:flex; gap:.75rem; align-items:center; flex-wrap:wrap; box-shadow:0 1px 8px rgba(59,130,246,.06); border:1px solid var(--blue-border); }
+        .filter-bar input { flex:1; min-width:180px; padding:8px 13px; border:1px solid var(--slate-200); border-radius:8px; font-family:inherit; font-size:14px; color:var(--slate-700); outline:none; }
+        .filter-bar input:focus { border-color:var(--blue); }
+        .filter-select { padding:8px 13px; border:1px solid var(--slate-200); border-radius:8px; font-family:inherit; font-size:14px; color:var(--slate-700); background:white; cursor:pointer; outline:none; }
+
+        .request-card { background: white; border-radius: 14px; border: 1px solid var(--blue-border); box-shadow: 0 1px 8px rgba(59,130,246,.06); overflow: hidden; animation: slideIn .3s ease both; }
+        @keyframes slideIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+        .request-card.highlighted { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(59,130,246,.2); }
+
+        .req-top { display: flex; align-items: flex-start; gap: .9rem; padding: 1rem 1.25rem; border-bottom: 1px solid var(--slate-100); }
+        .req-avatar { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg,#3B82F6,#1D4ED8); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 15px; flex-shrink: 0; overflow: hidden; }
+        .req-avatar img { width:100%;height:100%;object-fit:cover;border-radius:50%; }
+        .req-body { flex: 1; min-width: 0; }
+        .req-title-row { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+        .req-title { font-size: .95rem; font-weight: 700; color: var(--slate-900); }
+        .req-cat-badge { padding: 2px 9px; border-radius: 20px; background: var(--blue-light); color: var(--blue-dark); font-size: 11px; font-weight: 600; }
+        .req-meta-row { font-size: .78rem; color: var(--slate-400); margin-top: 2px; display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+        .req-status-area { display: flex; flex-direction: column; align-items: flex-end; gap: .4rem; flex-shrink: 0; }
+        .req-closed-badge { padding: 3px 10px; border-radius: 6px; background: var(--slate-100); color: var(--slate-500); font-size: 11px; font-weight: 700; border: 1px solid var(--slate-200); }
+        .btn-close-req { padding: 4px 11px; border-radius: 6px; background: #FEF3C7; color: #92400E; border: 1px solid var(--yellow-border); font-size: 11px; font-weight: 700; cursor: pointer; font-family: inherit; transition: all .15s; white-space: nowrap; }
+        .btn-close-req:hover { background: var(--yellow); color: white; }
+
+        .offer-row { padding: .85rem 1.25rem; border-bottom: 1px solid var(--slate-100); display: flex; flex-direction: column; gap: .6rem; }
+        .offer-row:last-child { border-bottom: none; }
+        .offer-message { font-size: .875rem; color: var(--slate-700); line-height: 1.55; padding: .5rem .75rem; background: #F8FAFC; border-radius: 8px; border-inline-start: 3px solid var(--blue-border); }
+        .offer-bottom { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
+        .helper-info { display: flex; align-items: center; gap: .5rem; }
+        .helper-avatar-sm { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg,#10B981,#059669); display: flex; align-items: center; justify-content: center; color: white; font-size: 12px; font-weight: 700; flex-shrink: 0; overflow: hidden; }
+        .helper-avatar-sm img { width:100%;height:100%;object-fit:cover;border-radius:50%; }
+        .helper-rating { font-size: .8rem; color: var(--yellow); display: flex; align-items: center; gap: 3px; }
+        .offer-actions { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+        .status-badge { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 10px; white-space: nowrap; }
+        .status-badge.pending  { background: var(--yellow-light); color: #92400E; }
+        .status-badge.accepted { background: var(--green-light); color: #065F46; }
+        .status-badge.rejected { background: var(--red-light); color: #991B1B; }
+        .btn-accept { padding: 6px 18px; border-radius: 8px; background: white; color: var(--slate-700); border: 1px solid var(--slate-200); font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; transition: all .15s; }
+        .btn-accept:hover { background: var(--green-light); color: #065F46; border-color: var(--green-border); }
+        .btn-reject { padding: 6px 18px; border-radius: 8px; background: var(--blue); color: white; border: none; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; transition: all .15s; }
+        .btn-reject:hover { background: var(--blue-dark); }
+        .btn-accept:disabled,.btn-reject:disabled { opacity:.5; cursor:not-allowed; }
+
+        .contact-strip { padding: .6rem .75rem; background: linear-gradient(90deg,#DCFCE7,#F0FDF4); border-radius: 8px; border: 1px solid var(--green-border); display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; animation: fadeIn .3s ease; }
+        @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+        .contact-label { font-size: .78rem; font-weight: 600; color: #065F46; }
+        .contact-btns { display: flex; gap: .4rem; flex-wrap: wrap; }
+        .btn-call { padding: 4px 11px; border-radius: 6px; background: var(--green); color: white; border: none; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+        .btn-wa { padding: 4px 11px; border-radius: 6px; background: #25D366; color: white; border: none; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+        .btn-msg-sm { padding: 4px 11px; border-radius: 6px; background: var(--blue-light); color: var(--blue-dark); border: 1px solid var(--blue-border); font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+
+        .rating-strip { padding: .5rem .75rem; background: var(--yellow-light); border-radius: 8px; border: 1px solid var(--yellow-border); display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
+        .rating-label { font-size: .78rem; font-weight: 600; color: #92400E; }
+        .stars-row { display: flex; gap: 2px; }
+        .star { font-size: 20px; cursor: pointer; transition: color .1s; user-select: none; }
+        .rating-done { font-size: .78rem; color: #059669; font-weight: 700; }
+
+        /* ── PROFILE LINK — clickable avatar & name ── */
+        .helper-profile-link { display:inline-flex; text-decoration:none; border-radius:50%; transition:opacity .15s, transform .15s; }
+        .helper-profile-link:hover { opacity:.85; transform:scale(1.08); }
+        .helper-name-link { font-size:.85rem; font-weight:600; color:var(--blue-dark); text-decoration:none; transition:color .15s; }
+        .helper-name-link:hover { color:var(--blue); text-decoration:underline; }
+
+        .no-offers { padding: 1.25rem; text-align: center; color: var(--slate-400); font-size: .84rem; }
+
+        .skeleton-list { display: flex; flex-direction: column; gap: 1rem; }
+        .skeleton-block { background: white; border-radius: 14px; padding: 1.25rem 1.5rem; border: 1px solid var(--blue-border); display: flex; flex-direction: column; gap: .75rem; }
+        .skeleton-line { height: 14px; border-radius: 6px; background: linear-gradient(90deg,#F1F5F9 25%,#E2E8F0 50%,#F1F5F9 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; }
+        .skeleton-line.s40{width:40%}.skeleton-line.s65{width:65%}.skeleton-line.s100{width:100%;height:10px}
+        @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+        .empty-state { background: white; border-radius: 16px; padding: 4rem 2rem; text-align: center; border: 2px dashed var(--blue-border); }
+        .empty-icon { font-size: 56px; margin-bottom: 1rem; opacity: .3; }
+        .empty-title { font-family:'Almarai',sans-serif; font-size: 1.3rem; font-weight: 700; color: var(--slate-900); margin-bottom: .4rem; }
+        .empty-desc { font-size: .875rem; color: var(--slate-500); }
+
+        .toast { position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--slate-900); color: white; padding: .75rem 1.5rem; border-radius: 10px; font-size: .875rem; font-weight: 500; z-index: 9999; transition: transform .3s ease; pointer-events: none; white-space: nowrap; }
+        .toast.show { transform: translateX(-50%) translateY(0); }
+        .toast.success { background: var(--green-dark); }
+        .toast.error { background: var(--red-dark); }
+
+        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 999; align-items: center; justify-content: center; }
+        .modal-overlay.open { display: flex; }
+        .modal-box { background: white; border-radius: 16px; padding: 2rem; max-width: 380px; width: 90%; box-shadow: 0 20px 60px rgba(0,0,0,.2); text-align: center; animation: fadeIn .2s ease; }
+        .modal-icon { font-size: 48px; margin-bottom: .75rem; }
+        .modal-title { font-family:'Almarai',sans-serif; font-size: 1.1rem; font-weight: 800; color: var(--slate-900); margin-bottom: .5rem; }
+        .modal-desc { font-size: .875rem; color: var(--slate-500); margin-bottom: 1.5rem; }
+        .modal-actions { display: flex; gap: .75rem; justify-content: center; }
+        .modal-confirm { padding: 8px 24px; border-radius: 8px; background: var(--yellow); color: white; border: none; font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; }
+        .modal-confirm:hover { background: #D97706; }
+        .modal-cancel { padding: 8px 24px; border-radius: 8px; background: var(--slate-100); color: var(--slate-700); border: 1px solid var(--slate-200); font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
+
+        #requestsList { display: none; flex-direction: column; gap: 1rem; }
+        #requestsList.visible { display: flex; }
+
+        @media(max-width:900px){.page{grid-template-columns:1fr}.sidebar{position:static}}
+        @media(max-width:640px){.page{padding:1rem}.hero{padding:1.25rem}}
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <a href="dashboard.html" class="logo">
+            <div class="logo-mark">🤝</div>
+            <h1>Sa3dni DZ</h1>
+        </a>
+        <div class="header-right">
+            <div class="dropdown-wrapper" id="notifWrapper">
+                <button class="icon-btn" id="notifBell" onclick="toggleNotifDropdown()" style="position:relative;">
+                    🔔
+                    <span id="notifBadge" style="display:none;position:absolute;top:-5px;right:-5px;background:#EF4444;color:white;border-radius:50%;font-size:10px;padding:2px 5px;font-weight:700;min-width:18px;text-align:center;line-height:14px;border:2px solid white;">0</span>
+                </button>
+                <div class="notif-dropdown" id="notifDropdown">
+                    <div class="notif-header">
+                        <span>🔔 <span data-t="notif_title">الإشعارات</span></span>
+                        <span class="notif-mark-all" onclick="markAllRead()" data-t="mark_all">تعليم الكل كمقروء</span>
+                    </div>
+                    <div id="notifList"><div class="notif-empty" data-t="no_notifs">لا إشعارات</div></div>
+                </div>
+            </div>
+            <div class="role-badge"><span class="role-badge-dot"></span><span data-t="role_seeker">أطلب مساعدة</span></div>
+            <a href="messages.html" class="icon-btn">💬</a>
+            <div class="dropdown-wrapper">
+                <button class="dropdown-btn" id="langBtn" onclick="toggleLang()">
+                    <span id="langFlag">🇩🇿</span><span id="langLabel">العربية</span>
+                    <svg class="chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7l5 5 5-5"/></svg>
+                </button>
+                <div class="dropdown-menu" id="langDropdown">
+                    <div class="dropdown-option" id="langOpt-ar" onclick="setLang('ar')">🇩🇿 العربية</div>
+                    <div class="dropdown-option" id="langOpt-fr" onclick="setLang('fr')">🇫🇷 Français</div>
+                    <div class="dropdown-option" id="langOpt-en" onclick="setLang('en')">🇬🇧 English</div>
+                </div>
+            </div>
+            <a href="profile.html" class="user-avatar" id="userAvatarBtn"><span id="userAvatarInitial">؟</span></a>
+        </div>
+    </div>
+</header>
+
+<div class="page">
+    <aside class="sidebar">
+        <nav><ul class="nav-list">
+            <li class="nav-item"><a href="seeker-home.html" class="nav-link"><span class="nav-icon">🏠</span><span data-t="nav_home">الرئيسية</span></a></li>
+            <li class="nav-item"><a href="seeker.html" class="nav-link"><span class="nav-icon">➕</span><span data-t="nav_create">نشر طلب</span></a></li>
+            <li class="nav-item"><a href="offers.html" class="nav-link active"><span class="nav-icon">📩</span><span data-t="nav_offers">العروض المستلمة</span></a></li>
+            <li class="nav-item"><a href="messages.html" class="nav-link"><span class="nav-icon">💬</span><span data-t="nav_messages">الرسائل</span></a></li>
+            <li class="nav-item"><a href="profile.html" class="nav-link"><span class="nav-icon">👤</span><span data-t="nav_profile">ملفي الشخصي</span></a></li>
+            <li class="nav-item"><a href="Settings.html" class="nav-link"><span class="nav-icon">⚙️</span><span data-t="nav_settings">الإعدادات</span></a></li>
+            <li class="nav-item"><div class="nav-divider"></div></li>
+            <li class="nav-item"><a href="index.html" class="nav-link" onclick="return confirmLogout()"><span class="nav-icon">🚪</span><span data-t="nav_logout">تسجيل الخروج</span></a></li>
+        </ul></nav>
+    </aside>
+
+    <main class="main">
+        <div class="hero">
+            <h2 data-t="page_title">العروض المستلمة 📩</h2>
+            <p data-t="page_sub">كل من أبدى استعداده لمساعدتك — راجع عروضهم واقبل من تشاء</p>
+        </div>
+
+        <div class="filter-bar">
+            <input type="text" id="searchInput" placeholder="ابحث في طلباتك..." oninput="filterAndRender()">
+            <select class="filter-select" id="statusFilter" onchange="filterAndRender()">
+                <option value="" data-t="filter_all">كل الحالات</option>
+                <option value="pending"  data-t="filter_pending">⏳ قيد الانتظار</option>
+                <option value="accepted" data-t="filter_accepted">✅ مقبول</option>
+                <option value="rejected" data-t="filter_rejected">❌ مرفوض</option>
+            </select>
+        </div>
+
+        <div class="skeleton-list" id="skeletonList">
+            <div class="skeleton-block"><div class="skeleton-line s40"></div><div class="skeleton-line s65"></div><div class="skeleton-line s100"></div></div>
+            <div class="skeleton-block"><div class="skeleton-line s40"></div><div class="skeleton-line s65"></div><div class="skeleton-line s100"></div></div>
+        </div>
+
+        <div id="requestsList"></div>
+
+        <div class="empty-state" id="emptyState" style="display:none">
+            <div class="empty-icon">📭</div>
+            <h3 class="empty-title" data-t="empty_title">لا توجد طلبات بعد</h3>
+            <p class="empty-desc" data-t="empty_desc">لم تنشر أي طلب مساعدة حتى الآن.</p>
+        </div>
+    </main>
+</div>
+
+<div class="modal-overlay" id="closeModal">
+    <div class="modal-box">
+        <div class="modal-icon">✅</div>
+        <div class="modal-title" data-t="modal_close_title">هل تم حل مشكلتك؟</div>
+        <div class="modal-desc" data-t="modal_close_desc">سيتم إغلاق هذا الطلب ولن يظهر للمتطوعين بعد الآن.</div>
+        <div class="modal-actions">
+            <button class="modal-confirm" onclick="confirmCloseRequest()" data-t="modal_confirm">نعم، تم الحل ✅</button>
+            <button class="modal-cancel" onclick="closeModal()" data-t="modal_cancel">إلغاء</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.3/dist/umd/supabase.min.js"></script>
+<script>
+const SUPABASE_URL = 'https://luxfkqjlslktxclbogrc.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx1eGZrcWpsc2xrdHhjbGJvZ3JjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY2MzAwNjAsImV4cCI6MjA5MjIwNjA2MH0._DIPhex_2XFBzfy_5m63Ql-F9zumZCVoGwwgXjtmAGU';
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const OFFERS_TABLE   = 'help_offers';
+const REQUESTS_TABLE = 'help_requests';
+const RATINGS_TABLE  = 'ratings';
+
+let currentUserId    = null;
+let allData          = [];
+let allNotifs        = [];
+let currentLang      = localStorage.getItem('sa3dni_lang') || 'ar';
+let pendingCloseId   = null;
+let myRatings        = {};
+let helperPhoneCache = {};
+let authToProfileId  = {};
+
+// Cache for live helper ratings (updated after submission)
+let helperLiveRatings = {}; // helperAuthId → { avg, count }
+
+const urlParams   = new URLSearchParams(window.location.search);
+const highlightId = urlParams.get('request');
+
+// ── TRANSLATIONS ──────────────────────────────────────────────────────────
+const TRANSLATIONS = {
+    ar: {
+        dir:'rtl', lang:'ar', flag:'🇩🇿', label:'العربية',
+        role_seeker:'أطلب مساعدة',
+        nav_home:'الرئيسية', nav_create:'نشر طلب', nav_offers:'العروض المستلمة',
+        nav_messages:'الرسائل', nav_profile:'ملفي الشخصي', nav_settings:'الإعدادات', nav_logout:'تسجيل الخروج',
+        logout_confirm:'هل تريد تسجيل الخروج؟',
+        page_title:'العروض المستلمة 📩',
+        page_sub:'كل من أبدى استعداده لمساعدتك — راجع عروضهم واقبل من تشاء',
+        filter_all:'كل الحالات', filter_pending:'⏳ قيد الانتظار', filter_accepted:'✅ مقبول', filter_rejected:'❌ مرفوض',
+        status_pending:'⏳ قيد الانتظار', status_accepted:'✅ مقبول', status_rejected:'❌ مرفوض',
+        accept_btn:'قبول', reject_btn:'رفض',
+        no_offers_title:'لا عروض بعد', no_offers_desc:'سيظهر هنا أي شخص يعرض مساعدتك',
+        empty_title:'لا توجد طلبات بعد', empty_desc:'لم تنشر أي طلب مساعدة حتى الآن.',
+        err_status:'خطأ في تحديث الحالة، حاول مرة أخرى.',
+        accepted_toast:'✅ تم قبول العرض!', rejected_toast:'❌ تم رفض العرض.',
+        notif_offer_accepted:'قبل عرضك', notif_offer_rejected:'رفض عرضك', seeker_unknown:'مستخدم',
+        closed_toast:'✅ تم إغلاق الطلب بنجاح.',
+        rated_toast:'⭐ شكراً على تقييمك!',
+        ago_min:'د', ago_hr:'س', ago_day:'ي',
+        offers_count: n => `${n} عرض`,
+        notif_title:'الإشعارات', mark_all:'تعليم الكل كمقروء', no_notifs:'لا إشعارات',
+        close_req_btn:'✅ أغلق الطلب', req_closed:'مغلق ✅',
+        modal_close_title:'هل تم حل مشكلتك؟',
+        modal_close_desc:'سيتم إغلاق هذا الطلب ولن يظهر للمتطوعين بعد الآن.',
+        modal_confirm:'نعم، تم الحل ✅', modal_cancel:'إلغاء',
+        contact_label:'📞 تواصل مع المتطوع:',
+        call_btn:'اتصل', whatsapp_btn:'واتساب', message_btn:'رسالة',
+        rate_label:'⭐ قيّم هذا المتطوع:',
+        rate_done:'قيّمت بـ',
+        edit_rating:'✏️ تعديل',
+        req_meta_label:'طلبك',
+        view_profile:'عرض الملف',
+    },
+    fr: {
+        dir:'ltr', lang:'fr', flag:'🇫🇷', label:'Français',
+        role_seeker:"Demande d'aide",
+        nav_home:'Accueil', nav_create:'Poster', nav_offers:'Offres reçues',
+        nav_messages:'Messages', nav_profile:'Mon profil', nav_settings:'Paramètres', nav_logout:'Se déconnecter',
+        logout_confirm:'Voulez-vous vous déconnecter ?',
+        page_title:'Offres reçues 📩',
+        page_sub:'Tous ceux prêts à vous aider',
+        filter_all:'Tous', filter_pending:'⏳ En attente', filter_accepted:'✅ Accepté', filter_rejected:'❌ Refusé',
+        status_pending:'⏳ En attente', status_accepted:'✅ Accepté', status_rejected:'❌ Refusé',
+        accept_btn:'Accepter', reject_btn:'Refuser',
+        no_offers_title:'Aucune offre', no_offers_desc:'Les offres apparaîtront ici',
+        empty_title:'Aucune demande', empty_desc:"Vous n'avez pas encore posté.",
+        err_status:'Erreur de mise à jour.',
+        accepted_toast:'✅ Offre acceptée !', rejected_toast:'❌ Offre refusée.',
+        notif_offer_accepted:'a accepté votre offre', notif_offer_rejected:'a refusé votre offre', seeker_unknown:'Utilisateur',
+        closed_toast:'✅ Demande fermée.', rated_toast:'⭐ Merci pour votre avis !',
+        ago_min:'m', ago_hr:'h', ago_day:'j',
+        offers_count: n => `${n} offre${n>1?'s':''}`,
+        notif_title:'Notifications', mark_all:'Tout marquer lu', no_notifs:'Aucune notification',
+        close_req_btn:'✅ Fermer', req_closed:'Fermée ✅',
+        modal_close_title:'Problème résolu ?',
+        modal_close_desc:'Cette demande sera fermée et ne sera plus visible.',
+        modal_confirm:'Oui, résolu ✅', modal_cancel:'Annuler',
+        contact_label:'📞 Contacter le bénévole :',
+        call_btn:'Appeler', whatsapp_btn:'WhatsApp', message_btn:'Message',
+        rate_label:'⭐ Évaluer ce bénévole :',
+        rate_done:'Noté',
+        edit_rating:'✏️ Modifier',
+        req_meta_label:'Votre demande',
+        view_profile:'Voir le profil',
+    },
+    en: {
+        dir:'ltr', lang:'en', flag:'🇬🇧', label:'English',
+        role_seeker:'Seeking Help',
+        nav_home:'Home', nav_create:'Post', nav_offers:'Received Offers',
+        nav_messages:'Messages', nav_profile:'My Profile', nav_settings:'Settings', nav_logout:'Log out',
+        logout_confirm:'Do you want to log out?',
+        page_title:'Received Offers 📩',
+        page_sub:'Everyone ready to help you',
+        filter_all:'All', filter_pending:'⏳ Pending', filter_accepted:'✅ Accepted', filter_rejected:'❌ Rejected',
+        status_pending:'⏳ Pending', status_accepted:'✅ Accepted', status_rejected:'❌ Rejected',
+        accept_btn:'Accept', reject_btn:'Reject',
+        no_offers_title:'No offers yet', no_offers_desc:'Offers from volunteers will appear here',
+        empty_title:'No requests yet', empty_desc:"You haven't posted any help requests yet.",
+        err_status:'Update error, please try again.',
+        accepted_toast:'✅ Offer accepted!', rejected_toast:'❌ Offer rejected.',
+        notif_offer_accepted:'accepted your offer', notif_offer_rejected:'rejected your offer', seeker_unknown:'User',
+        closed_toast:'✅ Request closed.', rated_toast:'⭐ Thanks for your rating!',
+        ago_min:'m', ago_hr:'h', ago_day:'d',
+        offers_count: n => `${n} offer${n!==1?'s':''}`,
+        notif_title:'Notifications', mark_all:'Mark all read', no_notifs:'No notifications',
+        close_req_btn:'✅ Close Request', req_closed:'Closed ✅',
+        modal_close_title:'Was your issue resolved?',
+        modal_close_desc:'This request will be closed and hidden from volunteers.',
+        modal_confirm:'Yes, resolved ✅', modal_cancel:'Cancel',
+        contact_label:'📞 Contact the volunteer:',
+        call_btn:'Call', whatsapp_btn:'WhatsApp', message_btn:'Message',
+        rate_label:'⭐ Rate this volunteer:',
+        rate_done:'Rated',
+        edit_rating:'✏️ Edit',
+        req_meta_label:'Your request',
+        view_profile:'View Profile',
+    }
+};
+
+function T(k){ const v = TRANSLATIONS[currentLang][k]; return (typeof v === 'function') ? v : (v || k); }
+
+// ── LANG ──────────────────────────────────────────────────────────────────
+function toggleLang(){
+    const dd=document.getElementById('langDropdown'), btn=document.getElementById('langBtn');
+    const open=dd.classList.toggle('open'); btn.classList.toggle('open',open);
+}
+document.addEventListener('click', e => {
+    const btn=document.getElementById('langBtn'), dd=document.getElementById('langDropdown');
+    if(btn&&!btn.contains(e.target)&&dd&&!dd.contains(e.target)){ dd.classList.remove('open'); btn.classList.remove('open'); }
+    const nw=document.getElementById('notifWrapper');
+    if(nw&&!nw.contains(e.target)){ const nd=document.getElementById('notifDropdown'); if(nd) nd.classList.remove('open'); }
+});
+function applyLang(lang){
+    const tr = TRANSLATIONS[lang] || TRANSLATIONS.ar;
+    currentLang = lang; localStorage.setItem('sa3dni_lang', lang);
+    document.documentElement.setAttribute('dir', tr.dir);
+    document.documentElement.setAttribute('lang', tr.lang);
+    document.getElementById('langFlag').textContent  = tr.flag;
+    document.getElementById('langLabel').textContent = tr.label;
+    ['ar','fr','en'].forEach(l => document.getElementById('langOpt-'+l).classList.toggle('active', l===lang));
+    document.querySelectorAll('[data-t]').forEach(el => {
+        const k = el.getAttribute('data-t');
+        if(tr[k] !== undefined && typeof tr[k] === 'string') el.textContent = tr[k];
+    });
+    document.getElementById('langDropdown').classList.remove('open');
+    document.getElementById('langBtn').classList.remove('open');
+    if(allData.length) filterAndRender();
+}
+function setLang(lang){ applyLang(lang); }
+function confirmLogout(){ return confirm(T('logout_confirm')); }
+
+// ── TOAST ─────────────────────────────────────────────────────────────────
+let toastTimer;
+function showToast(msg, type=''){
+    const el = document.getElementById('toast');
+    el.textContent = msg; el.className = 'toast show ' + type;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.className='toast', 3500);
+}
+
+// ── TIME ──────────────────────────────────────────────────────────────────
+function timeAgo(dateStr){
+    const mins = Math.floor((Date.now() - new Date(dateStr)) / 60000);
+    if(mins < 1)    return currentLang==='ar'?'الآن':'now';
+    if(mins < 60)   return mins + T('ago_min');
+    if(mins < 1440) return Math.floor(mins/60) + T('ago_hr');
+    return Math.floor(mins/1440) + T('ago_day');
+}
+function urgencyLabel(u){ if(u>=4) return '🔴'; if(u===3) return '🟡'; return '🟢'; }
+
+// ── MODAL ─────────────────────────────────────────────────────────────────
+function openCloseModal(reqId){ pendingCloseId = reqId; document.getElementById('closeModal').classList.add('open'); }
+function closeModal(){ document.getElementById('closeModal').classList.remove('open'); pendingCloseId = null; }
+async function confirmCloseRequest(){
+    if(!pendingCloseId) return;
+    const reqId = pendingCloseId; closeModal();
+    const strategies = [
+        () => db.from(REQUESTS_TABLE).update({ status:'closed' }).eq('id', reqId),
+        () => db.from(REQUESTS_TABLE).update({ status:'closed' }).eq('id', reqId).eq('seeker_id', currentUserId),
+        () => db.from(REQUESTS_TABLE).update({ status:'closed' }).eq('id', reqId).eq('seeker_id', window._realSeekerId || currentUserId),
+    ];
+    let success = false;
+    for(const attempt of strategies){
+        const { error } = await attempt();
+        if(!error){ success = true; break; }
+        console.warn('[CLOSE] strategy failed:', error.message);
+    }
+    if(!success){ showToast(T('err_status'), 'error'); return; }
+    allData = allData.map(d => d.request.id === reqId ? { ...d, request: { ...d.request, status:'closed' } } : d);
+    showToast(T('closed_toast'), 'success');
+    filterAndRender();
+}
+document.getElementById('closeModal').addEventListener('click', function(e){ if(e.target === this) closeModal(); });
+
+// ── NOTIFICATIONS ─────────────────────────────────────────────────────────
+function toggleNotifDropdown(){ document.getElementById('notifDropdown').classList.toggle('open'); }
+function renderNotifications(){
+    const badge = document.getElementById('notifBadge');
+    const listEl = document.getElementById('notifList');
+    const unread = allNotifs.filter(n => !n.is_read).length;
+    badge.style.display = unread > 0 ? 'inline' : 'none';
+    badge.textContent = unread > 9 ? '9+' : unread;
+    if(!allNotifs.length){ listEl.innerHTML = `<div class="notif-empty">${T('no_notifs')}</div>`; return; }
+    listEl.innerHTML = allNotifs.map(n => `
+        <div class="notif-item ${n.is_read?'':'unread'}" onclick="openNotification('${n.id}','${n.post_id||''}')">
+            <div class="notif-msg">${n.message||''}</div>
+            <div class="notif-time">${timeAgo(n.created_at)}</div>
+        </div>`).join('');
+}
+async function openNotification(notifId, postId){
+    await db.from('notifications').update({ is_read:true }).eq('id', notifId);
+    allNotifs = allNotifs.map(n => n.id===notifId ? {...n, is_read:true} : n);
+    renderNotifications();
+    document.getElementById('notifDropdown').classList.remove('open');
+    const notif = allNotifs.find(n => n.id === notifId);
+    const targetId = postId || notif?.post_id || notif?.request_id || notif?.help_request_id || notif?.offer_id || notif?.related_id || notif?.reference_id || null;
+    if(targetId && targetId !== 'null' && targetId !== ''){
+        window.location.href = `offers.html?request=${targetId}`;
+    } else {
+        window.location.href = 'offers.html';
+    }
+}
+async function markAllRead(){
+    if(!currentUserId) return;
+    await db.from('notifications').update({ is_read:true }).eq('recipient_id', currentUserId).eq('is_read', false);
+    allNotifs = allNotifs.map(n => ({...n, is_read:true}));
+    renderNotifications();
+}
+async function loadNotifications(userId){
+    const { data } = await db.from('notifications').select('*').eq('recipient_id', userId).order('created_at',{ascending:false}).limit(30);
+    allNotifs = data || [];
+    renderNotifications();
+    db.channel('notif-offers-'+userId)
+      .on('postgres_changes',{event:'INSERT',schema:'public',table:'notifications',filter:`recipient_id=eq.${userId}`},
+      payload => { allNotifs = [payload.new,...allNotifs]; renderNotifications(); loadPage(); })
+      .subscribe();
+}
+
+// ── RATING ────────────────────────────────────────────────────────────────
+function hoverStars(container, val){
+    container.querySelectorAll('.star').forEach((s, i) => {
+        s.style.color = i < val ? 'var(--yellow)' : '#D1D5DB';
+    });
+}
+function resetStars(container, currentVal){
+    container.querySelectorAll('.star').forEach((s, i) => {
+        s.style.color = i < currentVal ? 'var(--yellow)' : '#D1D5DB';
+    });
+}
+function resetRating(offerId, helperId, requestId){
+    delete myRatings[offerId];
+    const strip = document.getElementById('rating-strip-' + offerId);
+    if(strip) strip.outerHTML = buildRatingStrip({ id: offerId, helper_id: helperId }, requestId);
+}
+
+async function submitRating(offerId, helperId, requestId, stars){
+    const helperProfileId = authToProfileId[helperId];
+    const { data: seekerProfile } = await db
+        .from('profiles').select('id').eq('auth_user_id', currentUserId).maybeSingle();
+
+    if(!helperProfileId || !seekerProfile?.id){
+        console.error('Could not find profiles', { helperProfileId, seekerProfile });
+        showToast(T('err_status'), 'error');
+        return;
+    }
+
+    const { data: existing } = await db
+        .from(RATINGS_TABLE)
+        .select('id')
+        .eq('ratee_id', helperProfileId)
+        .eq('rater_id', seekerProfile.id)
+        .maybeSingle();
+
+    let error;
+    if(existing){
+        const { error: e } = await db
+            .from(RATINGS_TABLE)
+            .update({ score: stars })
+            .eq('id', existing.id);
+        error = e;
+    } else {
+        const { error: e } = await db
+            .from(RATINGS_TABLE)
+            .insert({
+                ratee_id:   helperProfileId,
+                rater_id:   seekerProfile.id,
+                score:      stars,
+                comment:    null,
+                created_at: new Date().toISOString()
+            });
+        error = e;
+    }
+
+    if(error){
+        console.error('Rating error:', error.message);
+        showToast(T('err_status'), 'error');
+        return;
+    }
+
+    // ── Recalculate aggregate and update profiles table ──
+    const { data: allRatings } = await db
+        .from(RATINGS_TABLE)
+        .select('score')
+        .eq('ratee_id', helperProfileId);
+
+    let newAvg = stars, newCount = 1;
+    if(allRatings?.length){
+        newCount = allRatings.length;
+        newAvg   = allRatings.reduce((sum, r) => sum + r.score, 0) / newCount;
+        await db.from('profiles').update({
+            rating:       parseFloat(newAvg.toFixed(2)),
+            rating_count: newCount
+        }).eq('id', helperProfileId);
+    }
+
+    // ── Update local cache so the offer card refreshes correctly ──
+    myRatings[offerId] = stars;
+    helperLiveRatings[helperId] = { avg: parseFloat(newAvg.toFixed(1)), count: newCount };
+
+    showToast(T('rated_toast'), 'success');
+
+    // ── Re-render just the rating strip (cheap) ──
+    const strip = document.getElementById('rating-strip-' + offerId);
+    if(strip) strip.outerHTML = buildRatingStrip({ id: offerId, helper_id: helperId }, requestId);
+
+    // ── Also refresh the helper's inline rating badge in the offer row ──
+    const ratingBadge = document.getElementById('helper-rating-badge-' + offerId);
+    if(ratingBadge){
+        ratingBadge.textContent = `⭐ ${newAvg.toFixed(1)}`;
+        ratingBadge.style.display = 'flex';
+    }
+}
+
+// ── FILTER ────────────────────────────────────────────────────────────────
+function filterAndRender(){
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    const status = document.getElementById('statusFilter').value;
+    const filtered = allData.map(d => {
+        const req = d.request;
+        if(q && !(req.title||'').toLowerCase().includes(q) && !(req.description||'').toLowerCase().includes(q)) return null;
+        let offers = d.offers;
+        if(status) offers = offers.filter(o => (o.status||'pending') === status);
+        return { request:req, offers };
+    }).filter(Boolean);
+    renderList(filtered);
+}
+
+// ── CONTACT STRIP ─────────────────────────────────────────────────────────
+function buildContactStrip(o){
+    const phone = helperPhoneCache[o.helper_id];
+    const helperName = encodeURIComponent(o._helperName || '');
+    const msgUrl = `messages.html?uid=${o.helper_id}&name=${helperName}`;
+    if(!phone) return `<div class="contact-strip">
+        <span class="contact-label">${T('contact_label')}</span>
+        <div class="contact-btns"><a href="${msgUrl}" class="btn-msg-sm">💬 ${T('message_btn')}</a></div>
+    </div>`;
+    const clean = phone.replace(/\D/g,'');
+    return `<div class="contact-strip">
+        <span class="contact-label">${T('contact_label')} <strong>${phone}</strong></span>
+        <div class="contact-btns">
+            <a href="tel:${phone}" class="btn-call">📞 ${T('call_btn')}</a>
+            <a href="https://wa.me/213${clean.replace(/^0/,'')}" target="_blank" class="btn-wa">💬 ${T('whatsapp_btn')}</a>
+            <a href="${msgUrl}" class="btn-msg-sm">✉️ ${T('message_btn')}</a>
+        </div>
+    </div>`;
+}
+
+// ── RATING STRIP ──────────────────────────────────────────────────────────
+function buildRatingStrip(o, requestId){
+    const existing = myRatings[o.id];
+
+    const starsHTML = [1,2,3,4,5].map(s =>
+        `<span class="star"
+            onclick="submitRating('${o.id}','${o.helper_id}','${requestId}',${s})"
+            onmouseover="hoverStars(this.parentElement,${s})"
+            onmouseout="resetStars(this.parentElement,${existing||0})"
+            style="color:${existing >= s ? 'var(--yellow)' : '#D1D5DB'}"
+        >★</span>`
+    ).join('');
+
+    const label = existing
+        ? `<span class="rating-label" style="color:#059669">✅ ${T('rate_done')} ${'⭐'.repeat(existing)} — <span style="font-size:11px;color:#92400E;cursor:pointer;text-decoration:underline" onclick="resetRating('${o.id}','${o.helper_id}','${requestId}')">${T('edit_rating')}</span></span>`
+        : `<span class="rating-label">${T('rate_label')}</span>`;
+
+    return `<div class="rating-strip" id="rating-strip-${o.id}">
+        ${label}
+        <div class="stars-row" id="stars-row-${o.id}">${starsHTML}</div>
+    </div>`;
+}
+
+// ── SCROLL TO HIGHLIGHTED REQUEST ─────────────────────────────────────────
+function scrollToHighlight(reqId, attempts = 0){
+    const el = document.getElementById('req-block-' + reqId);
+    if(el){
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.classList.add('highlighted');
+        setTimeout(() => el.classList.remove('highlighted'), 3500);
+    } else if(attempts < 20){
+        setTimeout(() => scrollToHighlight(reqId, attempts + 1), 100);
+    }
+}
+
+// ── RENDER LIST ───────────────────────────────────────────────────────────
+function renderList(data){
+    const list  = document.getElementById('requestsList');
+    const empty = document.getElementById('emptyState');
+
+    if(!data.length){ list.classList.remove('visible'); empty.style.display='block'; return; }
+    empty.style.display = 'none';
+
+    const seekerInit = document.getElementById('userAvatarInitial')?.textContent || 'أ';
+    const seekerAvatarHtml = `<div class="req-avatar" style="background:linear-gradient(135deg,#3B82F6,#1D4ED8)">${seekerInit}</div>`;
+
+    list.innerHTML = data.map((d, idx) => {
+        const req      = d.request;
+        const offers   = d.offers;
+        const urg      = Number(req.urgency) || 1;
+        const isClosed = req.status === 'closed';
+        const isHighlighted = (highlightId && req.id === highlightId);
+
+        const closeCtrl = isClosed
+            ? `<span class="req-closed-badge">${T('req_closed')}</span>`
+            : `<button class="btn-close-req" onclick="openCloseModal('${req.id}')">${T('close_req_btn')}</button>`;
+
+        let offersHTML = '';
+        if(!offers.length){
+            offersHTML = `<div class="no-offers"><div style="font-size:32px;opacity:.25;margin-bottom:.4rem">📭</div>${T('no_offers_title')}<br><span style="font-size:.76rem;color:#CBD5E1">${T('no_offers_desc')}</span></div>`;
+        } else {
+            offersHTML = offers.map(o => {
+                const name    = o._helperName || '؟';
+                const initial = name.charAt(0).toUpperCase();
+                const avatarInner = o._helperAvatar
+                    ? `<img src="${o._helperAvatar}" onerror="this.outerHTML='${initial}'">`
+                    : initial;
+                const status    = o.status || 'pending';
+                const isPending = status === 'pending';
+
+                // Use live rating from cache if available (post-submission), otherwise use loaded value
+                const liveRating = helperLiveRatings[o.helper_id];
+                const avgRating  = liveRating ? liveRating.avg : o._helperAvgRating;
+                const ratingDisplay = avgRating
+                    ? `<span class="helper-rating" id="helper-rating-badge-${o.id}" style="display:flex">⭐ ${avgRating}</span>`
+                    : `<span class="helper-rating" id="helper-rating-badge-${o.id}" style="display:none"></span>`;
+
+                let actionsHTML = '';
+                if(isPending && !isClosed){
+                    actionsHTML = `<div class="offer-actions">
+                        <button class="btn-accept" onclick="updateStatus('${o.id}','${req.id}','rejected',this)">${T('reject_btn')}</button>
+                        <button class="btn-reject" onclick="updateStatus('${o.id}','${req.id}','accepted',this)">${T('accept_btn')}</button>
+                    </div>`;
+                } else if(status !== 'pending'){
+                    actionsHTML = `<div class="offer-actions"><span class="status-badge ${status}">${T('status_'+status)}</span></div>`;
+                }
+
+                const contactHTML = status === 'accepted' ? buildContactStrip(o) : '';
+                const ratingHTML  = status === 'accepted' ? buildRatingStrip(o, req.id) : '';
+
+                // ── Profile URL — pass helper's auth_user_id as ?uid= ──
+                const profileUrl = `profile.html?uid=${encodeURIComponent(o.helper_id)}`;
+
+                return `<div class="offer-row" id="offer-card-${o.id}">
+                    <div class="offer-message">${o.message || ''}</div>
+                    <div class="offer-bottom">
+                        <div class="helper-info">
+                            <a href="${profileUrl}" class="helper-profile-link" title="${T('view_profile')}: ${name}">
+                                <div class="helper-avatar-sm">${avatarInner}</div>
+                            </a>
+                            <span style="font-size:.78rem;color:var(--slate-400)">${currentLang==='ar'?'عرض من':'Offre de'} </span>
+                            <a href="${profileUrl}" class="helper-name-link">${name}</a>
+                            ${ratingDisplay}
+                            <span style="font-size:.75rem;color:var(--slate-400)">· ${timeAgo(o.created_at)}</span>
+                        </div>
+                        ${actionsHTML}
+                    </div>
+                    ${contactHTML}
+                    ${ratingHTML}
+                </div>`;
+            }).join('');
+        }
+
+        return `<div class="request-card${isHighlighted?' highlighted':''}" id="req-block-${req.id}" style="animation-delay:${idx*0.05}s">
+            <div class="req-top">
+                ${seekerAvatarHtml}
+                <div class="req-body">
+                    <div class="req-title-row">
+                        <span class="req-title">${req.title || req.description || '—'}</span>
+                        <span class="req-cat-badge">${req.category || 'أخرى'}</span>
+                    </div>
+                    <div class="req-meta-row">
+                        <span>${T('req_meta_label')}</span>
+                        ${req.wilaya ? `<span>· 📍 ${req.wilaya}${req.commune?', '+req.commune:''}</span>` : ''}
+                        <span>· ${timeAgo(req.created_at)}</span>
+                        <span>${urgencyLabel(urg)}</span>
+                    </div>
+                </div>
+                <div class="req-status-area">${closeCtrl}</div>
+            </div>
+            ${offersHTML}
+        </div>`;
+    }).join('');
+
+    list.classList.add('visible');
+    if(highlightId) scrollToHighlight(window._resolvedHighlightId || highlightId);
+}
+
+// ── UPDATE OFFER STATUS ───────────────────────────────────────────────────
+async function updateStatus(offerId, requestId, newStatus, btn){
+    btn.disabled = true;
+    const row = btn.closest('.offer-row');
+    row.querySelectorAll('button').forEach(b => b.disabled = true);
+
+    const { error } = await db.from(OFFERS_TABLE).update({ status:newStatus }).eq('id', offerId);
+    if(error){ showToast(T('err_status'),'error'); row.querySelectorAll('button').forEach(b => b.disabled=false); return; }
+
+    allData = allData.map(d => ({ ...d, offers: d.offers.map(o => o.id===offerId ? {...o,status:newStatus} : o) }));
+
+    if(newStatus === 'accepted'){
+        const closeRes = await db.from(REQUESTS_TABLE).update({ status:'closed' }).eq('id', requestId).eq('seeker_id', currentUserId);
+        if(closeRes.error){
+            await db.from(REQUESTS_TABLE).update({ status:'closed' }).eq('id', requestId);
+        }
+        allData = allData.map(d => d.request.id===requestId ? {...d, request:{...d.request, status:'closed'}} : d);
+    }
+
+    // Notify the helper about accept/reject
+    try{
+        const offer = allData.flatMap(d => d.offers).find(o => o.id === offerId);
+        const helperAuthId = offer?.helper_id || null; // helper_id is already auth UUID
+        if(helperAuthId && helperAuthId !== currentUserId){
+            const seekerName = (window._currentProfile?.full_name || '').trim()
+                || (window._currentProfile?.username || '').trim()
+                || T('seeker_unknown');
+            const req = allData.find(d => d.request.id === requestId)?.request;
+            const titleText = req?.title || '';
+            const notifMsg = newStatus === 'accepted'
+                ? `✅ **${seekerName}** ${T('notif_offer_accepted') || 'قبلت عرضك'}${titleText ? ': "' + titleText + '"' : ''}`
+                : `❌ **${seekerName}** ${T('notif_offer_rejected') || 'رفضت عرضك'}${titleText ? ': "' + titleText + '"' : ''}`;
+            await db.from('notifications').insert({
+                recipient_id: helperAuthId,
+                sender_id: currentUserId,
+                post_id: requestId,
+                type: newStatus,
+                message: notifMsg,
+                is_read: false
+            });
+        }
+    }catch(ne){ console.warn('notify helper (non-fatal):', ne); }
+
+    showToast(newStatus==='accepted' ? T('accepted_toast') : T('rejected_toast'), newStatus==='accepted' ? 'success' : 'error');
+    filterAndRender();
+}
+
+// ── AVATAR ────────────────────────────────────────────────────────────────
+function setUserAvatar(profile, authUser){
+    const btn     = document.getElementById('userAvatarBtn');
+    const initial = document.getElementById('userAvatarInitial');
+    const name    = (profile?.full_name||'').trim() || (profile?.email||authUser?.email||'').split('@')[0] || '؟';
+    const ini     = name !== '؟' ? name.charAt(0).toUpperCase() : '؟';
+    if(profile?.avatar_url){
+        btn.innerHTML = `<img src="${profile.avatar_url}" alt="${ini}" style="width:40px;height:40px;object-fit:cover;border-radius:8px;" onerror="this.outerHTML='${ini}'">`;
+    } else {
+        initial.textContent = ini;
+    }
+}
+
+// ── MAIN LOAD ─────────────────────────────────────────────────────────────
+async function loadPage(){
+    const { data:{ user } } = await db.auth.getUser();
+    if(!user){ window.location.href = 'index.html'; return; }
+    currentUserId = user.id;
+
+    const { data:profile } = await db.from('profiles').select('id,full_name,email,avatar_url').eq('auth_user_id', user.id).maybeSingle();
+    window._currentProfile = profile; // stored for use in updateStatus notifications
+    setUserAvatar(profile, user);
+
+    if(allNotifs.length === 0) await loadNotifications(user.id);
+
+    // ── Fetch requests ──
+    let requests = [];
+
+    const r1 = await db
+        .from(REQUESTS_TABLE)
+        .select('id,seeker_id,title,description,wilaya,commune,category,urgency,status,created_at')
+        .eq('seeker_id', user.id)
+        .order('created_at',{ascending:false});
+    requests = r1.data || [];
+
+    console.log('[DEBUG] auth user.id:', user.id);
+    console.log('[DEBUG] profile.id:', profile?.id);
+    console.log('[DEBUG] requests by auth id:', requests.length);
+
+    if(profile?.id && profile.id !== user.id){
+        const r2 = await db
+            .from(REQUESTS_TABLE)
+            .select('id,seeker_id,title,description,wilaya,commune,category,urgency,status,created_at')
+            .eq('seeker_id', profile.id)
+            .order('created_at',{ascending:false});
+        console.log('[DEBUG] requests by profile.id:', r2.data?.length || 0);
+        if(r2.data?.length) requests = [...requests, ...r2.data];
+    }
+
+    if(!requests.length && highlightId){
+        const r3 = await db
+            .from(REQUESTS_TABLE)
+            .select('id,seeker_id,title,description,wilaya,commune,category,urgency,status,created_at')
+            .eq('id', highlightId);
+        if(r3.data?.length){
+            const realSeekerId = r3.data[0].seeker_id;
+            const r4 = await db
+                .from(REQUESTS_TABLE)
+                .select('id,seeker_id,title,description,wilaya,commune,category,urgency,status,created_at')
+                .eq('seeker_id', realSeekerId)
+                .order('created_at',{ascending:false});
+            requests = r4.data?.length ? r4.data : r3.data;
+        }
+    }
+
+    console.log('[DEBUG] total requests found:', requests.length);
+    document.getElementById('skeletonList').style.display = 'none';
+
+    if(!requests.length){ document.getElementById('emptyState').style.display='block'; return; }
+
+    const reqIds = requests.map(r => r.id);
+    const { data:offers } = await db
+        .from(OFFERS_TABLE)
+        .select('id,help_request_id,helper_id,message,status,created_at')
+        .in('help_request_id', reqIds)
+        .order('created_at',{ascending:true});
+
+    // ── Build authToProfileId map ──
+    const helperIds = [...new Set((offers||[]).map(o => o.helper_id))];
+    authToProfileId = {};
+
+    let helperMap = {};
+    if(helperIds.length){
+        const { data:helpers } = await db
+            .from('profiles')
+            .select('id,auth_user_id,full_name,email,avatar_url,phone')
+            .in('auth_user_id', helperIds);
+
+        (helpers||[]).forEach(h => { authToProfileId[h.auth_user_id] = h.id; });
+
+        const helperProfileIds = Object.values(authToProfileId);
+        const { data: avgRatings } = helperProfileIds.length
+            ? await db.from(RATINGS_TABLE).select('ratee_id, score').in('ratee_id', helperProfileIds)
+            : { data: [] };
+
+        const ratingsByProfileId = {};
+        (avgRatings||[]).forEach(r => {
+            if(!ratingsByProfileId[r.ratee_id]) ratingsByProfileId[r.ratee_id] = [];
+            ratingsByProfileId[r.ratee_id].push(r.score);
+        });
+
+        (helpers||[]).forEach(h => {
+            const profileId = authToProfileId[h.auth_user_id];
+            const ratings   = profileId ? (ratingsByProfileId[profileId] || []) : [];
+            const avg       = ratings.length ? (ratings.reduce((a,b) => a+b, 0) / ratings.length).toFixed(1) : null;
+            const name      = (h.full_name&&h.full_name.trim()) ? h.full_name.trim() : (h.email ? h.email.split('@')[0] : '؟');
+            helperMap[h.auth_user_id] = { name, avatar: h.avatar_url||null, avgRating: avg };
+            if(h.phone) helperPhoneCache[h.auth_user_id] = h.phone;
+
+            // Seed the live rating cache from DB values
+            if(avg !== null){
+                helperLiveRatings[h.auth_user_id] = { avg: parseFloat(avg), count: ratings.length };
+            }
+        });
+    }
+
+    (offers||[]).forEach(o => {
+        const p = helperMap[o.helper_id] || {};
+        o._helperName      = p.name      || '؟';
+        o._helperAvatar    = p.avatar    || null;
+        o._helperAvgRating = p.avgRating || null;
+    });
+
+    // ── Load seeker's existing ratings ──
+    const { data: seekerProfile } = await db
+        .from('profiles').select('id').eq('auth_user_id', user.id).maybeSingle();
+
+    if(seekerProfile?.id){
+        const { data: myRatingRows } = await db
+            .from(RATINGS_TABLE)
+            .select('ratee_id, score')
+            .eq('rater_id', seekerProfile.id);
+
+        const ratingByRatee = {};
+        (myRatingRows||[]).forEach(r => { ratingByRatee[r.ratee_id] = r.score; });
+
+        (offers||[]).forEach(o => {
+            const helperProfileId = authToProfileId[o.helper_id];
+            if(helperProfileId && ratingByRatee[helperProfileId] !== undefined){
+                myRatings[o.id] = ratingByRatee[helperProfileId];
+            }
+        });
+    }
+
+    // ── Resolve highlight ──
+    let resolvedHighlightId = highlightId;
+    if(highlightId){
+        const directMatch = requests.find(r => r.id === highlightId);
+        if(!directMatch){
+            const matchingOffer = (offers||[]).find(o => o.id === highlightId);
+            if(matchingOffer) resolvedHighlightId = matchingOffer.help_request_id;
+        }
+    }
+
+    let sortedRequests = [...requests];
+    if(resolvedHighlightId){
+        sortedRequests = [
+            ...sortedRequests.filter(r => r.id === resolvedHighlightId),
+            ...sortedRequests.filter(r => r.id !== resolvedHighlightId)
+        ];
+    }
+
+    allData = sortedRequests.map(req => ({
+        request: req,
+        offers: (offers||[]).filter(o => o.help_request_id === req.id)
+    }));
+
+    if(resolvedHighlightId && resolvedHighlightId !== highlightId){
+        window._resolvedHighlightId = resolvedHighlightId;
+    }
+    if(requests.length) window._realSeekerId = requests[0].seeker_id;
+
+    filterAndRender();
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────
+applyLang(currentLang);
+
+if(highlightId){
+    const banner = document.createElement('div');
+    banner.id = 'debug-banner';
+    banner.style.cssText = 'position:fixed;bottom:0;left:0;right:0;background:#1D4ED8;color:white;font-size:12px;padding:6px 12px;z-index:9999;font-family:monospace;display:flex;gap:12px;align-items:center;';
+    banner.innerHTML = `<span>🔍 URL param: <strong>${highlightId}</strong></span><span id="debug-status">Loading...</span><button onclick="document.getElementById('debug-banner').remove()" style="margin-inline-start:auto;background:rgba(255,255,255,.2);border:none;color:white;border-radius:4px;padding:2px 8px;cursor:pointer">✕</button>`;
+    document.body.appendChild(banner);
+}
+
+loadPage().then(() => {
+    if(highlightId){
+        const status = document.getElementById('debug-status');
+        if(status){
+            const resolved = window._resolvedHighlightId || highlightId;
+            const el = document.getElementById('req-block-' + resolved);
+            status.textContent = el
+                ? `✅ Found as request: ${resolved}`
+                : `❌ Not found. Resolved ID: ${resolved} | Total requests: ${allData.length}`;
+        }
+    }
+});
+</script>
+</body>
+</html>

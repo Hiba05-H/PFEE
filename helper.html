@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قدم مساعدة - Sa3dni DZ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'IBM Plex Sans Arabic', sans-serif; background: #F0FDF4; color: #334155; line-height: 1.6; }
+
+        /* ── HEADER ── */
+        header { background: white; border-bottom: 1px solid #E2E8F0; padding: 1rem 2rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 50; }
+        .header-inner { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; gap: .75rem; text-decoration: none; color: #0F172A; }
+        .logo-mark { width: 40px; height: 40px; background: linear-gradient(135deg, #10B981, #059669); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+        .logo h1 { font-family: 'Almarai', sans-serif; font-size: 1.25rem; font-weight: 800; }
+        .header-right { display: flex; align-items: center; gap: .75rem; }
+        .role-badge { display: flex; align-items: center; gap: 6px; padding: 7px 13px; height: 36px; border-radius: 8px; font-size: 13px; font-weight: 500; font-family: inherit; border: 1px solid #BBF7D0; background: #F0FDF4; color: #059669; white-space: nowrap; }
+        .role-badge .role-dot { width: 9px; height: 9px; border-radius: 50%; background: #10B981; display: inline-block; flex-shrink: 0; }
+        .dropdown-wrapper { position: relative; }
+        .dropdown-btn { display: flex; align-items: center; gap: 6px; padding: 7px 13px; border: 1px solid #E2E8F0; border-radius: 8px; background: white; color: #334155; cursor: pointer; font-size: 13px; font-weight: 500; font-family: inherit; transition: border-color .2s; white-space: nowrap; }
+        .dropdown-btn:hover { border-color: #CBD5E1; }
+        .dropdown-btn .chevron { margin-inline-start: auto; width: 14px; height: 14px; color: #94A3B8; transition: transform .2s; }
+        .dropdown-btn.open .chevron { transform: rotate(180deg); }
+        .dropdown-menu { display: none; position: absolute; top: calc(100% + 6px); background: white; border: 1px solid #E2E8F0; border-radius: 10px; overflow: hidden; min-width: 160px; z-index: 200; box-shadow: 0 4px 20px rgba(0,0,0,.1); }
+        [dir="rtl"] .dropdown-menu { right: 0; }
+        [dir="ltr"] .dropdown-menu { left: 0; }
+        .dropdown-menu.open { display: block; }
+        .dropdown-option { display: flex; align-items: center; gap: 8px; padding: 10px 14px; cursor: pointer; font-size: 13px; color: #334155; transition: background .15s; }
+        .dropdown-option:hover { background: #F1F5F9; }
+        .dropdown-option.active { color: #10B981; font-weight: 600; }
+        .user-avatar { width: 40px; height: 40px; border-radius: 8px; background: linear-gradient(135deg, #10B981, #059669); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; cursor: pointer; }
+
+        /* ── LAYOUT ── */
+        .page-wrap { max-width: 1400px; margin: 0 auto; padding: 2rem; display: grid; grid-template-columns: 250px 1fr; gap: 2rem; }
+        .sidebar { background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,.05); height: fit-content; position: sticky; top: 80px; }
+        .nav-list { list-style: none; }
+        .nav-item { margin-bottom: .4rem; }
+        .nav-link { display: flex; align-items: center; gap: .75rem; padding: .7rem 1rem; border-radius: 8px; text-decoration: none; color: #64748B; font-weight: 500; transition: all .2s; }
+        .nav-link:hover { background: #DCFCE7; color: #166534; }
+        .nav-link.active { background: #DCFCE7; color: #059669; font-weight: 600; }
+        .nav-icon { font-size: 20px; }
+        .nav-divider { border-top: 1px solid #E2E8F0; margin: .75rem 0; }
+        .main-content { display: flex; flex-direction: column; gap: 2rem; }
+
+        /* ── HERO ── */
+        .hero-banner { background: linear-gradient(135deg, #10B981, #059669); border-radius: 16px; padding: 2rem 2.5rem; color: white; box-shadow: 0 4px 14px rgba(16,185,129,.35); display: flex; align-items: center; gap: 1.5rem; }
+        .hero-icon { font-size: 56px; flex-shrink: 0; line-height: 1; }
+        .hero-text h2 { font-family: 'Almarai', sans-serif; font-size: 1.75rem; font-weight: 800; margin-bottom: .35rem; }
+        .hero-text p { opacity: .9; font-size: 1rem; }
+
+        /* ── STATS ── */
+        .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+        .stat-card { background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,.05); text-align: center; }
+        .stat-num { font-family: 'Almarai', sans-serif; font-size: 2rem; font-weight: 800; color: #10B981; margin-bottom: .25rem; }
+        .stat-label { font-size: .85rem; color: #64748B; }
+
+        /* ── FORM CARD ── */
+        .form-card { background: white; border-radius: 16px; padding: 2rem; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+        .form-card-title { font-family: 'Almarai', sans-serif; font-size: 1.3rem; font-weight: 700; color: #0F172A; margin-bottom: 1.75rem; padding-bottom: 1rem; border-bottom: 2px solid #DCFCE7; display: flex; align-items: center; gap: .6rem; }
+        .section-header { font-family: 'Almarai', sans-serif; font-size: 1rem; font-weight: 700; color: #0F172A; margin: 1.75rem 0 1rem; padding: .6rem 1rem; background: #F8FAFC; border-radius: 8px; border-inline-start: 3px solid #10B981; display: flex; align-items: center; gap: .5rem; grid-column: 1 / -1; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+        .form-group { display: flex; flex-direction: column; gap: .5rem; }
+        .form-group.full { grid-column: 1 / -1; }
+        label { font-size: .875rem; font-weight: 600; color: #374151; }
+        label .req { color: #EF4444; margin-inline-start: 2px; }
+        .location-row { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+        input[type="text"], input[type="tel"], input[type="number"], select, textarea { width: 100%; padding: .75rem 1rem; border: 1.5px solid #E2E8F0; border-radius: 10px; font-size: .9rem; font-family: inherit; color: #0F172A; background: #F8FAFC; transition: border-color .2s, box-shadow .2s; outline: none; }
+        input[type="text"]:focus, input[type="tel"]:focus, input[type="number"]:focus, select:focus, textarea:focus { border-color: #10B981; box-shadow: 0 0 0 3px rgba(16,185,129,.15); background: white; }
+        select:disabled { opacity: .5; cursor: not-allowed; }
+        textarea { resize: vertical; min-height: 120px; }
+        .input-group { display: flex; align-items: stretch; border: 1.5px solid #E2E8F0; border-radius: 10px; overflow: hidden; background: #F8FAFC; transition: border-color .2s, box-shadow .2s; }
+        .input-group:focus-within { border-color: #10B981; box-shadow: 0 0 0 3px rgba(16,185,129,.15); background: white; }
+        .input-group input { border: none; border-radius: 0; background: transparent; box-shadow: none !important; flex: 1; }
+        .input-group input:focus { border: none; box-shadow: none; background: transparent; }
+        .input-addon { padding: 0 .9rem; background: #F1F5F9; border-inline-start: 1px solid #E2E8F0; display: flex; align-items: center; font-size: .82rem; color: #64748B; font-weight: 600; white-space: nowrap; }
+        [dir="rtl"] .input-addon { border-inline-start: none; border-inline-end: 1px solid #E2E8F0; }
+
+        /* ── CHIPS ── */
+        .chip-grid { display: flex; flex-wrap: wrap; gap: .5rem; }
+        .chip { padding: .45rem 1rem; border-radius: 100px; border: 1.5px solid #E2E8F0; font-size: .82rem; font-weight: 500; cursor: pointer; transition: all .15s; color: #64748B; background: white; }
+        .chip:hover { border-color: #10B981; color: #059669; }
+        .chip.selected { border-color: #10B981; background: #DCFCE7; color: #059669; font-weight: 600; }
+        .avail-row { display: flex; gap: .75rem; flex-wrap: wrap; }
+        .avail-opt { padding: .6rem 1.1rem; border-radius: 100px; border: 1.5px solid #E2E8F0; font-size: .82rem; font-weight: 500; cursor: pointer; color: #64748B; transition: all .15s; }
+        .avail-opt:hover { border-color: #10B981; }
+        .avail-opt.selected { border-color: #10B981; background: #DCFCE7; color: #059669; font-weight: 600; }
+        .toggle-row { display: flex; gap: .6rem; flex-wrap: wrap; }
+        .toggle-chip { padding: .55rem 1.1rem; border-radius: 100px; border: 1.5px solid #E2E8F0; font-size: .82rem; font-weight: 500; cursor: pointer; color: #64748B; background: white; transition: all .15s; }
+        .toggle-chip:hover { border-color: #10B981; }
+        .toggle-chip.selected-yes { border-color: #10B981; background: #DCFCE7; color: #059669; font-weight: 600; }
+        .toggle-chip.selected-no { border-color: #F97316; background: #FFF7ED; color: #C2410C; font-weight: 600; }
+
+        /* ── PAID PANEL WRAPPER ── */
+        .paid-panel { grid-column: 1 / -1; background: #FFFBEB; border: 1.5px solid #FDE68A; border-radius: 14px; padding: 1.5rem; display: none; flex-direction: column; gap: 1.25rem; }
+        .paid-panel.visible { display: flex; }
+        .paid-panel-header { display: flex; align-items: center; gap: .6rem; font-family: 'Almarai', sans-serif; font-size: .95rem; font-weight: 700; color: #92400E; margin-bottom: .25rem; }
+
+        /* ═══════════════════════════════════════════════
+           NEW RENTAL PRICING CALCULATOR
+        ═══════════════════════════════════════════════ */
+
+        /* Ticker display */
+        .ticker-board {
+            background: white;
+            border: 1.5px solid #E2E8F0;
+            border-radius: 14px;
+            padding: 1.5rem;
+            transition: border-color .3s, box-shadow .3s;
+        }
+        .ticker-board.active {
+            border-color: #10B981;
+            box-shadow: 0 6px 24px rgba(16,185,129,.15);
+        }
+        .ticker-board-label {
+            font-size: 11px;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: #94A3B8;
+            margin-bottom: .4rem;
+            transition: color .3s;
+        }
+        .ticker-board.active .ticker-board-label { color: #059669; }
+
+        .ticker-total-row { display: flex; align-items: baseline; gap: 8px; }
+        .ticker-total-num {
+            font-family: 'Almarai', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            color: #CBD5E1;
+            line-height: 1;
+            transition: color .25s;
+            font-variant-numeric: tabular-nums;
+        }
+        .ticker-total-num.has-value { color: #10B981; }
+        .ticker-total-num.bump { animation: bump .35s cubic-bezier(.34,1.56,.64,1); }
+        @keyframes bump { 0%{transform:scale(1)} 45%{transform:scale(1.08)} 100%{transform:scale(1)} }
+        .ticker-currency-lbl {
+            font-size: 1rem; font-weight: 700;
+            color: #94A3B8; transition: color .25s;
+        }
+        .ticker-board.active .ticker-currency-lbl { color: #059669; }
+
+        /* Formula pills */
+        .formula-pills {
+            display: flex; align-items: center;
+            gap: 6px; flex-wrap: wrap;
+            margin-top: .75rem;
+        }
+        .f-pill {
+            display: inline-flex; align-items: center; gap: 4px;
+            background: #F8FAFC;
+            border: 1.5px solid #E2E8F0;
+            border-radius: 100px;
+            padding: 3px 12px;
+            font-size: .8rem; font-weight: 600;
+            color: #94A3B8;
+            transition: all .2s;
+            font-variant-numeric: tabular-nums;
+        }
+        .f-pill.lit { border-color: #10B981; background: #DCFCE7; color: #059669; }
+        .f-op { font-size: 1rem; color: #CBD5E1; font-weight: 800; transition: color .3s; }
+        .ticker-board.active .f-op { color: #6EE7B7; }
+        .f-unit { font-size: .72rem; color: #94A3B8; font-style: italic; }
+
+        /* Unit selector buttons */
+        .unit-selector { display: flex; gap: .5rem; flex-wrap: wrap; }
+        .unit-btn {
+            padding: .45rem 1.1rem;
+            border-radius: 100px;
+            border: 1.5px solid #E2E8F0;
+            background: white;
+            color: #64748B;
+            font-size: .82rem; font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all .15s;
+        }
+        .unit-btn:hover { border-color: #10B981; color: #059669; }
+        .unit-btn.active {
+            border-color: #10B981;
+            background: #DCFCE7;
+            color: #059669;
+        }
+
+        /* Pricing inputs grid */
+        .pricing-inputs-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1rem;
+        }
+
+        /* Duration slider */
+        .duration-wrap { display: flex; flex-direction: column; gap: .5rem; }
+        .duration-track { display: flex; align-items: center; gap: .75rem; }
+        input[type="range"] {
+            flex: 1;
+            -webkit-appearance: none;
+            height: 4px;
+            background: #E2E8F0;
+            border-radius: 2px;
+            outline: none;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px; height: 20px;
+            border-radius: 50%;
+            background: #10B981;
+            border: 2px solid white;
+            box-shadow: 0 1px 4px rgba(0,0,0,.2);
+            cursor: pointer;
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 20px; height: 20px;
+            border-radius: 50%;
+            background: #10B981;
+            border: 2px solid white;
+            cursor: pointer;
+        }
+        .dur-val-badge {
+            min-width: 52px; text-align: center;
+            background: #DCFCE7;
+            border: 1.5px solid #10B981;
+            border-radius: 8px;
+            padding: .3rem .6rem;
+            font-size: .88rem; font-weight: 700;
+            color: #059669;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Breakdown table */
+        .breakdown-card {
+            background: #F8FAFC;
+            border-radius: 10px;
+            padding: 1rem 1.25rem;
+            border: 1px solid #E2E8F0;
+        }
+        .breakdown-card-title {
+            font-size: .75rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: .06em;
+            color: #94A3B8; margin-bottom: .75rem;
+        }
+        .breakdown-table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+        .breakdown-table td { padding: 5px 0; border-bottom: 1px dashed #E2E8F0; color: #64748B; }
+        .breakdown-table td:last-child { text-align: end; font-weight: 600; color: #334155; font-variant-numeric: tabular-nums; }
+        .breakdown-table tr:last-child td { border-bottom: none; }
+        .breakdown-table .bd-total td { color: #059669; font-size: .95rem; font-weight: 700; }
+        .breakdown-table .bd-total td:last-child { color: #059669; }
+
+        /* Context tip */
+        .context-tip {
+            display: none;
+            background: #FEF9C3; border: 1px solid #FDE68A;
+            border-radius: 8px; padding: .75rem 1rem;
+            font-size: .82rem; color: #854D0E;
+            gap: .5rem; align-items: flex-start;
+        }
+        .context-tip.show { display: flex; }
+
+        /* ═══════════════════════════════════════════════ */
+
+        /* Advanced settings */
+        .adv-toggle { display: flex; align-items: center; justify-content: space-between; cursor: pointer; padding: .75rem 1rem; background: #FEF3C7; border: 1.5px solid #FDE68A; border-radius: 10px; user-select: none; transition: background .15s; }
+        .adv-toggle:hover { background: #FDE68A; }
+        .adv-toggle-label { display: flex; align-items: center; gap: .5rem; font-size: .85rem; font-weight: 600; color: #92400E; }
+        .adv-chevron { width: 16px; height: 16px; color: #B45309; transition: transform .25s; flex-shrink: 0; }
+        .adv-toggle.open .adv-chevron { transform: rotate(180deg); }
+        .adv-body { display: none; flex-direction: column; gap: 1.25rem; padding-top: .5rem; }
+        .adv-body.open { display: flex; }
+        .condition-row { display: flex; gap: .6rem; flex-wrap: wrap; }
+        .cond-chip { padding: .5rem 1rem; border-radius: 8px; border: 1.5px solid #E2E8F0; font-size: .82rem; font-weight: 500; cursor: pointer; color: #64748B; background: white; transition: all .15s; }
+        .cond-chip:hover { border-color: #10B981; }
+        .cond-chip.selected { border-color: #10B981; background: #DCFCE7; color: #059669; font-weight: 600; }
+
+        /* Tips */
+        .tip-box { background: #DCFCE7; border: 1px solid #BBF7D0; border-radius: 10px; padding: 1rem 1.25rem; display: flex; gap: .75rem; align-items: flex-start; font-size: .85rem; color: #166534; }
+        .tip-icon { font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+        .tip-box.amber { background: #FEF9C3; border-color: #FDE68A; color: #854D0E; }
+
+        /* Actions */
+        .form-actions { display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid #E2E8F0; }
+        .btn-secondary { padding: .8rem 1.75rem; border-radius: 10px; border: 1.5px solid #E2E8F0; background: white; color: #64748B; font-weight: 600; font-size: .9rem; cursor: pointer; font-family: inherit; transition: all .2s; }
+        .btn-secondary:hover { background: #F1F5F9; border-color: #CBD5E1; }
+        .btn-primary { padding: .8rem 2rem; border-radius: 10px; background: linear-gradient(135deg, #10B981, #059669); color: white; font-weight: 700; font-size: .9rem; border: none; cursor: pointer; font-family: inherit; box-shadow: 0 4px 14px rgba(16,185,129,.35); transition: transform .2s, box-shadow .2s; display: flex; align-items: center; gap: .5rem; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(16,185,129,.45); }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .page-wrap { grid-template-columns: 1fr; }
+            .sidebar { position: static; }
+            .stats-row { grid-template-columns: 1fr; }
+            .form-grid { grid-template-columns: 1fr; }
+            .form-group.full { grid-column: 1; }
+            .location-row { grid-template-columns: 1fr; }
+            .pricing-inputs-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 640px) {
+            .page-wrap { padding: 1rem; }
+            .hero-banner { flex-direction: column; text-align: center; padding: 1.5rem; }
+            .pricing-inputs-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <a href="dashboard.html" class="logo">
+            <div class="logo-mark">🤝</div>
+            <h1>Sa3dni DZ</h1>
+        </a>
+        <div class="header-right">
+            <div class="role-badge">
+                <span class="role-dot"></span>
+                <span data-t="role_helper">أقدم مساعدة</span>
+            </div>
+            <div class="dropdown-wrapper">
+                <button class="dropdown-btn" id="langBtn" onclick="toggleDropdown('lang')">
+                    <span id="langFlag">🇩🇿</span>
+                    <span id="langLabel">العربية</span>
+                    <svg class="chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7l5 5 5-5"/></svg>
+                </button>
+                <div class="dropdown-menu" id="langDropdown">
+                    <div class="dropdown-option active" id="langOpt-ar" onclick="setLang('ar')">🇩🇿 العربية</div>
+                    <div class="dropdown-option" id="langOpt-fr" onclick="setLang('fr')">🇫🇷 Français</div>
+                    <div class="dropdown-option" id="langOpt-en" onclick="setLang('en')">🇬🇧 English</div>
+                </div>
+            </div>
+            <div class="user-avatar" onclick="location.href='profile.html'">👤</div>
+        </div>
+    </div>
+</header>
+
+<div class="page-wrap">
+    <aside class="sidebar">
+        <nav>
+            <ul class="nav-list">
+                <li class="nav-item"><a href="helper-home.html" class="nav-link"><span class="nav-icon">🏠</span><span data-t="nav_home">الرئيسية</span></a></li>
+                <li class="nav-item"><a href="create.html?type=offer" class="nav-link active"><span class="nav-icon">🤝</span><span data-t="nav_offer">قدم مساعدة</span></a></li>
+                <li class="nav-item"><a href="messages.html" class="nav-link"><span class="nav-icon">💬</span><span data-t="nav_messages">الرسائل</span></a></li>
+                <li class="nav-item"><a href="profile.html" class="nav-link"><span class="nav-icon">👤</span><span data-t="nav_profile">الملف الشخصي</span></a></li>
+                <li class="nav-item"><a href="settings.html" class="nav-link"><span class="nav-icon">⚙️</span><span data-t="nav_settings">الإعدادات</span></a></li>
+                <li class="nav-item"><div class="nav-divider"></div></li>
+                <li class="nav-item"><a href="index.html" class="nav-link"><span class="nav-icon">🚪</span><span data-t="nav_logout">تسجيل الخروج</span></a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <div class="hero-banner">
+            <div class="hero-icon">🤝</div>
+            <div class="hero-text">
+                <h2 data-t="hero_title">تريد مساعدة شخص ما؟ رائع!</h2>
+                <p data-t="hero_sub">أعلن عن خدمتك أو أدواتك وساهم في مجتمعك</p>
+            </div>
+        </div>
+
+        <div class="stats-row">
+            <div class="stat-card"><div class="stat-num">+240</div><div class="stat-label" data-t="stat1">متطوع نشط في الجزائر</div></div>
+            <div class="stat-card"><div class="stat-num">+120</div><div class="stat-label" data-t="stat2">طلب مساعدة ينتظر</div></div>
+            <div class="stat-card"><div class="stat-num">98%</div><div class="stat-label" data-t="stat3">رضا المستخدمين</div></div>
+        </div>
+
+        <div class="form-card">
+            <h2 class="form-card-title"><span>📋</span><span data-t="form_title">تفاصيل عرض المساعدة</span></h2>
+
+            <div class="form-grid">
+
+                <!-- ── BASIC INFO ── -->
+                <div class="section-header">📝 <span data-t="sec_basic">المعلومات الأساسية</span></div>
+
+                <div class="form-group full">
+                    <label><span data-t="lbl_title">عنوان العرض</span> <span class="req">*</span></label>
+                    <input type="text" id="adTitle" data-ph="ph_title" placeholder="مثال: أستطيع مساعدتك في الكهرباء المنزلية...">
+                </div>
+
+                <div class="form-group full">
+                    <label data-t="lbl_category">التصنيف</label>
+                    <div class="chip-grid" id="categoryChips">
+                        <div class="chip" data-cat="repair"       data-t="cat_repair"       onclick="selectChip(this)">🔧 صيانة</div>
+                        <div class="chip" data-cat="transport"    data-t="cat_transport"    onclick="selectChip(this)">🚗 نقل</div>
+                        <div class="chip" data-cat="tutoring"     data-t="cat_tutoring"     onclick="selectChip(this)">📚 تعليم</div>
+                        <div class="chip" data-cat="health"       data-t="cat_health"       onclick="selectChip(this)">💊 صحة</div>
+                        <div class="chip" data-cat="food"         data-t="cat_food"         onclick="selectChip(this)">🍽️ طعام</div>
+                        <div class="chip" data-cat="tech"         data-t="cat_tech"         onclick="selectChip(this)">💻 تقنية</div>
+                        <div class="chip" data-cat="manual"       data-t="cat_manual"       onclick="selectChip(this)">💪 أعمال يدوية</div>
+                        <div class="chip" data-cat="construction" data-t="cat_construction" onclick="selectChip(this)">🏗️ معدات بناء</div>
+                        <div class="chip" data-cat="farming"      data-t="cat_farming"      onclick="selectChip(this)">🌾 معدات فلاحية</div>
+                        <div class="chip" data-cat="animals"      data-t="cat_animals"      onclick="selectChip(this)">🐾 مستلزمات حيوانات</div>
+                        <div class="chip" data-cat="sports"       data-t="cat_sports"       onclick="selectChip(this)">⚽ معدات رياضية</div>
+                        <div class="chip" data-cat="cleaning"     data-t="cat_cleaning"     onclick="selectChip(this)">🧹 أدوات تنظيف</div>
+                        <div class="chip" data-cat="mechanical"   data-t="cat_mechanical"   onclick="selectChip(this)">⚙️ أدوات ميكانيكية</div>
+                        <div class="chip" data-cat="electrical"   data-t="cat_electrical"   onclick="selectChip(this)">⚡ أدوات كهربائية</div>
+                        <div class="chip" data-cat="safety"       data-t="cat_safety"       onclick="selectChip(this)">🦺 معدات سلامة</div>
+                        <div class="chip" data-cat="outdoor"      data-t="cat_outdoor"      onclick="selectChip(this)">🏕️ معدات خارجية</div>
+                        <div class="chip" data-cat="camping"      data-t="cat_camping"      onclick="selectChip(this)">⛺ معدات تخييم</div>
+                        <div class="chip" data-cat="tools"        data-t="cat_tools"        onclick="selectChip(this)">🛠️ أدوات إصلاح</div>
+                        <div class="chip" data-cat="eco"          data-t="cat_eco"          onclick="selectChip(this)">♻️ أدوات صديقة للبيئة</div>
+                        <div class="chip" data-cat="other"        data-t="cat_other"        onclick="selectChip(this)">📦 أخرى</div>
+                    </div>
+                </div>
+
+                <div class="form-group full">
+                    <label><span data-t="lbl_desc">وصف العرض</span> <span class="req">*</span></label>
+                    <textarea id="adDesc" data-ph="ph_desc" placeholder="صف ما تقدمه بالتفصيل: خبرتك، ما يمكنك فعله، وأي شروط أو ملاحظات..."></textarea>
+                </div>
+
+                <!-- ── LOCATION ── -->
+                <div class="section-header">📍 <span data-t="sec_location">الموقع والتواصل</span></div>
+
+                <div class="form-group full">
+                    <label><span data-t="lbl_location">الموقع</span> <span class="req">*</span></label>
+                    <div class="location-row">
+                        <select id="adWilaya" onchange="updateCommunes()"><option value="" data-t="opt_wilaya">اختر الولاية...</option></select>
+                        <select id="adCommune" disabled><option value="" data-t="opt_commune">اختر البلدية...</option></select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label data-t="lbl_phone">رقم الهاتف (اختياري)</label>
+                    <input type="tel" id="adPhone" data-ph="ph_phone" placeholder="05xxxxxxxx">
+                </div>
+
+                <div class="form-group full">
+                    <label data-t="lbl_avail">توفرك</label>
+                    <div class="avail-row" id="availRow">
+                        <div class="avail-opt" onclick="toggleAvail(this)" data-t="avail_weekdays">أيام الأسبوع</div>
+                        <div class="avail-opt" onclick="toggleAvail(this)" data-t="avail_weekend">نهاية الأسبوع</div>
+                        <div class="avail-opt" onclick="toggleAvail(this)" data-t="avail_morning">صباحاً</div>
+                        <div class="avail-opt" onclick="toggleAvail(this)" data-t="avail_evening">مساءً</div>
+                        <div class="avail-opt" onclick="toggleAvail(this)" data-t="avail_anytime">في أي وقت</div>
+                    </div>
+                </div>
+
+                <!-- ── PRICING ── -->
+                <div class="section-header">💰 <span data-t="sec_pricing">السعر والتسعير</span></div>
+
+                <div class="form-group full">
+                    <label data-t="lbl_free">هل خدمتك مجانية؟</label>
+                    <div style="display:flex; gap:.75rem; align-items:center; margin-top:.25rem;">
+                        <label style="display:flex;align-items:center;gap:.4rem;font-weight:400;cursor:pointer;">
+                            <input type="radio" name="free" value="yes" checked onchange="toggleFree(true)">
+                            <span data-t="opt_free">مجاني تماماً 🎁</span>
+                        </label>
+                        <label style="display:flex;align-items:center;gap:.4rem;font-weight:400;cursor:pointer;">
+                            <input type="radio" name="free" value="no" onchange="toggleFree(false)">
+                            <span data-t="opt_paid">بمقابل رمزي</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- ═══════════════════════════════════════════════
+                     PAID PANEL — NEW RENTAL PRICING CALCULATOR
+                ═══════════════════════════════════════════════ -->
+                <div class="paid-panel" id="paidPanel">
+                    <div class="paid-panel-header">💵 <span data-t="paid_header">تفاصيل التسعير</span></div>
+
+                    <!-- TICKER DISPLAY -->
+                    <div class="ticker-board" id="tickerBoard">
+                        <div class="ticker-board-label" data-t="lbl_total_rental">إجمالي تكلفة الإيجار</div>
+                        <div class="ticker-total-row">
+                            <div class="ticker-total-num" id="tickerNum">—</div>
+                            <div class="ticker-currency-lbl" id="tickerCurr" style="display:none;" data-t="currency_dz">دج</div>
+                        </div>
+                        <!-- Formula pills -->
+                        <div class="formula-pills">
+                            <span class="f-pill" id="fpPrice" data-t="fp_price">السعر</span>
+                            <span class="f-op">×</span>
+                            <span class="f-pill" id="fpQty" data-t="fp_qty">الكمية</span>
+                            <span class="f-op">×</span>
+                            <span class="f-pill" id="fpDur" data-t="fp_dur">المدة</span>
+                            <span class="f-unit" id="fpUnit"></span>
+                        </div>
+                    </div>
+
+                    <!-- UNIT SELECTOR -->
+                    <div class="form-group">
+                        <label data-t="lbl_time_unit">وحدة الزمن</label>
+                        <div class="unit-selector" id="unitSelector">
+                            <button class="unit-btn active" data-unit="hour"  data-max="72"  data-label-ar="ساعة"  data-label-fr="heure"  data-label-en="hour"  onclick="selectUnit(this)">⏱ <span data-t="unit_hour">ساعة</span></button>
+                            <button class="unit-btn"        data-unit="day"   data-max="30"  data-label-ar="يوم"   data-label-fr="jour"   data-label-en="day"   onclick="selectUnit(this)">📅 <span data-t="unit_day">يوم</span></button>
+                            <button class="unit-btn"        data-unit="week"  data-max="12"  data-label-ar="أسبوع" data-label-fr="semaine" data-label-en="week" onclick="selectUnit(this)">📆 <span data-t="unit_week">أسبوع</span></button>
+                            <button class="unit-btn"        data-unit="month" data-max="24"  data-label-ar="شهر"   data-label-fr="mois"   data-label-en="month" onclick="selectUnit(this)">🗓 <span data-t="unit_month">شهر</span></button>
+                        </div>
+                    </div>
+
+                    <!-- PRICE + QTY + DURATION INPUTS -->
+                    <div class="pricing-inputs-grid">
+                        <div class="form-group">
+                            <label><span data-t="lbl_price">السعر</span> / <span id="pricePerLabel">ساعة</span> <span class="req">*</span></label>
+                            <div class="input-group">
+                                <input type="number" id="adPrice" min="0" placeholder="500" oninput="recalc()">
+                                <span class="input-addon" data-t="currency_dz">دج</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label data-t="lbl_qty">الكمية (عدد الأدوات)</label>
+                            <div class="input-group">
+                                <input type="number" id="adQty" min="1" value="1" oninput="recalc()">
+                                <span class="input-addon" data-t="lbl_tools">أداة</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label data-t="lbl_negotiable_short">قابل للتفاوض؟</label>
+                            <div class="toggle-row" id="negotiableRow" style="margin-top:.15rem;">
+                                <div class="toggle-chip" data-val="yes" onclick="toggleBinary('negotiableRow',this)" data-t="opt_yes">نعم ✅</div>
+                                <div class="toggle-chip" data-val="no"  onclick="toggleBinary('negotiableRow',this)" data-t="opt_no">لا ❌</div>
+                            </div>
+                        </div>
+
+                        <!-- Duration slider — full width -->
+                        <div class="form-group" style="grid-column:1/-1;">
+                            <label>
+                                <span data-t="lbl_duration">مدة الإيجار</span> —
+                                <span id="durReadout" style="color:#059669; font-weight:700;">1 ساعة</span>
+                            </label>
+                            <div class="duration-wrap">
+                                <div class="duration-track">
+                                    <input type="range" id="durSlider" min="1" max="72" step="1" value="1" oninput="onDurSlider()">
+                                    <div class="dur-val-badge" id="durBadge">1</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BREAKDOWN -->
+                    <div class="breakdown-card">
+                        <div class="breakdown-card-title" data-t="lbl_breakdown">تفصيل الحساب</div>
+                        <table class="breakdown-table">
+                            <tbody>
+                                <tr><td data-t="bd_price_per">السعر للوحدة</td><td id="bdPrice">—</td></tr>
+                                <tr><td data-t="bd_qty">عدد الأدوات</td><td id="bdQty">—</td></tr>
+                                <tr><td data-t="bd_duration">المدة</td><td id="bdDur">—</td></tr>
+                                <tr class="bd-total"><td data-t="bd_total">الإجمالي</td><td id="bdTotal">—</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- CONTEXT TIP -->
+                    <div class="context-tip" id="contextTip">
+                        <span>💡</span>
+                        <span id="contextTipText"></span>
+                    </div>
+
+                    <!-- ADVANCED SETTINGS -->
+                    <div class="adv-toggle" id="advToggle" onclick="toggleAdv()">
+                        <span class="adv-toggle-label">
+                            ⚙️ <span data-t="adv_label">إعدادات متقدمة</span>
+                            <span style="font-weight:400;opacity:.7;font-size:.78rem;" data-t="adv_sublabel">(الدفع، التأمين، الحالة...)</span>
+                        </span>
+                        <svg class="adv-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7l5 5 5-5"/></svg>
+                    </div>
+
+                    <div class="adv-body" id="advBody">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label data-t="lbl_deposit">ضمان / تأمين مطلوب؟</label>
+                                <div class="toggle-row" id="depositRow">
+                                    <div class="toggle-chip" data-val="yes" onclick="toggleBinary('depositRow',this);toggleDepositAmount(true)"  data-t="opt_yes">نعم ✅</div>
+                                    <div class="toggle-chip" data-val="no"  onclick="toggleBinary('depositRow',this);toggleDepositAmount(false)" data-t="opt_no">لا ❌</div>
+                                </div>
+                            </div>
+                            <div class="form-group" id="depositAmountGroup" style="display:none;">
+                                <label data-t="lbl_deposit_amount">مبلغ التأمين (دج)</label>
+                                <div class="input-group">
+                                    <input type="number" id="adDeposit" min="0" placeholder="1000">
+                                    <span class="input-addon" data-t="currency_dz">دج</span>
+                                </div>
+                            </div>
+                            <div class="form-group full">
+                                <label data-t="lbl_payment">طريقة الدفع المقبولة</label>
+                                <div class="chip-grid" id="paymentChips">
+                                    <div class="chip" data-pay="cash"     data-t="pay_cash"     onclick="togglePayment(this)">💵 نقداً</div>
+                                    <div class="chip" data-pay="transfer" data-t="pay_transfer" onclick="togglePayment(this)">🏦 تحويل بنكي</div>
+                                    <div class="chip" data-pay="online"   data-t="pay_online"   onclick="togglePayment(this)">📱 دفع إلكتروني</div>
+                                    <div class="chip" data-pay="baridi"   data-t="pay_baridi"   onclick="togglePayment(this)">🟢 بريد الجزائر</div>
+                                    <div class="chip" data-pay="ccp"      data-t="pay_ccp"      onclick="togglePayment(this)">📮 CCP</div>
+                                </div>
+                            </div>
+                            <div class="form-group full">
+                                <label data-t="lbl_condition">حالة الأداة / المنتج</label>
+                                <div class="condition-row" id="conditionRow">
+                                    <div class="cond-chip" data-cond="new"       onclick="selectCondition(this)" data-t="cond_new">✨ جديد</div>
+                                    <div class="cond-chip" data-cond="excellent" onclick="selectCondition(this)" data-t="cond_excellent">👍 ممتاز</div>
+                                    <div class="cond-chip" data-cond="good"      onclick="selectCondition(this)" data-t="cond_good">🙂 جيد</div>
+                                    <div class="cond-chip" data-cond="fair"      onclick="selectCondition(this)" data-t="cond_fair">🔧 مقبول</div>
+                                    <div class="cond-chip" data-cond="na"        onclick="selectCondition(this)" data-t="cond_na">— لا ينطبق</div>
+                                </div>
+                            </div>
+                            <div class="form-group full">
+                                <label data-t="lbl_terms">شروط وملاحظات إضافية</label>
+                                <textarea id="adTerms" rows="3" data-ph="ph_terms" placeholder="مثال: يجب إعادة الأداة نظيفة، لا تصلح للاستخدام التجاري..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tip-box amber">
+                        <span class="tip-icon">💡</span>
+                        <span data-t="tip_paid">كلما كانت شروط الدفع واضحة، كلما تجنبت الخلافات لاحقاً. حدد السعر بشكل دقيق ومفصّل.</span>
+                    </div>
+                </div>
+                <!-- ═══════════════════════════════════════════════ -->
+
+            </div><!-- /form-grid -->
+
+            <div class="tip-box" style="margin-top:1.5rem;">
+                <span class="tip-icon">💚</span>
+                <span data-t="tip_text">شكراً لتطوعك! مجتمعنا يحتاج أشخاصاً مثلك. كلما كان عرضك واضحاً، كلما وصل للشخص المناسب.</span>
+            </div>
+
+            <div class="form-actions">
+                <button class="btn-secondary" onclick="location.href='dashboard.html'" data-t="btn_cancel">إلغاء</button>
+                <button class="btn-primary" onclick="submitOffer()">
+                    <span>🤝</span>
+                    <span data-t="btn_submit">نشر عرض المساعدة</span>
+                </button>
+            </div>
+        </div><!-- /form-card -->
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script>
+/* ─────────────────────────────────────────
+   SUPABASE
+───────────────────────────────────────── */
+const SUPABASE_URL = 'https://luxfkqjlslktxclbogrc.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_92DtTiyqFGWf4rH2I8Jpow_5fXNvv52';
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+/* ─────────────────────────────────────────
+   WILAYAS DATA
+───────────────────────────────────────── */
+const WILAYAS = {"01 - أدرار":["أدرار","رقان","تيميمون","بورج باجي مختار","أولف","أوقروت","تمنطيط","فنوغيل","زاوية كنتة","تسابيت","المطرقة","سالي","أقبلي","عين صالح","عين قزام"],"02 - الشلف":["الشلف","تنس","بوقادير","واد الفضة","العطاف","ابن أكنون","حرشون","أولاد بن عبد القادر","سيدي عكاشة","أبو الحسن","هرون","الكريمة","ذهرة","خميس مليانة","البرج","عين مران","الحجاج"],"03 - الأغواط":["الأغواط","عين مادي","قلتة سيدي سعد","عين الابيض","آفلو","أوالد مختار","حاسي الرمل","قصر الحيران","سيدي بوزيد","الغيشة","سبقاق","البيضاء","بريدة","بن ناصر بن شهرة","تادمايت","تاجمعت","عين توتة"],"04 - أم البواقي":["أم البواقي","عين البيضاء","عين مليلة","عين الفكرون","رأس العيون","مسكيانة","عين بابوش","بلحيمرة","عين قشرة","فكيرينة","عين الزيتون","الزرق","سيقوس","هنشير تومغني","كعبة","عين دمنة"],"05 - باتنة":["باتنة","بريكة","عين توتة","أزفون","مروانة","الجزار","النقاوس","فسديس","معافة","آريس","إشمول","بولهيلات","سريانة","قصر بلزمة","تيمقاد","بوزينة","تكوت","أولاد سلام","لمسان","منعة","الشمرة","حيدوسة","أولاد فاضل"],"06 - بجاية":["بجاية","عزازقة","أقبو","الكروب","ضرموش","خراطة","أوزلاقن","تيشي","فنايا","أميزور","شميني","أوقاس","سدوك","سيدي عيش","بني مليكش","بني كسيلة","تالة حمزة","تمريجت","بوجليل","طيزي نبربر","بوحمزة"],"07 - بسكرة":["بسكرة","طولقة","أورلال","جمورة","أوماش","فوغالة","خنقة سيدي ناجي","سيدي عقبة","القنطرة","ليشانة","مشونش","بدس","البسباس","زريبة الوادي","شتمة","عين الناقة"],"08 - بشار":["بشار","عباديا","بني عباس","تامرة","قنادزة","المريجة","بوكايس","تاغيت","كرزاز","أولاد خضير","مشرع هواري بومدين","لحمر","عرق فراج","القصابي"],"09 - البليدة":["البليدة","الأربعاء","لاربعاء الملايكة","عين الرمانة","بوعرفة","بوفاريك","بوينان","برج الكيفان","الشفة","الحمدانية","العفرون","بوحرش","الأمير عبد القادر","موزاية","مفتاح","أولاد يعيش","صوحان","وادي الجر","العثمانية","الصومعة","شبلي"],"10 - البويرة":["البويرة","أولاد صالح","لخضارية","سور الغزلان","مجانة","أيت لزيز","قدامة","خالد","بشلول","حاجب الغار","أقلان","الحجرة","الحجير الواد القاضي","سيدي خالد","المعمورة","أولاد بوعشرة","أين البسام","تواهريت"],"11 - تمنراست":["تمنراست","عين أمقل","عين صالح","إدلس","إيليزي"],"12 - تبسة":["تبسة","بئر الذهب","الشريعة","ونزة","بئر مقدم","سطح قنطيس","أم علي","العقلة","تليسة","قريقر","فركان","مرسط"],"13 - تلمسان":["تلمسان","مغنية","غزوات","رمشي","سبدو","بني سنوس","منصورة","أولاد ميمون","بني مستار","سيدي محمد طاهر","فلاوسن","حمام بوغرارة","أولاد رياح","مرسى بن مهيدي","حنين","صبرة","بني خلاد","عين فزة","بني بهدل","بني سمائيل","سوق الثلاثاء","شتوان","عين يوسف","عين النحالة","السواني","الفحول","تيرني","بابا علي","عين تالوت","سيدي عبدالله"],"14 - تيارت":["تيارت","دحمانية","مهدية","السوقر","تاقدمت","رحابة","عين الحديد","مدروسة","الرحوية","قصر الشلالة","ملايكة","النواوقة","زمالة الأمير عبد القادر","زهانة","عين الهدجر","سرغين","ابن تيالي","دجيلالي بن عمر","بني عامر"],"15 - تيزي وزو":["تيزي وزو","أزفون","عزازقة","دراع بن خدة","ابن يحيى","بني دوالة","آيت يحيى","آيت ورياش","آيت محمود","أولاد عيسى","يتافن","معاتقة","تيقزيرت","بوجيمة","إيفرحونن","آيت إدير","آيت زيكي","آيت غروب","أقفادو","إيسر","بوزقن","تيقباليت","تيفرت","أبيزر","يلمان","تادمايت","تيموليلت"],"16 - الجزائر":["الجزائر المركز","باب الوادي","الحراش","برج الكيفان","بولوغين","بئر مراد رايس","الدار البيضاء","دالي إبراهيم","الحمامات","حيدرة","بئر خادم","درارية","شراقة","سيدي عبد الله","زرالدة","العاصمة","بن عكنون","القبة","القبة البحرية","الأبيار","الرويبة","المرادية","حسين داي","رويبة","بابا حسن","خرايسية"],"17 - الجلفة":["الجلفة","عين وسارة","مسعد","عين الإبل","سيدي لعجال","بيرين","زكار","أم العظام","سيدي بايزيد","آولاد نايل","مجبارة","القديد","تعظيمت","الإدريسية","فيض البطمة","عموري"],"18 - جيجل":["جيجل","الطاهير","أولاد يحيى خدروش","الميلية","شقفة","سيدي معروف","تاكسنة","عوانة","القنار قومة","قنجة","جيملة","غبالة","خير الدين","أقجوج","بودريعة","زيامة منصورية","لطامنة","إيموستن","قصابي"],"19 - سطيف":["سطيف","عين أقصة","عين عروات","عين الملوك","بوعنداس","البيضاء","قجال","آيت نعمان","بني عزيز","بني ورتيلان","خسنة","الكلا","معاذيز","عين الكبيرة","خربة الطير","أولاد عيسى","صالح باي","الحامة","مزلوق","عروسة","سردج"],"20 - سعيدة":["سعيدة","عين الحجر","الحساسنة","أولاد خالد","يوب","حوشة","مولاي العربي","عين سلطان","حسين","سيدي أحمد"],"21 - سكيكدة":["سكيكدة","الحروش","عزابة","رمضان جمال","فلفلة","بسكوت","سيدي مزغيش","أولاد حبابة","القل","أم الطوب","القنواع","تافرة","حمادي قرومة","الزيتونة","كركرة","العلمة","بني بشير","رعاد بوشملة","جندل"],"22 - سيدي بلعباس":["سيدي بلعباس","تلاغ","مصطفى بن إبراهيم","عين البرد","ساسيا","مشرية","مرحوم","أولاد خالد","تاوسة","بن بادي","سفيزف","بيذان","حمام دبا","سيدي حمادوش","عين ثريا","أولاد سيدي إبراهيم","سيدي علي بوسيف","بهيم","مازونة","مولاي سليسن","زروال","رأس الما"],"23 - عنابة":["عنابة","سرايدي","الحجار","البوني","شطايبي","أولاد صالح","تريبة"],"24 - قالمة":["قالمة","هيليوبوليس","قلعة بوصبع","خزارة","بوحشانة","بلخير","بوعاتي محمود","عوينات","تاملوكة","دجيجلة","بني مزلين","أوداس","رمشان","كلابات","بوحمدان"],"25 - قسنطينة":["قسنطينة","عين عبيد","الخروب","حامة بوزيان","أولاد رحمون","زيغود يوسف","ديدوش مراد","عين سمارة","بني حميدان","إيبن باديس","ماسة"],"26 - المدية":["المدية","بوغزول","عين بوسيف","مجبر","عزيزة","أولاد دايد","الحمدية","الحشيمية","تابلاط","القلب الكبير","بن شيكاو","بوعيش","قصر البخاري","العزيزية","بوق","الدواودة","دراق","سوق الخميس","بئر بن عبير","عمارية","خمس جمعة","رواقية","مكاسم","بني سليمان","زهيرة"],"27 - مستغانم":["مستغانم","صيادة","خضرة","عشعاشة","سيدي علي","مزغران","فروحة","حساسنة","أقاديل"],"28 - المسيلة":["المسيلة","بوسعادة","سيدي عيسى","الحمامة","مجدل","سيدي عامر","أولاد ماضي","معتوق","خبانة","عين الريش","سيدي الهواري","المطارفة","العروسية","ابراهيم","عين الملح"],"29 - معسكر":["معسكر","تيغنيف","الغريب","نسمتة","عين فارس","الحشم","قريق","بوهني","آلاييغم","الرياحية","حواطة"],"30 - ورقلة":["ورقلة","تقرت","حاسي مسعود","الرويسات","سيدي خويلد","الحجيرة","بلدة عمر","الزاوية العابدية","النزلة","عين البيضاء","تبسبست","الطيبات","حاسي بن عبدالله"],"31 - وهران":["وهران","الأندلس","بئر الجير","عين الترك","المرسى الكبير","سيدي الشحمي","بطيوة","تاورغاي","السانية","حاسي بن عقبة","عين الكرمة","مارسيل","شيرجة","العنصر","الكرمة"],"32 - البيض":["البيض","بريزينة","الأبيض سيدي الشيخ","الشعيبة","المحرة","قصيبة لرجام","سيدي عامر","الخيثر","القصيبة","عيون الجواء","ستيتن","سيدي تيفور"],"33 - إيليزي":["إيليزي","دبداب","برج عمر إدريس","إن أميناس"],"34 - برج بوعريريج":["برج بوعريريج","رأس الوادي","أولاد داود","الأنصار","مجانة","أولاد بريهمات","السحنة","كاملة","الحمامة","دراع الغزلان","تكستار","حمامة","بن داود","القصور","عين تاغروت","تيفور","الغزال"],"35 - بومرداس":["بومرداس","رويبة","أولاد موسى","بودواو","زموري","خميس الخشنة","حمبوزو","بوداود","ثنية الحد","أمال","شعبة البركوكي","الأربعاء","نجير"],"36 - الطارف":["الطارف","الكالة","البسباس","قالة","بن مهيدي","بريحان","أولاد غنام","شبايطة","السافي","أم الطبول","أيون الكبيرة","دريعن","الزيتونة"],"37 - تندوف":["تندوف","أوكسلار"],"38 - تيسمسيلت":["تيسمسيلت","ثنية الحد","برج الأمير عبد القادر","الأزهرية","أولاد بسام","تملاحت","بني شعيب","الربطة","بوقاعة","سيدي سليمان","لمداد"],"39 - الوادي":["الوادي","المقرن","النخلة","العقلة","كوينين","الرباح","حي البدر","جامعة","الطالب العربي","الدبيلة","حساني عبد الكريم","قمار","أم الطيور","بير العاتر","الدوسن","سيدي أعمر","مرارة"],"40 - خنشلة":["خنشلة","بغاي","شلية","عيون أمور","قايس","طاولة","ماستر","أولاد رشاش","الرميلة"],"41 - سوق أهراس":["سوق أهراس","صدوق","ويلان","مداوروش","عين الزانة","تاورة","خميسة","بير بوحوش","عين صنوبر","عين سعود","سيدي فرج","تيفاش","المشروحة","المراهنة","حنانشة","أم عدوان"],"42 - تيبازة":["تيبازة","خميس مليانة","شرشل","بوهارون","سيدي علي","العقيبة","مرواح","حجوط","الناظور","بواسماعيل","بورقيقة","أقبو","سيدي رياح","أغبال","خميلي","الجمعة","زواوة","سيدي سميان","القبيبة","فوكة","دواودة"],"43 - ميلة":["ميلة","سيدي مروان","الشيقارة","أولاد خلوف","الرصفة","سيدي خليفة","زغاية","أمسل عنة","فرجيوة","تاجنانت","تيبرقنت","بني ياقوت","الطمة","شلغوم العيد","وادي العثمانية"],"44 - عين الدفلى":["عين الدفلى","العطاف","ابن عمير","مليانة","تيارت","خميس مليانة","عريب","البرواقية","حمام ريغة","ذهبان","الامبروشية","أولاد يحيى","أبوالحسن","حدادة","الجماعة","روينة","سيدي حلال","عين تاج","بومدفع"],"45 - النعامة":["النعامة","المشرية","عين الصفراء","مقرار","عسلة","جنيان","صفيصيفة","تيرشان","سيدي بوبكر","تيوت"],"46 - عين تموشنت":["عين تموشنت","بني صاف","حمام بوحجر","الامحايمة","ولهاصة العرب","آغلال","تارقة","شنتوف","المسيد","حاسي الغلا","العامرية","أولاد يحيى","أولاد كيهل"],"47 - غرداية":["غرداية","بريان","القرارة","الأطروف","زلفانة","العطف","سبسب","الشعيبة","متليلي","حاسي الفحل"],"48 - غليزان":["غليزان","خدير","ماسرة","أولاد يعيش","الحميمات","سيدي خطاب","الرمكا","العوينة","الحسيان","بوحنيفة","سيد علي","عمي موسى","الولجة","السوق الحضير","مداسة"],"49 - تيميمون":["تيميمون","أوقروت","متارفة","قصر قدور","أولاد سعيد","شروين","تالمين","أولاد عيسى","بودة"],"50 - برج باجي مختار":["برج باجي مختار"],"51 - أولاد جلال":["أولاد جلال","فوغالة","الدوسن","بسبس","أحمر القبلي","سيدي خالد","قادة"],"52 - بني عباس":["بني عباس","إقلي","كرزاز","تيرقانت","أولاد خضير"],"53 - عين صالح (تمنراست)":["عين صالح","أولف","إين قزام","فوقرت"],"54 - عين قزام":["عين قزام"],"55 - تقرت":["تقرت","الطيبات","تبسبست","العوينة","الرنوم","الزاوية العابدية","البستان","حاسي بن عبد الله"],"56 - جانت":["جانت","إيليزي","دبداب"],"57 - المغير":["المغير","جامعة","الرباح","سيدي أعمر","القطار"],"58 - المنيعة":["المنيعة","حاسي الخبي","القصابين","حاسي فحل"]};
+
+/* ─────────────────────────────────────────
+   TRANSLATIONS
+───────────────────────────────────────── */
+const TRANS = {
+    ar:{dir:"rtl",lang:"ar",flag:"🇩🇿",label:"العربية",unit_label_singular:{hour:"ساعة",day:"يوم",week:"أسبوع",month:"شهر"},unit_label_plural:{hour:"ساعات",day:"أيام",week:"أسابيع",month:"أشهر"},nav_home:"الرئيسية",nav_offer:"قدم مساعدة",nav_messages:"الرسائل",nav_profile:"الملف الشخصي",nav_settings:"الإعدادات",nav_logout:"تسجيل الخروج",role_helper:"أقدم مساعدة",hero_title:"تريد مساعدة شخص ما؟ رائع!",hero_sub:"أعلن عن خدمتك أو أدواتك وساهم في مجتمعك",stat1:"متطوع نشط في الجزائر",stat2:"طلب مساعدة ينتظر",stat3:"رضا المستخدمين",form_title:"تفاصيل عرض المساعدة",sec_basic:"المعلومات الأساسية",sec_location:"الموقع والتواصل",sec_pricing:"السعر والتسعير",lbl_title:"عنوان العرض",ph_title:"مثال: أستطيع مساعدتك في الكهرباء المنزلية...",lbl_category:"التصنيف",lbl_desc:"وصف العرض",ph_desc:"صف ما تقدمه بالتفصيل: خبرتك، ما يمكنك فعله، وأي شروط أو ملاحظات...",lbl_location:"الموقع",opt_wilaya:"اختر الولاية...",opt_commune:"اختر البلدية...",lbl_phone:"رقم الهاتف (اختياري)",ph_phone:"05xxxxxxxx",lbl_avail:"توفرك",avail_weekdays:"أيام الأسبوع",avail_weekend:"نهاية الأسبوع",avail_morning:"صباحاً",avail_evening:"مساءً",avail_anytime:"في أي وقت",lbl_free:"هل خدمتك مجانية؟",opt_free:"مجاني تماماً 🎁",opt_paid:"بمقابل رمزي",paid_header:"تفاصيل التسعير",lbl_total_rental:"إجمالي تكلفة الإيجار",lbl_time_unit:"وحدة الزمن",unit_hour:"ساعة",unit_day:"يوم",unit_week:"أسبوع",unit_month:"شهر",lbl_price:"السعر",lbl_qty:"الكمية (عدد الأدوات)",lbl_tools:"أداة",lbl_negotiable_short:"قابل للتفاوض؟",lbl_duration:"مدة الإيجار",lbl_breakdown:"تفصيل الحساب",fp_price:"السعر",fp_qty:"الكمية",fp_dur:"المدة",bd_price_per:"السعر للوحدة",bd_qty:"عدد الأدوات",bd_duration:"المدة",bd_total:"الإجمالي",currency_dz:"دج",adv_label:"إعدادات متقدمة",adv_sublabel:"(الدفع، التأمين، الحالة...)",lbl_deposit:"ضمان / تأمين مطلوب؟",lbl_deposit_amount:"مبلغ التأمين (دج)",lbl_payment:"طريقة الدفع المقبولة",pay_cash:"💵 نقداً",pay_transfer:"🏦 تحويل بنكي",pay_online:"📱 دفع إلكتروني",pay_baridi:"🟢 بريد الجزائر",pay_ccp:"📮 CCP",lbl_condition:"حالة الأداة / المنتج",cond_new:"✨ جديد",cond_excellent:"👍 ممتاز",cond_good:"🙂 جيد",cond_fair:"🔧 مقبول",cond_na:"— لا ينطبق",lbl_terms:"شروط وملاحظات إضافية",ph_terms:"مثال: يجب إعادة الأداة نظيفة، لا تصلح للاستخدام التجاري...",tip_paid:"كلما كانت شروط الدفع واضحة، كلما تجنبت الخلافات لاحقاً.",tip_text:"شكراً لتطوعك! مجتمعنا يحتاج أشخاصاً مثلك. كلما كان عرضك واضحاً، كلما وصل للشخص المناسب.",btn_cancel:"إلغاء",btn_submit:"نشر عرض المساعدة",opt_yes:"نعم ✅",opt_no:"لا ❌",alert_success:"✅ تم نشر عرضك بنجاح! شكراً لمساهمتك في المجتمع.",alert_fill:"⚠️ يرجى ملء الحقول المطلوبة (العنوان، الوصف، الولاية، والبلدية).",tip_bulk:"نصيحة: الإيجار لأكثر من 3 أدوات؟ فكر في تقديم خصم بالجملة لجذب المزيد.",tip_long:"نصيحة: مدة طويلة؟ قدم سعراً أسبوعياً أو شهرياً مخفضاً لتشجيع الإيجار الطويل.",cat_repair:"🔧 صيانة",cat_transport:"🚗 نقل",cat_tutoring:"📚 تعليم",cat_health:"💊 صحة",cat_food:"🍽️ طعام",cat_tech:"💻 تقنية",cat_manual:"💪 أعمال يدوية",cat_construction:"🏗️ معدات بناء",cat_farming:"🌾 معدات فلاحية",cat_animals:"🐾 مستلزمات حيوانات",cat_sports:"⚽ معدات رياضية",cat_cleaning:"🧹 أدوات تنظيف",cat_mechanical:"⚙️ أدوات ميكانيكية",cat_electrical:"⚡ أدوات كهربائية",cat_safety:"🦺 معدات سلامة",cat_outdoor:"🏕️ معدات خارجية",cat_camping:"⛺ معدات تخييم",cat_tools:"🛠️ أدوات إصلاح",cat_eco:"♻️ أدوات صديقة للبيئة",cat_other:"📦 أخرى"},
+    fr:{dir:"ltr",lang:"fr",flag:"🇫🇷",label:"Français",unit_label_singular:{hour:"heure",day:"jour",week:"semaine",month:"mois"},unit_label_plural:{hour:"heures",day:"jours",week:"semaines",month:"mois"},nav_home:"Accueil",nav_offer:"Proposer de l'aide",nav_messages:"Messages",nav_profile:"Profil",nav_settings:"Paramètres",nav_logout:"Se déconnecter",role_helper:"Offrir de l'aide",hero_title:"Vous voulez aider quelqu'un ? Génial !",hero_sub:"Publiez votre offre et contribuez à votre communauté",stat1:"Bénévoles actifs en Algérie",stat2:"Demandes en attente",stat3:"Satisfaction utilisateurs",form_title:"Détails de l'offre d'aide",sec_basic:"Informations de base",sec_location:"Lieu et contact",sec_pricing:"Prix et tarification",lbl_title:"Titre de l'offre",ph_title:"Ex : Je peux vous aider avec l'électricité domestique...",lbl_category:"Catégorie",lbl_desc:"Description",ph_desc:"Décrivez ce que vous proposez...",lbl_location:"Lieu",opt_wilaya:"Choisir une wilaya...",opt_commune:"Choisir une commune...",lbl_phone:"Téléphone (optionnel)",ph_phone:"05xxxxxxxx",lbl_avail:"Disponibilités",avail_weekdays:"Jours de semaine",avail_weekend:"Week-end",avail_morning:"Matin",avail_evening:"Soir",avail_anytime:"N'importe quand",lbl_free:"Votre aide est-elle gratuite ?",opt_free:"Totalement gratuit 🎁",opt_paid:"Contribution symbolique",paid_header:"Détails de la tarification",lbl_total_rental:"Coût total de location",lbl_time_unit:"Unité de temps",unit_hour:"Heure",unit_day:"Jour",unit_week:"Semaine",unit_month:"Mois",lbl_price:"Prix",lbl_qty:"Quantité (nombre d'outils)",lbl_tools:"outil(s)",lbl_negotiable_short:"Prix négociable ?",lbl_duration:"Durée de location",lbl_breakdown:"Détail du calcul",fp_price:"Prix",fp_qty:"Qté",fp_dur:"Durée",bd_price_per:"Prix par unité",bd_qty:"Nb d'outils",bd_duration:"Durée",bd_total:"Total",currency_dz:"DA",adv_label:"Paramètres avancés",adv_sublabel:"(paiement, caution, état...)",lbl_deposit:"Caution requise ?",lbl_deposit_amount:"Montant de la caution (DA)",lbl_payment:"Modes de paiement acceptés",pay_cash:"💵 Espèces",pay_transfer:"🏦 Virement",pay_online:"📱 Paiement en ligne",pay_baridi:"🟢 Poste Algérie",pay_ccp:"📮 CCP",lbl_condition:"État de l'outil",cond_new:"✨ Neuf",cond_excellent:"👍 Excellent",cond_good:"🙂 Bon",cond_fair:"🔧 Acceptable",cond_na:"— Non applicable",lbl_terms:"Conditions supplémentaires",ph_terms:"Ex : L'outil doit être rendu propre...",tip_paid:"Plus les conditions sont claires, moins vous aurez de conflits.",tip_text:"Merci de vous porter volontaire ! Notre communauté a besoin de personnes comme vous.",btn_cancel:"Annuler",btn_submit:"Publier l'offre d'aide",opt_yes:"Oui ✅",opt_no:"Non ❌",alert_success:"✅ Votre offre a été publiée avec succès !",alert_fill:"⚠️ Veuillez remplir les champs obligatoires.",tip_bulk:"Conseil : plus de 3 outils ? Envisagez une remise en volume pour attirer plus d'utilisateurs.",tip_long:"Conseil : longue durée ? Proposez un tarif hebdo ou mensuel réduit.",cat_repair:"🔧 Réparation",cat_transport:"🚗 Transport",cat_tutoring:"📚 Éducation",cat_health:"💊 Santé",cat_food:"🍽️ Nourriture",cat_tech:"💻 Technologie",cat_manual:"💪 Travaux manuels",cat_construction:"🏗️ Matériel de construction",cat_farming:"🌾 Matériel agricole",cat_animals:"🐾 Accessoires animaux",cat_sports:"⚽ Équipement sportif",cat_cleaning:"🧹 Outils de nettoyage",cat_mechanical:"⚙️ Outils mécaniques",cat_electrical:"⚡ Outils électriques",cat_safety:"🦺 Équipement de sécurité",cat_outdoor:"🏕️ Matériel extérieur",cat_camping:"⛺ Matériel de camping",cat_tools:"🛠️ Outils de réparation",cat_eco:"♻️ Outils écologiques",cat_other:"📦 Autre"},
+    en:{dir:"ltr",lang:"en",flag:"🇬🇧",label:"English",unit_label_singular:{hour:"hour",day:"day",week:"week",month:"month"},unit_label_plural:{hour:"hours",day:"days",week:"weeks",month:"months"},nav_home:"Home",nav_offer:"Offer Help",nav_messages:"Messages",nav_profile:"Profile",nav_settings:"Settings",nav_logout:"Log out",role_helper:"Offering Help",hero_title:"Want to help someone? Amazing!",hero_sub:"Post your offer and contribute to your community in Algeria",stat1:"Active volunteers in Algeria",stat2:"Help requests waiting",stat3:"User satisfaction",form_title:"Help Offer Details",sec_basic:"Basic Information",sec_location:"Location & Contact",sec_pricing:"Pricing",lbl_title:"Offer Title",ph_title:"e.g. I can help you with home electrical work...",lbl_category:"Category",lbl_desc:"Description",ph_desc:"Describe what you offer in detail...",lbl_location:"Location",opt_wilaya:"Choose a wilaya...",opt_commune:"Choose a commune...",lbl_phone:"Phone (optional)",ph_phone:"05xxxxxxxx",lbl_avail:"Availability",avail_weekdays:"Weekdays",avail_weekend:"Weekends",avail_morning:"Mornings",avail_evening:"Evenings",avail_anytime:"Anytime",lbl_free:"Is your help free?",opt_free:"Completely free 🎁",opt_paid:"Small contribution",paid_header:"Pricing Details",lbl_total_rental:"Total rental cost",lbl_time_unit:"Time unit",unit_hour:"Hour",unit_day:"Day",unit_week:"Week",unit_month:"Month",lbl_price:"Price",lbl_qty:"Quantity (number of tools)",lbl_tools:"tool(s)",lbl_negotiable_short:"Price negotiable?",lbl_duration:"Rental duration",lbl_breakdown:"Cost breakdown",fp_price:"Price",fp_qty:"Qty",fp_dur:"Duration",bd_price_per:"Price per unit",bd_qty:"Nr. of tools",bd_duration:"Duration",bd_total:"Total",currency_dz:"DA",adv_label:"Advanced settings",adv_sublabel:"(payment, deposit, condition...)",lbl_deposit:"Deposit required?",lbl_deposit_amount:"Deposit amount (DA)",lbl_payment:"Accepted payment methods",pay_cash:"💵 Cash",pay_transfer:"🏦 Bank transfer",pay_online:"📱 Online payment",pay_baridi:"🟢 Algérie Poste",pay_ccp:"📮 CCP",lbl_condition:"Item condition",cond_new:"✨ New",cond_excellent:"👍 Excellent",cond_good:"🙂 Good",cond_fair:"🔧 Fair",cond_na:"— N/A",lbl_terms:"Additional terms",ph_terms:"e.g. Tool must be returned clean...",tip_paid:"The clearer your payment terms, the fewer disputes later.",tip_text:"Thank you for volunteering! Our community needs people like you.",btn_cancel:"Cancel",btn_submit:"Post Help Offer",opt_yes:"Yes ✅",opt_no:"No ❌",alert_success:"✅ Your offer was posted successfully!",alert_fill:"⚠️ Please fill in all required fields.",tip_bulk:"Tip: renting 3+ tools? Consider a bulk discount to attract more users.",tip_long:"Tip: long rental? Offer a reduced weekly or monthly flat rate.",cat_repair:"🔧 Repair",cat_transport:"🚗 Transport",cat_tutoring:"📚 Education",cat_health:"💊 Health",cat_food:"🍽️ Food",cat_tech:"💻 Technology",cat_manual:"💪 Manual work",cat_construction:"🏗️ Construction equipment",cat_farming:"🌾 Farming equipment",cat_animals:"🐾 Animal supplies",cat_sports:"⚽ Sports equipment",cat_cleaning:"🧹 Cleaning tools",cat_mechanical:"⚙️ Mechanical tools",cat_electrical:"⚡ Electrical tools",cat_safety:"🦺 Safety equipment",cat_outdoor:"🏕️ Outdoor equipment",cat_camping:"⛺ Camping equipment",cat_tools:"🛠️ Repair tools",cat_eco:"♻️ Eco-friendly tools",cat_other:"📦 Other"}
+};
+
+/* ─────────────────────────────────────────
+   STATE
+───────────────────────────────────────── */
+let currentLang = localStorage.getItem('sa3dni_lang') || 'ar';
+
+// Active rental unit state
+let activeUnit = {
+    unit: 'hour',
+    max: 72
+};
+
+/* ─────────────────────────────────────────
+   WILAYA / COMMUNE
+───────────────────────────────────────── */
+function populateWilayas() {
+    const sel = document.getElementById('adWilaya');
+    const tr = TRANS[currentLang];
+    sel.innerHTML = `<option value="">${tr.opt_wilaya}</option>`;
+    Object.keys(WILAYAS).forEach(w => {
+        const o = document.createElement('option');
+        o.value = w; o.textContent = w;
+        sel.appendChild(o);
+    });
+}
+
+function updateCommunes() {
+    const wilaya = document.getElementById('adWilaya').value;
+    const cs = document.getElementById('adCommune');
+    const tr = TRANS[currentLang];
+    cs.innerHTML = `<option value="">${tr.opt_commune}</option>`;
+    if (wilaya && WILAYAS[wilaya]) {
+        cs.disabled = false;
+        WILAYAS[wilaya].forEach(c => {
+            const o = document.createElement('option');
+            o.value = c; o.textContent = c;
+            cs.appendChild(o);
+        });
+    } else {
+        cs.disabled = true;
+    }
+}
+
+/* ─────────────────────────────────────────
+   LANGUAGE
+───────────────────────────────────────── */
+function toggleDropdown(which) {
+    const dd = document.getElementById(which+'Dropdown');
+    const btn = document.getElementById(which+'Btn');
+    const open = dd.classList.toggle('open');
+    btn.classList.toggle('open', open);
+}
+
+document.addEventListener('click', e => {
+    const btn = document.getElementById('langBtn');
+    const dd  = document.getElementById('langDropdown');
+    if (btn && !btn.contains(e.target) && !dd.contains(e.target)) {
+        dd.classList.remove('open');
+        btn.classList.remove('open');
+    }
+});
+
+function applyLang(lang) {
+    const tr = TRANS[lang] || TRANS['ar'];
+    currentLang = lang;
+    localStorage.setItem('sa3dni_lang', lang);
+    document.documentElement.setAttribute('dir', tr.dir);
+    document.documentElement.setAttribute('lang', tr.lang);
+    document.getElementById('langFlag').textContent  = tr.flag;
+    document.getElementById('langLabel').textContent = tr.label;
+    ['ar','fr','en'].forEach(l => document.getElementById('langOpt-'+l).classList.toggle('active', l===lang));
+    document.querySelectorAll('[data-t]').forEach(el => {
+        const k = el.getAttribute('data-t');
+        if (tr[k] !== undefined) el.textContent = tr[k];
+    });
+    document.querySelectorAll('[data-ph]').forEach(el => {
+        const k = el.getAttribute('data-ph');
+        if (tr[k] !== undefined) el.placeholder = tr[k];
+    });
+    // Update unit button labels
+    document.querySelectorAll('.unit-btn').forEach(btn => {
+        const u = btn.dataset.unit;
+        const span = btn.querySelector('[data-t]');
+        if (span) span.textContent = tr['unit_'+u] || u;
+    });
+    document.getElementById('langDropdown').classList.remove('open');
+    document.getElementById('langBtn').classList.remove('open');
+    populateWilayas();
+    updateCommunes();
+    updateDurReadout();
+    recalc();
+}
+
+function setLang(lang) { applyLang(lang); }
+
+/* ─────────────────────────────────────────
+   CHIPS & TOGGLES
+───────────────────────────────────────── */
+function selectChip(el) {
+    document.querySelectorAll('.chip[data-cat]').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+}
+function togglePayment(el) { el.classList.toggle('selected'); }
+function toggleAvail(el)   { el.classList.toggle('selected'); }
+
+function toggleBinary(rowId, el) {
+    const row = document.getElementById(rowId);
+    if (!row) return;
+    row.querySelectorAll('.toggle-chip').forEach(c => c.classList.remove('selected-yes','selected-no'));
+    el.classList.add(el.dataset.val === 'yes' ? 'selected-yes' : 'selected-no');
+}
+
+function toggleFree(isFree) {
+    const p = document.getElementById('paidPanel');
+    if (isFree) p.classList.remove('visible');
+    else { p.classList.add('visible'); recalc(); }
+}
+
+function toggleDepositAmount(show) {
+    document.getElementById('depositAmountGroup').style.display = show ? 'block' : 'none';
+}
+
+function selectCondition(el) {
+    document.querySelectorAll('.cond-chip').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+}
+
+function toggleAdv() {
+    document.getElementById('advToggle').classList.toggle('open');
+    document.getElementById('advBody').classList.toggle('open');
+}
+
+/* ─────────────────────────────────────────
+   RENTAL UNIT SELECTOR
+───────────────────────────────────────── */
+function selectUnit(btn) {
+    document.querySelectorAll('.unit-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeUnit = {
+        unit: btn.dataset.unit,
+        max:  parseInt(btn.dataset.max)
+    };
+    const slider = document.getElementById('durSlider');
+    slider.max = activeUnit.max;
+    if (parseInt(slider.value) > activeUnit.max) slider.value = activeUnit.max;
+    // Update "price per X" label
+    const tr = TRANS[currentLang];
+    document.getElementById('pricePerLabel').textContent = tr['unit_'+activeUnit.unit] || activeUnit.unit;
+    updateDurReadout();
+    recalc();
+}
+
+/* ─────────────────────────────────────────
+   DURATION SLIDER
+───────────────────────────────────────── */
+function onDurSlider() {
+    updateDurReadout();
+    recalc();
+}
+
+function updateDurReadout() {
+    const dur = parseInt(document.getElementById('durSlider').value) || 1;
+    document.getElementById('durBadge').textContent = dur;
+    const tr = TRANS[currentLang];
+    const unitLabels = tr.unit_label_singular || { hour:'ساعة', day:'يوم', week:'أسبوع', month:'شهر' };
+    const unitLabelsP = tr.unit_label_plural   || { hour:'ساعات', day:'أيام', week:'أسابيع', month:'أشهر' };
+    const label = (dur === 1) ? unitLabels[activeUnit.unit] : unitLabelsP[activeUnit.unit];
+    document.getElementById('durReadout').textContent = dur + ' ' + label;
+}
+
+/* ─────────────────────────────────────────
+   LIVE TOTAL CALCULATOR  (price × qty × duration)
+───────────────────────────────────────── */
+function fmt(n) {
+    return new Intl.NumberFormat('fr-DZ', {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 2
+    }).format(n);
+}
+
+function recalc() {
+    const tr       = TRANS[currentLang];
+    const currency = tr.currency_dz || 'دج';
+    const price    = parseFloat(document.getElementById('adPrice').value) || 0;
+    const qty      = parseFloat(document.getElementById('adQty').value)   || 0;
+    const dur      = parseInt(document.getElementById('durSlider').value) || 0;
+
+    const unitLabels  = tr.unit_label_singular || { hour:'ساعة', day:'يوم', week:'أسبوع', month:'شهر' };
+    const unitLabelsP = tr.unit_label_plural   || { hour:'ساعات', day:'أيام', week:'أسابيع', month:'أشهر' };
+    const unitLbl = (dur === 1) ? unitLabels[activeUnit.unit] : unitLabelsP[activeUnit.unit];
+
+    // Formula pills
+    const fpPrice = document.getElementById('fpPrice');
+    const fpQty   = document.getElementById('fpQty');
+    const fpDur   = document.getElementById('fpDur');
+    const fpUnit  = document.getElementById('fpUnit');
+
+    fpPrice.textContent = price > 0 ? fmt(price) + ' ' + currency : (tr.fp_price || 'السعر');
+    fpPrice.classList.toggle('lit', price > 0);
+
+    fpQty.textContent = qty > 0 ? fmt(qty) : (tr.fp_qty || 'الكمية');
+    fpQty.classList.toggle('lit', qty > 0);
+
+    fpDur.textContent = dur > 0 ? dur : (tr.fp_dur || 'المدة');
+    fpDur.classList.toggle('lit', dur > 0);
+
+    fpUnit.textContent = dur > 0 ? unitLbl : '';
+
+    // Board + total number
+    const board    = document.getElementById('tickerBoard');
+    const tickerEl = document.getElementById('tickerNum');
+    const currEl   = document.getElementById('tickerCurr');
+
+    if (price > 0 && qty > 0 && dur > 0) {
+        const total = price * qty * dur;
+        tickerEl.textContent = fmt(total);
+        tickerEl.className = 'ticker-total-num has-value';
+        void tickerEl.offsetWidth;
+        tickerEl.classList.add('bump');
+        tickerEl.addEventListener('animationend', () => tickerEl.classList.remove('bump'), { once: true });
+        currEl.style.display = '';
+        board.classList.add('active');
+
+        // Breakdown
+        document.getElementById('bdPrice').textContent = fmt(price) + ' ' + currency + ' / ' + unitLabels[activeUnit.unit];
+        document.getElementById('bdQty').textContent   = fmt(qty);
+        document.getElementById('bdDur').textContent   = dur + ' ' + unitLbl;
+        document.getElementById('bdTotal').textContent = fmt(total) + ' ' + currency;
+
+        // Context tip
+        const tip = document.getElementById('contextTip');
+        const tipText = document.getElementById('contextTipText');
+        if (qty >= 3) {
+            tipText.textContent = tr.tip_bulk || '';
+            tip.classList.add('show');
+        } else if ((activeUnit.unit === 'day' && dur >= 7) || (activeUnit.unit === 'hour' && dur >= 24)) {
+            tipText.textContent = tr.tip_long || '';
+            tip.classList.add('show');
+        } else {
+            tip.classList.remove('show');
+        }
+    } else {
+        tickerEl.textContent = '—';
+        tickerEl.className = 'ticker-total-num';
+        currEl.style.display = 'none';
+        board.classList.remove('active');
+        document.getElementById('bdPrice').textContent = '—';
+        document.getElementById('bdQty').textContent   = '—';
+        document.getElementById('bdDur').textContent   = '—';
+        document.getElementById('bdTotal').textContent = '—';
+        document.getElementById('contextTip').classList.remove('show');
+    }
+
+    currEl.textContent = currency;
+}
+
+/* ─────────────────────────────────────────
+   SUBMIT
+───────────────────────────────────────── */
+async function submitOffer() {
+    const title   = document.getElementById('adTitle').value.trim();
+    const desc    = document.getElementById('adDesc').value.trim();
+    const wilaya  = document.getElementById('adWilaya').value;
+    const commune = document.getElementById('adCommune').value;
+    const phone   = document.getElementById('adPhone').value.trim();
+    const tr      = TRANS[currentLang];
+    const { data: { user } } = await db.auth.getUser();
+
+    if (!title || !desc || !wilaya || !commune) {
+        alert(tr.alert_fill);
+        return;
+    }
+    if (!user) {
+        alert('⚠️ يرجى تسجيل الدخول أولاً.');
+        location.href = 'login.html';
+        return;
+    }
+
+    const sel    = document.querySelector('.chip[data-cat].selected');
+    const isFree = document.querySelector('input[name="free"]:checked').value === 'yes';
+    const avail  = [];
+    document.querySelectorAll('.avail-opt.selected').forEach(e => avail.push(e.textContent.trim()));
+    const pays   = [];
+    document.querySelectorAll('#paymentChips .chip.selected').forEach(e => pays.push(e.dataset.pay));
+    const depEl  = document.querySelector('#depositRow .toggle-chip.selected-yes, #depositRow .toggle-chip.selected-no');
+    const negEl  = document.querySelector('#negotiableRow .toggle-chip.selected-yes, #negotiableRow .toggle-chip.selected-no');
+    const condEl = document.querySelector('.cond-chip.selected');
+
+    const price    = (!isFree && document.getElementById('adPrice').value) ? parseFloat(document.getElementById('adPrice').value) : null;
+    const qty      = (!isFree && document.getElementById('adQty').value)   ? parseInt(document.getElementById('adQty').value)   : null;
+    const dur      = !isFree ? parseInt(document.getElementById('durSlider').value) : null;
+    const hasDeposit = isFree ? null : (depEl ? depEl.dataset.val : null);
+
+    const { error } = await db.from('help_offers').insert([{
+        helper_id:        user.id,
+        title,
+        description:      desc,
+        wilaya,
+        commune,
+        location:         wilaya + ' - ' + commune,
+        phone,
+        category:         sel ? sel.dataset.cat : 'other',
+        offer_type:       'service',
+        availability:     avail,
+        is_free:          isFree,
+        price,
+        price_unit:       !isFree ? activeUnit.unit : null,
+        quantity:         qty,
+        duration_value:   dur,
+        duration_unit:    !isFree ? activeUnit.unit : null,
+        total_price:      (price && qty && dur) ? price * qty * dur : null,
+        negotiable:       !isFree && negEl ? negEl.dataset.val : null,
+        payment_methods:  pays.length ? pays : null,
+        has_deposit:      hasDeposit,
+        deposit_amount:   hasDeposit === 'yes' && document.getElementById('adDeposit').value
+                            ? parseFloat(document.getElementById('adDeposit').value) : null,
+        item_condition:   condEl ? condEl.dataset.cond : null,
+        terms:            document.getElementById('adTerms').value.trim() || null,
+    }]);
+
+    if (error) {
+        alert('❌ ' + error.message);
+        return;
+    }
+    alert(tr.alert_success);
+    location.href = 'helper-home.html';
+}
+
+/* ─────────────────────────────────────────
+   BOOT
+───────────────────────────────────────── */
+applyLang(currentLang);
+</script>
+</body>
+</html>
